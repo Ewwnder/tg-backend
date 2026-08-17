@@ -1,10 +1,11 @@
-package com.tg.avisaai.infrastructure;
+package com.tg.avisaai.infrastructure.notifications;
 
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.thymeleaf.context.Context;
 import org.thymeleaf.spring6.SpringTemplateEngine;
@@ -25,6 +26,7 @@ public class MailSenderImplementation {
         this.templateEngine = templateEngine;
     } // Injeta o motor de templates do Thymeleaf
 
+   @Async
    public void enviarCodigoVerificacao(String destinatario, String nomeUsuario, String codigo) throws MessagingException {
         // 1. Passa as variáveis para o contexto do Thymeleaf
         Context context = new Context();
@@ -38,7 +40,7 @@ public class MailSenderImplementation {
         MimeMessage message = emailSender.createMimeMessage();
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
-        helper.setFrom("noreply@seudominio.com");
+        helper.setFrom("gea.fatec.itu@gmail.com");
         helper.setTo(destinatario);
         helper.setSubject("Seu código de verificação");
         helper.setText(htmlContent, true); // 'true' habilita renderização HTML
