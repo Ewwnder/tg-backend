@@ -35,7 +35,7 @@ public class ValidarCodigoService {
         if(!codigoNoBd.equals(codigo)) return false;
         Email emailVO = new Email(emailCodigo);
         Usuario usuario = usuarioRepositoryImplementation.buscarPeloEmail(emailVO);
-        usuario.setVerificado(true);
+        usuario.verificar();
         usuarioRepositoryImplementation.atualizar(usuario);
         return true;
     }
