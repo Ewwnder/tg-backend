@@ -2,6 +2,7 @@ package com.tg.avisaai.model.Usuario;
 
 import java.util.Optional;
 
+import com.tg.avisaai.model.valueobjects.CPF;
 import com.tg.avisaai.model.valueobjects.Email;
 
 public interface UsuarioRepository {
@@ -10,5 +11,6 @@ public interface UsuarioRepository {
     Usuario buscarPeloEmail(Email email);
     void atualizar(Usuario usuario);
     boolean existePeloEmail(Email email);
+    boolean existePelOCPF(CPF cpf);
 
 }

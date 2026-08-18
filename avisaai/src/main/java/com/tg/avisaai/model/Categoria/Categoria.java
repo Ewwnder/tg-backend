@@ -31,7 +31,13 @@ public class Categoria {
         this.dataUltimaAtualizacao = LocalDateTime.now();
     }
 
-    public void inativarOuAtivar(){
-        this.ativa = !this.ativa;
+    public void ativar(){
+        this.ativa = true;
     }
+
+    public void inativar(){
+        this.ativa = false;
+    }
+
+
 }

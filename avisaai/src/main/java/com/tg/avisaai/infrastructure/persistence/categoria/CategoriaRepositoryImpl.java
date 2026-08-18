@@ -2,6 +2,8 @@ package com.tg.avisaai.infrastructure.persistence.categoria;
 
 import java.time.LocalDateTime;
 
+import javax.management.RuntimeErrorException;
+
 import org.springframework.stereotype.Repository;
 
 import com.tg.avisaai.model.Categoria.Categoria;
@@ -28,10 +30,9 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
     }
 
     @Override
-    public void excluir(Categoria categoria) {
-        if(categoria.isAtiva()){
-            categoria.inativarOuAtivar();
-        }
+    public void inativar(Categoria categoria) {
+        
+        categoria.inativar();
         atualizar(categoria);
         
     }
@@ -39,6 +40,11 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
     @Override
     public boolean buscarPeloNome(String nome) {
         return repoMongo.exitsByNome(nome);
+    }
+
+    @Override
+    public Categoria buscarPeloId(String id) {
+       return repoMongo.findById(id).orElseThrow(()->new RuntimeErrorException(null));
     }
 
 }
