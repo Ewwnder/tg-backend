@@ -1,0 +1,35 @@
+package com.tg.avisaai.presentation.controllers;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.tg.avisaai.application.shared.ValidarCodigoService;
+import com.tg.avisaai.presentation.dto.usuario.ValidarCodigoRequest;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+
+@RestController
+@RequestMapping("codigo")
+public class ValidarControlller {
+
+
+    private final ValidarCodigoService validarCodigoService;
+
+    public ValidarControlller(ValidarCodigoService validarCodigoService){
+        this.validarCodigoService = validarCodigoService;
+    }
+
+   @PostMapping("validar")
+    public ResponseEntity<String> validarCodigo(@Valid @RequestBody ValidarCodigoRequest validarCodigoRequest) { 
+        Boolean estaValidado = validarCodigoService.validarCodigo(validarCodigoRequest.email(), validarCodigoRequest.codigo());
+        return estaValidado? 
+            ResponseEntity.ok("[OK] Código validado") : 
+            ResponseEntity.badRequest().body("[ERRO] Não foi possível validar o código, tente novamente");
+    }
+    
+}

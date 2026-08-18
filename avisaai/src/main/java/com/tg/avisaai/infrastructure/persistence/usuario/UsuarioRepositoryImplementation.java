@@ -1,9 +1,15 @@
 package com.tg.avisaai.infrastructure.persistence.usuario;
 
+import java.time.LocalDateTime;
+import java.util.Optional;
+
+import javax.management.RuntimeErrorException;
+
 import org.springframework.stereotype.Repository;
 
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
+import com.tg.avisaai.model.valueobjects.Email;
 
 @Repository
 public class UsuarioRepositoryImplementation implements UsuarioRepository{
@@ -15,9 +21,33 @@ public class UsuarioRepositoryImplementation implements UsuarioRepository{
     }
 
 
-    public void cadastrar(Usuario usuario) {
-        this.repoMongo.save(usuario);
+    public void cadastrar(Usuario usuario) throws Exception {
+        if (existePeloEmail(usuario.getEmail())) {
+            throw new Exception("Email ja existe");
+        }
+        repoMongo.save(usuario);
         System.out.print("Usuario salvo! Verifique o MongoDB");
     }
+
+    @Override
+    public Usuario buscarPeloEmail(Email email) {
+     return repoMongo.findByEmail(email.getValue())
+            .orElseThrow(() -> new RuntimeException("Usuário não encontrado para o e-mail informado"));
+    }
+
+
+    @Override
+    public void atualizar(Usuario usuario) {
+        usuario.setUltimaAtualizacao((LocalDateTime.now()));
+        repoMongo.save(usuario);
+    }
+
+
+    @Override
+    public boolean existePeloEmail(Email email) {
+        return repoMongo.existsByEmailValue(email.getValue());
+    }
+
+
 
 }
