@@ -2,6 +2,8 @@ package com.tg.avisaai.model.Usuario;
 
 import java.time.LocalDateTime;
 
+import javax.management.RuntimeErrorException;
+
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
 import org.springframework.data.mongodb.core.index.CompoundIndexes;
@@ -60,7 +62,18 @@ public class Usuario {
         return;
     }
 
+    public boolean ehVerificado(){
+        return this.verificado;
+    }
+
     public void alterarSenha(String novaSenha, PasswordEncoder passwordEncoder){
         this.senha = Senha.create(novaSenha, passwordEncoder);
+    }
+
+    public void promoverAdmin(){
+        if(!this.verificado){
+            throw new IllegalArgumentException("Não verificado");
+        }
+        this.role = Role.ROLE_ADMIN;
     }
 }
