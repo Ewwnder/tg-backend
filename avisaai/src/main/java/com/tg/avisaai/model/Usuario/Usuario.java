@@ -3,6 +3,8 @@ package com.tg.avisaai.model.Usuario;
 import java.time.LocalDateTime;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.CompoundIndexes;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
@@ -14,13 +16,20 @@ import com.tg.avisaai.model.valueobjects.Telefone;
 import lombok.Getter;
 import lombok.Setter;
 
+
+
 @Document(collection = "usuarios")
+@CompoundIndexes({
+    @CompoundIndex(name = "email_unico_idx", def = "{'email.value': 1}", unique = true),
+    @CompoundIndex(name = "cpf_unico_idx", def = "{'cpf.value': 1}", unique = true)
+})
 @Getter
 @Setter
 public class Usuario {
     @Id
     private String id;
     private String nome;
+
     private Email email;
     private Senha senha;
     private CPF cpf;
@@ -28,6 +37,7 @@ public class Usuario {
     private LocalDateTime criadoEm;
     private LocalDateTime ultimaAtualizacao;
     private boolean verificado;
+    private Role role;
 
     public Usuario(){
 
@@ -42,6 +52,7 @@ public class Usuario {
         this.ultimaAtualizacao = LocalDateTime.now();
         this.verificado=false;
         this.senha = senha;
+        this.role = Role.ROLE_USER;
     }
 
     public void verificar(){

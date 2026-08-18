@@ -31,7 +31,7 @@ public class CadastroUsuarioUseCase {
         this.mailSenderImplementation = mailSenderImplementation;
     }
 
-    public void executar(UsuarioCadastroRequest usuarioCadastroRequest){
+    public void executar(UsuarioCadastroRequest usuarioCadastroRequest) throws Exception{
 
         String codigo = String.format("%06d", new Random().nextInt(999999));
         PasswordEncoder encoder = new BCryptPasswordEncoder();

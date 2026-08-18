@@ -1,6 +1,14 @@
 package com.tg.avisaai.model.Usuario;
 
+import java.util.Optional;
+
+import com.tg.avisaai.model.valueobjects.Email;
+
 public interface UsuarioRepository {
 
-    void cadastrar(Usuario usuario);
+    void cadastrar(Usuario usuario) throws Exception;
+    Usuario buscarPeloEmail(Email email);
+    void atualizar(Usuario usuario);
+    boolean existePeloEmail(Email email);
+
 }
