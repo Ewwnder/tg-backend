@@ -12,6 +12,8 @@ import com.tg.avisaai.infrastructure.persistence.usuario.CodigoRepositoryMongo;
 import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
 import com.tg.avisaai.model.Usuario.CodigoVerificacao;
 import com.tg.avisaai.model.Usuario.Usuario;
+import com.tg.avisaai.model.valueobjects.CPF;
+import com.tg.avisaai.model.valueobjects.Email;
 import com.tg.avisaai.model.valueobjects.Senha;
 import com.tg.avisaai.presentation.dto.usuario.UsuarioCadastroRequest;
 
@@ -32,6 +34,13 @@ public class CadastroUsuarioUseCase {
     }
 
     public void executar(UsuarioCadastroRequest usuarioCadastroRequest) throws Exception{
+        if(usuarioRepository.existePeloEmail(new Email(usuarioCadastroRequest.email()))){
+            throw new IllegalArgumentException("Já existe usuario com esse e-mail");
+        }
+
+        if(usuarioRepository.existePelOCPF(new CPF((usuarioCadastroRequest.cpf())))){
+            throw new IllegalArgumentException("Já existe usuario com esse CPF");
+        }
 
         String codigo = String.format("%06d", new Random().nextInt(999999));
         PasswordEncoder encoder = new BCryptPasswordEncoder();

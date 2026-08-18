@@ -4,7 +4,8 @@ public interface CategoriaRepository {
 
     void cadastrar(Categoria categoria);
     void atualizar(Categoria categoria);
-    void excluir(Categoria categoria);
+    void inativar(Categoria categoria);
     boolean buscarPeloNome(String nome);
+    Categoria buscarPeloId(String id);
 
 }

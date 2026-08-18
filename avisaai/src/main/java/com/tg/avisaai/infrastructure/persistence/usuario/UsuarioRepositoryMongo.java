@@ -18,4 +18,7 @@ public interface UsuarioRepositoryMongo extends MongoRepository<Usuario, String>
     @Query(value="{'email.value': ?0}", exists = true)
     boolean existsByEmailValue(String value);
 
+    @Query(value="{'cpf.value': ?0}", exists = true)
+    boolean existsByCPFvalue(String value);
+
 }

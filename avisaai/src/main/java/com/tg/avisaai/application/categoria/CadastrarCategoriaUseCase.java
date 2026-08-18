@@ -3,8 +3,8 @@ package com.tg.avisaai.application.categoria;
 import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.infrastructure.persistence.categoria.CategoriaRepositoryImpl;
-
-import jakarta.websocket.server.ServerEndpoint;
+import com.tg.avisaai.model.Categoria.Categoria;
+import com.tg.avisaai.presentation.dto.categoria.CategoriaCadastroRequest;
 
 @Service
 public class CadastrarCategoriaUseCase {
@@ -15,7 +15,12 @@ public class CadastrarCategoriaUseCase {
         this.categoriaRepositoryImpl = categoriaRepositoryImpl;
     }
 
-    public void executar(){
-
+    public void executar(CategoriaCadastroRequest request){
+        if(categoriaRepositoryImpl.buscarPeloNome(request.nome())){
+            throw new IllegalArgumentException("Já existe categoria com esse nome, considere outro");
+        }
+        Categoria categoria = new Categoria(request.nome(), request.descricao());
+        categoriaRepositoryImpl.cadastrar(categoria);
+        
     }
 }
