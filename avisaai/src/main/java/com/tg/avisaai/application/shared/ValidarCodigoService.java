@@ -2,6 +2,7 @@ package com.tg.avisaai.application.shared;
 
 
 import java.time.LocalDateTime;
+import java.util.Random;
 
 import org.springframework.stereotype.Service;
 
@@ -38,6 +39,13 @@ public class ValidarCodigoService {
         usuario.verificar();
         usuarioRepositoryImplementation.atualizar(usuario);
         return true;
+    }
+
+    public CodigoVerificacao gerarCodigoVerificacao(String email){
+        String codigo = String.format("%06d", new Random().nextInt(999999));
+        CodigoVerificacao codigoVerificacao = new CodigoVerificacao(email, codigo);
+        codigoRepositoryMongo.save(codigoVerificacao);
+        return codigoVerificacao;
     }
 
     
