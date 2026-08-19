@@ -1,7 +1,9 @@
 package com.tg.avisaai.presentation.controllers;
 
+import com.tg.avisaai.application.categoria.AtualizarCategoriaUseCase;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.client.RestClient.ResponseSpec;
 
 import com.tg.avisaai.application.categoria.CadastrarCategoriaUseCase;
 import com.tg.avisaai.application.categoria.InativarCategoriaUseCase;
@@ -14,17 +16,21 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 
 @RestController
 @RequestMapping("categoria")
 public class CategoriaController {
 
+    private final AtualizarCategoriaUseCase atualizarCategoriaUseCase;
     private final CadastrarCategoriaUseCase cadastrarCategoriaUseCase;
     private final InativarCategoriaUseCase inativarCategoriaUseCase;
-    public CategoriaController(CadastrarCategoriaUseCase cadastrarCategoriaUseCase, InativarCategoriaUseCase inativarCategoriaUseCase){
+    public CategoriaController(CadastrarCategoriaUseCase cadastrarCategoriaUseCase, InativarCategoriaUseCase inativarCategoriaUseCase, AtualizarCategoriaUseCase atualizarCategoriaUseCase){
         this.cadastrarCategoriaUseCase = cadastrarCategoriaUseCase;
         this.inativarCategoriaUseCase = inativarCategoriaUseCase;
+        this.atualizarCategoriaUseCase = atualizarCategoriaUseCase;
     }
 
     @PostMapping
@@ -39,6 +45,12 @@ public class CategoriaController {
     @DeleteMapping("{id}")
     public ResponseEntity<?> inativar(@PathVariable String id){
         inativarCategoriaUseCase.executar(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("{id}")
+    public ResponseEntity<Void> atualizar(@PathVariable String id, @RequestBody CategoriaCadastroRequest request) {
+        atualizarCategoriaUseCase.executar(id, request);
         return ResponseEntity.noContent().build();
     }
 
