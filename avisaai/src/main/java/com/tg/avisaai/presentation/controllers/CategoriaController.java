@@ -7,9 +7,13 @@ import org.springframework.web.client.RestClient.ResponseSpec;
 
 import com.tg.avisaai.application.categoria.CadastrarCategoriaUseCase;
 import com.tg.avisaai.application.categoria.InativarCategoriaUseCase;
+import com.tg.avisaai.application.categoria.ListarCategoriaUseCase;
 import com.tg.avisaai.presentation.dto.categoria.CategoriaCadastroRequest;
+import com.tg.avisaai.presentation.dto.categoria.CategoriaListagemResponse;
 
 import jakarta.validation.Valid;
+
+import java.util.List;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,6 +21,9 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 
@@ -27,10 +34,12 @@ public class CategoriaController {
     private final AtualizarCategoriaUseCase atualizarCategoriaUseCase;
     private final CadastrarCategoriaUseCase cadastrarCategoriaUseCase;
     private final InativarCategoriaUseCase inativarCategoriaUseCase;
-    public CategoriaController(CadastrarCategoriaUseCase cadastrarCategoriaUseCase, InativarCategoriaUseCase inativarCategoriaUseCase, AtualizarCategoriaUseCase atualizarCategoriaUseCase){
+    private final ListarCategoriaUseCase listarCategoriaUseCase;
+    public CategoriaController(CadastrarCategoriaUseCase cadastrarCategoriaUseCase, InativarCategoriaUseCase inativarCategoriaUseCase, AtualizarCategoriaUseCase atualizarCategoriaUseCase, ListarCategoriaUseCase listarCategoriaUseCase){
         this.cadastrarCategoriaUseCase = cadastrarCategoriaUseCase;
         this.inativarCategoriaUseCase = inativarCategoriaUseCase;
         this.atualizarCategoriaUseCase = atualizarCategoriaUseCase;
+        this.listarCategoriaUseCase = listarCategoriaUseCase;
     }
 
     @PostMapping
@@ -53,6 +62,17 @@ public class CategoriaController {
         atualizarCategoriaUseCase.executar(id, request);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping()
+    public ResponseEntity<List<CategoriaListagemResponse>> listarTodos() {
+        return ResponseEntity.ok(listarCategoriaUseCase.listarTodasExecutar());
+    }
+
+    @GetMapping("{id}")
+    public ResponseEntity<CategoriaListagemResponse> buscarPorId(@PathVariable String id) {
+        return ResponseEntity.ok(listarCategoriaUseCase.listarUmaExecutar(id));
+    }
+    
 
     
 }

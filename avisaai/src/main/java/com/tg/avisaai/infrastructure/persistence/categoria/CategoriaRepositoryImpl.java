@@ -1,6 +1,7 @@
 package com.tg.avisaai.infrastructure.persistence.categoria;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import javax.management.RuntimeErrorException;
 
@@ -45,6 +46,11 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
     @Override
     public Categoria buscarPeloId(String id) {
        return repoMongo.findById(id).orElseThrow(()->new RuntimeErrorException(null));
+    }
+
+    @Override
+    public List<Categoria> buscarTodas() {
+        return repoMongo.findAll();
     }
 
 }

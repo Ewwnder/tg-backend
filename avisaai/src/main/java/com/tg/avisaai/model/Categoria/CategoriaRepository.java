@@ -1,5 +1,7 @@
 package com.tg.avisaai.model.Categoria;
 
+import java.util.List;
+
 public interface CategoriaRepository {
 
     void cadastrar(Categoria categoria);
@@ -7,5 +9,7 @@ public interface CategoriaRepository {
     void inativar(Categoria categoria);
     boolean buscarPeloNome(String nome);
     Categoria buscarPeloId(String id);
+    List<Categoria> buscarTodas();
+    
 
 }
