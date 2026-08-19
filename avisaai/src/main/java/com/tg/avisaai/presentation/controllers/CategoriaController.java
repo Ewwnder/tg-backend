@@ -10,6 +10,7 @@ import com.tg.avisaai.application.categoria.InativarCategoriaUseCase;
 import com.tg.avisaai.application.categoria.ListarCategoriaUseCase;
 import com.tg.avisaai.presentation.dto.categoria.CategoriaCadastroRequest;
 import com.tg.avisaai.presentation.dto.categoria.CategoriaListagemResponse;
+import com.tg.avisaai.presentation.dto.usuario.UsuarioAtualizarRequest;
 
 import jakarta.validation.Valid;
 
@@ -72,7 +73,8 @@ public class CategoriaController {
     public ResponseEntity<CategoriaListagemResponse> buscarPorId(@PathVariable String id) {
         return ResponseEntity.ok(listarCategoriaUseCase.listarUmaExecutar(id));
     }
-    
+
+
 
     
 }

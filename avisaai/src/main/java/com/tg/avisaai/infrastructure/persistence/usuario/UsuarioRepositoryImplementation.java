@@ -54,5 +54,10 @@ public class UsuarioRepositoryImplementation implements UsuarioRepository{
     }
 
 
+    public Usuario buscarPeloId(String id) {
+        return repoMongo.findById(id).orElseThrow(()-> new IllegalArgumentException());
+    }
+
+
 
 }

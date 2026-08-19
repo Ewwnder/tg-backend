@@ -24,12 +24,12 @@ import lombok.val;
 public class CadastroUsuarioUseCase {
 
     private final UsuarioRepositoryImplementation usuarioRepository;
-    private final CodigoRepositoryMongo codigoRepository;
+    private final ValidarCodigoService validarCodigoService;
     private final MailSenderImplementation mailSenderImplementation;
    
-    public CadastroUsuarioUseCase(MailSenderImplementation mailSenderImplementation, UsuarioRepositoryImplementation usuarioRepository, CodigoRepositoryMongo codigoRepositoryMongo){
+    public CadastroUsuarioUseCase(MailSenderImplementation mailSenderImplementation, UsuarioRepositoryImplementation usuarioRepository, ValidarCodigoService validarCodigoService){
         this.usuarioRepository = usuarioRepository;
-        this.codigoRepository = codigoRepositoryMongo;
+        this.validarCodigoService = validarCodigoService;
         this.mailSenderImplementation = mailSenderImplementation;
     }
 
@@ -42,7 +42,7 @@ public class CadastroUsuarioUseCase {
             throw new IllegalArgumentException("Já existe usuario com esse CPF");
         }
 
-        String codigo = String.format("%06d", new Random().nextInt(999999));
+       
         PasswordEncoder encoder = new BCryptPasswordEncoder();
 
         Senha senha = Senha.create(usuarioCadastroRequest.senha(), encoder);
@@ -53,10 +53,10 @@ public class CadastroUsuarioUseCase {
             usuarioCadastroRequest.cpf(),
             senha);
 
-        CodigoVerificacao codigoVerificacao = new CodigoVerificacao(usuarioCadastroRequest.email(), codigo);
-        codigoRepository.save(codigoVerificacao);
+        CodigoVerificacao codigoVerificacao = validarCodigoService.gerarCodigoVerificacao(usuarioCadastroRequest.email());
+        
         try {
-            mailSenderImplementation.enviarCodigoVerificacao(usuarioCadastroRequest.email(), usuarioCadastroRequest.nome(), codigo);
+            mailSenderImplementation.enviarCodigoVerificacao(usuarioCadastroRequest.email(), usuarioCadastroRequest.nome(), codigoVerificacao.getCodigo());
         } catch (MessagingException e) {
            
             e.printStackTrace();
