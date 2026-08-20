@@ -49,13 +49,20 @@ public class UsuarioRepositoryImplementation implements UsuarioRepository{
 
 
     @Override
-    public boolean existePelOCPF(CPF cpf) {
+    public boolean existePeloCPF(CPF cpf) {
         return repoMongo.existsByCPFvalue(cpf.getValue());
     }
 
 
     public Usuario buscarPeloId(String id) {
         return repoMongo.findById(id).orElseThrow(()-> new IllegalArgumentException());
+    }
+
+
+
+    @Override
+    public Usuario buscarPeloCpf(CPF cpf) {
+        return repoMongo.findByCpf(cpf.getValue()).orElseThrow(()-> new IllegalArgumentException());
     }
 
 

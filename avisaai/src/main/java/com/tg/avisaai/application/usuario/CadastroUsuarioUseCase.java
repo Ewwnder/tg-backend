@@ -26,11 +26,12 @@ public class CadastroUsuarioUseCase {
     private final UsuarioRepositoryImplementation usuarioRepository;
     private final ValidarCodigoService validarCodigoService;
     private final MailSenderImplementation mailSenderImplementation;
-   
-    public CadastroUsuarioUseCase(MailSenderImplementation mailSenderImplementation, UsuarioRepositoryImplementation usuarioRepository, ValidarCodigoService validarCodigoService){
+    private final PasswordEncoder passwordEncoder;
+    public CadastroUsuarioUseCase(PasswordEncoder passwordEncoder, MailSenderImplementation mailSenderImplementation, UsuarioRepositoryImplementation usuarioRepository, ValidarCodigoService validarCodigoService){
         this.usuarioRepository = usuarioRepository;
         this.validarCodigoService = validarCodigoService;
         this.mailSenderImplementation = mailSenderImplementation;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public void executar(UsuarioCadastroRequest usuarioCadastroRequest) throws Exception{
@@ -38,14 +39,14 @@ public class CadastroUsuarioUseCase {
             throw new IllegalArgumentException("Já existe usuario com esse e-mail");
         }
 
-        if(usuarioRepository.existePelOCPF(new CPF((usuarioCadastroRequest.cpf())))){
+        if(usuarioRepository.existePeloCPF(new CPF((usuarioCadastroRequest.cpf())))){
             throw new IllegalArgumentException("Já existe usuario com esse CPF");
         }
 
        
-        PasswordEncoder encoder = new BCryptPasswordEncoder();
+        
 
-        Senha senha = Senha.create(usuarioCadastroRequest.senha(), encoder);
+        Senha senha = Senha.create(usuarioCadastroRequest.senha(), passwordEncoder);
         Usuario usuario = new Usuario(
             usuarioCadastroRequest.nome(), 
             usuarioCadastroRequest.email(),

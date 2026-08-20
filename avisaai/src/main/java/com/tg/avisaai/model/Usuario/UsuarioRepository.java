@@ -11,6 +11,6 @@ public interface UsuarioRepository {
     Usuario buscarPeloEmail(Email email);
     void atualizar(Usuario usuario);
     boolean existePeloEmail(Email email);
-    boolean existePelOCPF(CPF cpf);
-
+    boolean existePeloCPF(CPF cpf);
+    Usuario buscarPeloCpf(CPF cpf);
 }

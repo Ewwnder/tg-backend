@@ -54,7 +54,7 @@ public class Usuario {
         this.ultimaAtualizacao = LocalDateTime.now();
         this.verificado=false;
         this.senha = senha;
-        this.role = Role.ROLE_USER;
+        this.role = Role.USER;
     }
 
     public void verificar(){
@@ -74,6 +74,6 @@ public class Usuario {
         if(!this.verificado){
             throw new IllegalArgumentException("Não verificado");
         }
-        this.role = Role.ROLE_ADMIN;
+        this.role = Role.ADMIN;
     }
 }
