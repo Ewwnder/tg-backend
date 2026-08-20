@@ -21,4 +21,7 @@ public interface UsuarioRepositoryMongo extends MongoRepository<Usuario, String>
     @Query(value="{'cpf.value': ?0}", exists = true)
     boolean existsByCPFvalue(String value);
 
+    @Query(value="{'cpf.value': ?0}")
+    Optional<Usuario> findByCpf(String value);
+
 }

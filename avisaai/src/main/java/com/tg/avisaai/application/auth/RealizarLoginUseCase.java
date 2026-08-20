@@ -1,0 +1,46 @@
+package com.tg.avisaai.application.auth;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
+import com.tg.avisaai.model.Usuario.Usuario;
+import com.tg.avisaai.model.valueobjects.CPF;
+import com.tg.avisaai.model.valueobjects.Email;
+import com.tg.avisaai.presentation.dto.auth.AuthLoginRequest;
+
+@Service
+public class RealizarLoginUseCase {
+
+    private final UsuarioRepositoryImplementation usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+
+    public RealizarLoginUseCase(JwtService jwtService, PasswordEncoder passwordEncoder, UsuarioRepositoryImplementation usuarioRepository) {
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+    }
+
+    public String executar(AuthLoginRequest request){
+        Usuario usuario;
+        if(request.login().contains("@")){
+            usuario = usuarioRepository.buscarPeloEmail(new Email(request.login()));
+        } else{
+            usuario = usuarioRepository.buscarPeloCpf(new CPF(request.login()));
+        }
+        if(!usuario.isVerificado()){
+            throw new IllegalArgumentException("Usuário ainda não verificou o seu e-mail!");
+        }
+
+        if(!usuario.getSenha().matches(request.senha(), passwordEncoder)){
+            throw new IllegalArgumentException("Senhas não batem");
+        }   
+
+        return jwtService.gerarToken(usuario.getEmail().getValue(), usuario.getRole().name());
+
+
+    }
+}

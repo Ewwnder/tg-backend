@@ -1,0 +1,52 @@
+package com.tg.avisaai.presentation.controllers;
+
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.tg.avisaai.application.auth.RealizarLoginUseCase;
+import com.tg.avisaai.presentation.dto.auth.AuthLoginRequest;
+import com.tg.avisaai.presentation.dto.auth.AuthResponse;
+
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.MediaType;
+import jakarta.validation.Valid;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
+
+@Tag(name="Autenticação", description = "Endpoints relacionados a autenticação e autorização")
+@RestController
+@RequestMapping("auth")
+public class AuthController {
+
+    private final RealizarLoginUseCase realizarLoginUseCase;
+
+    public AuthController(RealizarLoginUseCase realizarLoginUseCase) {
+        this.realizarLoginUseCase = realizarLoginUseCase;
+    }
+
+    @Operation(summary = "Endpoint de login", description = """
+    Este endpoint recebe o login (e-mail ou cpf) e senha, verifica se os dados
+    batem e autentica o usuário retornando um token JWT""")
+    @ApiResponses(value={
+        @ApiResponse(responseCode = "200", description = "Usuário autenticado com sucesso", content = @Content(
+            mediaType = MediaType.APPLICATION_JSON_VALUE,
+            schema = @Schema(implementation = AuthResponse.class)
+        )),
+        @ApiResponse(responseCode = "400", description = "Credenciais inválidas ou e-mail ainda não verificado")
+    })
+    @PostMapping("login")
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody AuthLoginRequest authRequest) {
+        String token = realizarLoginUseCase.executar(authRequest);
+        return ResponseEntity.ok(new AuthResponse(token));
+    }
+    
+}
