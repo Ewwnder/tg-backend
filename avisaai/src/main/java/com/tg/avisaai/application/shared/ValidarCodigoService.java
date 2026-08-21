@@ -17,8 +17,8 @@ import com.tg.avisaai.model.valueobjects.Email;
 public class ValidarCodigoService {
     
     private final CodigoRepositoryMongo codigoRepositoryMongo;
-    private final UsuarioRepositoryImplementation usuarioRepositoryImplementation;
-    public ValidarCodigoService(CodigoRepositoryMongo codigoRepositoryMongo, UsuarioRepositoryImplementation usuarioRepositoryImplementation){
+    private final UsuarioRepository usuarioRepositoryImplementation;
+    public ValidarCodigoService(CodigoRepositoryMongo codigoRepositoryMongo, UsuarioRepository usuarioRepositoryImplementation){
         this.codigoRepositoryMongo = codigoRepositoryMongo;
         this.usuarioRepositoryImplementation = usuarioRepositoryImplementation;
 

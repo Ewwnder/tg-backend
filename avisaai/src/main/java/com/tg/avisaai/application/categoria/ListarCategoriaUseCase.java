@@ -9,15 +9,16 @@ import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.infrastructure.persistence.categoria.CategoriaRepositoryImpl;
 import com.tg.avisaai.model.Categoria.Categoria;
+import com.tg.avisaai.model.Categoria.CategoriaRepository;
 import com.tg.avisaai.presentation.dto.categoria.CategoriaListagemResponse;
 
 @Service
 public class ListarCategoriaUseCase {
 
     
-    private final CategoriaRepositoryImpl categoriaRepositoryImpl;
+    private final CategoriaRepository categoriaRepositoryImpl;
 
-    public ListarCategoriaUseCase(CategoriaRepositoryImpl categoriaRepositoryImpl){
+    public ListarCategoriaUseCase(CategoriaRepository categoriaRepositoryImpl){
         this.categoriaRepositoryImpl = categoriaRepositoryImpl;
     }
 

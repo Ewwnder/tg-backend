@@ -7,6 +7,7 @@ import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
 import com.tg.avisaai.model.Usuario.CodigoVerificacao;
 import com.tg.avisaai.model.Usuario.Usuario;
+import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.Email;
 import com.tg.avisaai.model.valueobjects.Telefone;
 import com.tg.avisaai.presentation.dto.usuario.UsuarioAtualizarRequest;
@@ -16,11 +17,11 @@ import jakarta.mail.MessagingException;
 @Service
 public class AtualizarUsuarioUseCase {
 
-    private final UsuarioRepositoryImplementation usuarioRepository;
+    private final UsuarioRepository usuarioRepository;
     private final ValidarCodigoService validarCodigoService;
     private final MailSenderImplementation mailSenderImplementation;
    
-    public AtualizarUsuarioUseCase(MailSenderImplementation mailSenderImplementation, UsuarioRepositoryImplementation usuarioRepository, ValidarCodigoService validarCodigoService){
+    public AtualizarUsuarioUseCase(MailSenderImplementation mailSenderImplementation, UsuarioRepository usuarioRepository, ValidarCodigoService validarCodigoService){
         this.usuarioRepository = usuarioRepository;
         this.validarCodigoService = validarCodigoService;
         this.mailSenderImplementation = mailSenderImplementation;
