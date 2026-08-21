@@ -31,8 +31,20 @@ public class RegistrarOcorrenciaUseCase {
         Usuario usuario = usuarioRepository.buscarPeloEmail(new Email(email));
 
         Point point = new Point(new Position(request.longitude(), request.latitude()));
-        Ocorrencia ocorrencia = new Ocorrencia(usuario.getId(), request.categoriaId(), request.categoriaNome(), request.descricao(), urlFoto, 
-            new Localizacao(request.longitude(), request.latitude(), request.logradouro(), request.bairro(), request.cidade(), request.estado()));
+        Ocorrencia ocorrencia = new Ocorrencia(usuario.getId(), 
+        request.categoriaId(), 
+        request.categoriaNome(), 
+        request.descricao(), 
+        urlFoto, 
+        new Localizacao(
+            request.longitude(), 
+            request.latitude(), 
+            request.logradouro(), 
+            request.bairro(), 
+            request.cidade(), 
+            request.estado()
+        ),
+        point);
         
         ocorrenciaRepository.salvar(ocorrencia);
     }
