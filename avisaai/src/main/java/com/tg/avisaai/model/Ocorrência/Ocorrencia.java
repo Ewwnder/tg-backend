@@ -45,7 +45,7 @@ public class Ocorrencia {
 
     public Ocorrencia(){}
     public Ocorrencia(String usuarioId, String categoriaId, String categoriaNome, String descricao,
-        String urlFoto, Localizacao localizacao){
+        String urlFoto, Localizacao localizacao, Point geoLocalizacao){
 
             this.usuarioId = usuarioId;
             this.categoriaId = categoriaId;
@@ -62,6 +62,7 @@ public class Ocorrencia {
             this.avaliacoesNegativas = 0L;
             this.avaliacoesPositivas = 0L;
             this.adminResponsavelId = "";
+            this.geoLocalizacao = geoLocalizacao;
     }
 
 }
