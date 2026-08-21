@@ -10,15 +10,15 @@ import jakarta.validation.constraints.NotNull;
 
 public record UsuarioAtualizarRequest(
             
-    @NotNull
+    @NotNull(message = "O nome do usuário não pode ser nulo ou vazio")
     String nome,
     
-    @NotNull
-    @Email
+    @NotNull(message = "O e-mail não pode ser nulo ou vazio")
+    @Email(message = "O e-mail deve seguir o padrão, email@example.com")
     String email,
 
     @NotNull
-    @PhoneNumber
+    @PhoneNumber(message = "O telefone deve ser válido")
     String telefone
 
 

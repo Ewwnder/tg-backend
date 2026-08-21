@@ -12,6 +12,7 @@ import com.tg.avisaai.infrastructure.persistence.usuario.CodigoRepositoryMongo;
 import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
 import com.tg.avisaai.model.Usuario.CodigoVerificacao;
 import com.tg.avisaai.model.Usuario.Usuario;
+import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.CPF;
 import com.tg.avisaai.model.valueobjects.Email;
 import com.tg.avisaai.model.valueobjects.Senha;
@@ -23,11 +24,11 @@ import lombok.val;
 @Service
 public class CadastroUsuarioUseCase {
 
-    private final UsuarioRepositoryImplementation usuarioRepository;
+    private final UsuarioRepository usuarioRepository;
     private final ValidarCodigoService validarCodigoService;
     private final MailSenderImplementation mailSenderImplementation;
     private final PasswordEncoder passwordEncoder;
-    public CadastroUsuarioUseCase(PasswordEncoder passwordEncoder, MailSenderImplementation mailSenderImplementation, UsuarioRepositoryImplementation usuarioRepository, ValidarCodigoService validarCodigoService){
+    public CadastroUsuarioUseCase(PasswordEncoder passwordEncoder, MailSenderImplementation mailSenderImplementation, UsuarioRepository usuarioRepository, ValidarCodigoService validarCodigoService){
         this.usuarioRepository = usuarioRepository;
         this.validarCodigoService = validarCodigoService;
         this.mailSenderImplementation = mailSenderImplementation;

@@ -11,22 +11,22 @@ import jakarta.validation.constraints.NotNull;
 
 public record UsuarioCadastroRequest(
            
-    @NotNull
+    @NotNull(message = "O nome do usuário não pode ser nulo")
     String nome,
     
-    @NotNull
+    @NotNull(message = "O email do usuário não pode ser nulo")
     @Email
     String email,
 
-    @NotNull
+    @NotNull(message = "O telefone do usuário não pode ser nulo")
     @PhoneNumber
     String telefone,
 
-    @NotNull
-    @CPF
+    @NotNull(message = "O cpf do usuário não pode ser nulo")
+    @CPF(message = "O CPF deve vir no formato padrão brasileiro XXX.XXX.XXX-XX")
     String cpf,
 
-    @NotNull
+    @NotNull(message = "A senha não pode ser nula")
     @Password
     String senha
 ){

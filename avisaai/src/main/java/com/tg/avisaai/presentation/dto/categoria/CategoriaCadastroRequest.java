@@ -5,10 +5,10 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record CategoriaCadastroRequest(
-    @NotNull
+    @NotNull(message = "O nome da descrição não pode ser nulo")
     String nome,
     
-    @Size(min=3)
+    @Size(message = "O tamanho da descrição deve ser de no mínimo 3 caracteres", min=3)
     String descricao
 ) {
 

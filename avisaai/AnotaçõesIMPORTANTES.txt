@@ -5,12 +5,19 @@ Banco de dados:
 Modelagem Diagrama de Classes:
 -Usuário:
     Incluido
+        id
         dataCriacao
         dataAtualizacao
         Roles 
 
 -CódigoVerificacao:
     Nova entidade
+
+- Ocorrencia:
+    - Mudar "codigoOcorrencia" para id como string
+    - Mudar e ao inves de carregar o objeto inteiro de Usuario e 
+    Categoria, salvar só um id. Deixar "nomeCategoria" para garantir redundancia.
+    - Incluso descricao (incluir no TG)
 
 ------------------------------------
 Casos de Uso:

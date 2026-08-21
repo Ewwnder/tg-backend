@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
 import com.tg.avisaai.model.Usuario.Usuario;
+import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.CPF;
 import com.tg.avisaai.model.valueobjects.Email;
 import com.tg.avisaai.presentation.dto.auth.AuthLoginRequest;
@@ -14,11 +15,11 @@ import com.tg.avisaai.presentation.dto.auth.AuthLoginRequest;
 @Service
 public class RealizarLoginUseCase {
 
-    private final UsuarioRepositoryImplementation usuarioRepository;
+    private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
-    public RealizarLoginUseCase(JwtService jwtService, PasswordEncoder passwordEncoder, UsuarioRepositoryImplementation usuarioRepository) {
+    public RealizarLoginUseCase(JwtService jwtService, PasswordEncoder passwordEncoder, UsuarioRepository usuarioRepository) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
         this.jwtService = jwtService;

@@ -4,14 +4,15 @@ import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.infrastructure.persistence.categoria.CategoriaRepositoryImpl;
 import com.tg.avisaai.model.Categoria.Categoria;
+import com.tg.avisaai.model.Categoria.CategoriaRepository;
 import com.tg.avisaai.presentation.dto.categoria.CategoriaCadastroRequest;
 
 @Service
 public class CadastrarCategoriaUseCase {
 
-    private final CategoriaRepositoryImpl categoriaRepositoryImpl;
+    private final CategoriaRepository categoriaRepositoryImpl;
 
-    public CadastrarCategoriaUseCase(CategoriaRepositoryImpl categoriaRepositoryImpl){
+    public CadastrarCategoriaUseCase(CategoriaRepository categoriaRepositoryImpl){
         this.categoriaRepositoryImpl = categoriaRepositoryImpl;
     }
 

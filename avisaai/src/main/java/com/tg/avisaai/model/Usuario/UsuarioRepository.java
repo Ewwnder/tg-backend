@@ -13,4 +13,5 @@ public interface UsuarioRepository {
     boolean existePeloEmail(Email email);
     boolean existePeloCPF(CPF cpf);
     Usuario buscarPeloCpf(CPF cpf);
+    Usuario buscarPeloId(String id);
 }
