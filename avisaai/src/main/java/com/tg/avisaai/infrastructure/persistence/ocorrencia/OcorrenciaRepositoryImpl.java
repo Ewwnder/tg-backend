@@ -8,16 +8,15 @@ import com.tg.avisaai.model.Ocorrência.OcorrenciaRepository;
 @Repository
 public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
 
-    private final OcorrenciaRepository ocorrenciaRepository;
+    private final OcorrenciaRepositoryMongo ocorrenciaRepository;
 
-    public OcorrenciaRepositoryImpl(OcorrenciaRepository ocorrenciaRepository){
+    public OcorrenciaRepositoryImpl(OcorrenciaRepositoryMongo ocorrenciaRepository){
         this.ocorrenciaRepository = ocorrenciaRepository;
     }
 
     @Override
     public void salvar(Ocorrencia ocorrencia) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'salvar'");
+        ocorrenciaRepository.save(ocorrencia);
     }
 
 }
