@@ -6,6 +6,7 @@ import java.time.ZoneId;
 
 import org.springframework.cglib.core.Local;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.data.mongodb.core.index.GeoSpatialIndexType;
 import org.springframework.data.mongodb.core.index.GeoSpatialIndexed;
 import org.springframework.data.mongodb.core.index.Indexed;
@@ -41,11 +42,11 @@ public class Ocorrencia {
     private String adminResponsavelId;
     
     @GeoSpatialIndexed(type = GeoSpatialIndexType.GEO_2DSPHERE)     
-    private Point geoLocalizacao;
+    private GeoJsonPoint geoLocalizacao;
    
     public Ocorrencia(){}
     public Ocorrencia(String usuarioId, String categoriaId, String categoriaNome, String descricao,
-        String urlFoto, Localizacao localizacao, Point geoLocalizacao){
+        String urlFoto, Localizacao localizacao, GeoJsonPoint geoLocalizacao){
 
             this.usuarioId = usuarioId;
             this.categoriaId = categoriaId;
