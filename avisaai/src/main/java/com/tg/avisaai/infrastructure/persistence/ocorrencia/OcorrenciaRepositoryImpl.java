@@ -2,8 +2,8 @@ package com.tg.avisaai.infrastructure.persistence.ocorrencia;
 
 import org.springframework.stereotype.Repository;
 
-import com.tg.avisaai.model.Ocorrência.Ocorrencia;
-import com.tg.avisaai.model.Ocorrência.OcorrenciaRepository;
+import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
+import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 
 @Repository
 public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{

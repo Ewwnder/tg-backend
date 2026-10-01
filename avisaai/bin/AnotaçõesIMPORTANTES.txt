@@ -1,0 +1,32 @@
+Banco de dados:
+- Criado index
+- Criado "CodigoVerificacao"
+
+Modelagem Diagrama de Classes:
+-Usuário:
+    Incluido
+        id
+        dataCriacao
+        dataAtualizacao
+        Roles 
+
+-CódigoVerificacao:
+    Nova entidade
+
+- Ocorrencia:
+    - Mudar "codigoOcorrencia" para id como string
+    - Mudar e ao inves de carregar o objeto inteiro de Usuario e 
+    Categoria, salvar só um id. Deixar "nomeCategoria" para garantir redundancia.
+    - Incluso descricao (incluir no TG)
+
+------------------------------------
+Casos de Uso:
+Faltando no TG:
+RFA0X - Inativar categoria ocorrência
+RFA0X - Buscar categoria por id 
+
+---------------------------------
+Regras de negócio:
+- Ver se a regra de negócio no TG bate com a do código (8 caracteres, 1MAIUSCULO, 1minusculo, 1numero e 1 caracter especial)
+- Pensar sobre a validação de código (obrigatorio validar e-mail e sms? só e-mail? só sms)
+

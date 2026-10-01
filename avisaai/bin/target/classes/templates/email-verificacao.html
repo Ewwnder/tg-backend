@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; }
+        .card { background-color: #ffffff; padding: 30px; border-radius: 8px; max-width: 500px; margin: 0 auto; }
+        .codigo { font-size: 32px; font-weight: bold; letter-spacing: 5px; color: #2c3e50; background: #eef2f7; padding: 10px; text-align: center; border-radius: 4px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Olá, <span th:text="${nome}">Usuário</span>!</h2>
+        <p>Obrigado por se cadastrar. Use o código abaixo para confirmar sua conta:</p>
+        
+        <div class="codigo" th:text="${codigo}">123456</div>
+        
+        <p>Esse código é válido por 15 minutos.</p>
+        <p>Se você não solicitou este e-mail, pode ignorá-lo com segurança.</p>
+    </div>
+</body>
+</html>
