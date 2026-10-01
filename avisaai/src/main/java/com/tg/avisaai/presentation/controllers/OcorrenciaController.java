@@ -5,11 +5,17 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciasProximasUseCase;
 import com.tg.avisaai.application.ocorrencia.RegistrarOcorrenciaUseCase;
 import com.tg.avisaai.application.shared.LocalFileStorageService;
+import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
+import com.tg.avisaai.presentation.dto.localizacao.LocalizacaoRequest;
 import com.tg.avisaai.presentation.dto.ocorrencia.CriarOcorrenciaRequest;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResponse;
 
 import jakarta.validation.Valid;
+
+import java.util.List;
 
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -22,10 +28,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class OcorrenciaController {
 
     private final RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase;
+    private final BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase;
     private final LocalFileStorageService localFileStorageService;
-    public OcorrenciaController(RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase, LocalFileStorageService localFileStorageService){
+    public OcorrenciaController(RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase, LocalFileStorageService localFileStorageService, BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase){
         this.registrarOcorrenciaUseCase = registrarOcorrenciaUseCase;
         this.localFileStorageService = localFileStorageService;
+        this.buscarOcorrenciasProximasUseCase = buscarOcorrenciasProximasUseCase;
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -35,6 +43,13 @@ public class OcorrenciaController {
         return ResponseEntity.status(201).body("");
 
     }
+
+    @PostMapping("proximas")
+    public ResponseEntity<List<OcorrenciaResponse>> buscarOcorrenciasProximas(@RequestBody @Valid LocalizacaoRequest dto) {
+    
+        return ResponseEntity.ok(buscarOcorrenciasProximasUseCase.executar(dto.latitude(), dto.longitude()));
+    }
+    
     
 
 }

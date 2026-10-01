@@ -1,5 +1,6 @@
 package com.tg.avisaai.application.ocorrencia;
 
+import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
@@ -30,7 +31,7 @@ public class RegistrarOcorrenciaUseCase {
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         Usuario usuario = usuarioRepository.buscarPeloEmail(new Email(email));
 
-        Point point = new Point(new Position(request.longitude(), request.latitude()));
+        GeoJsonPoint point = new GeoJsonPoint(request.longitude(), request.latitude());
         Ocorrencia ocorrencia = new Ocorrencia(usuario.getId(), 
         request.categoriaId(), 
         request.categoriaNome(), 
