@@ -1,20 +1,16 @@
 package com.tg.avisaai.application.shared;
 
 import com.tg.avisaai.application.categoria.InativarCategoriaUseCase;
-import com.tg.avisaai.model.Ocorrência.FotoStorageRepository;
+import com.tg.avisaai.model.Ocorrencia.FotoStorageRepository;
 
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.UUID;
-
-import javax.management.RuntimeErrorException;
-
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-
 @Service
 public class LocalFileStorageService implements FotoStorageRepository{
 

@@ -5,9 +5,9 @@ import org.springframework.stereotype.Service;
 
 import com.mongodb.client.model.geojson.Point;
 import com.mongodb.client.model.geojson.Position;
-import com.tg.avisaai.model.Ocorrência.FotoStorageRepository;
-import com.tg.avisaai.model.Ocorrência.Ocorrencia;
-import com.tg.avisaai.model.Ocorrência.OcorrenciaRepository;
+import com.tg.avisaai.model.Ocorrencia.FotoStorageRepository;
+import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
+import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.Email;
