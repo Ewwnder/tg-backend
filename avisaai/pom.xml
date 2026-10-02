@@ -51,7 +51,11 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
-
+	<dependency>
+		<groupId>software.amazon.awssdk</groupId>
+		<artifactId>s3</artifactId>
+		<version>2.25.15</version> <!-- Versão estável do SDK v2 -->
+	</dependency>
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
@@ -62,6 +66,13 @@
 			<artifactId>spring-boot-starter-data-mongodb-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+	<!-- Source: https://mvnrepository.com/artifact/io.awspring.cloud/spring-cloud-aws-s3 -->
+	<dependency>
+		<groupId>io.awspring.cloud</groupId>
+		<artifactId>spring-cloud-aws-s3</artifactId>
+		<version>3.1.0</version>
+		<scope>compile</scope>
+	</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
