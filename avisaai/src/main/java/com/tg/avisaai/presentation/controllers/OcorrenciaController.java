@@ -7,7 +7,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciasProximasUseCase;
 import com.tg.avisaai.application.ocorrencia.RegistrarOcorrenciaUseCase;
+import com.tg.avisaai.application.shared.AmazonS3FileStorageService;
 import com.tg.avisaai.application.shared.LocalFileStorageService;
+import com.tg.avisaai.model.Ocorrencia.FotoStorageRepository;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.presentation.dto.localizacao.LocalizacaoRequest;
 import com.tg.avisaai.presentation.dto.ocorrencia.CriarOcorrenciaRequest;
@@ -29,16 +31,16 @@ public class OcorrenciaController {
 
     private final RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase;
     private final BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase;
-    private final LocalFileStorageService localFileStorageService;
-    public OcorrenciaController(RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase, LocalFileStorageService localFileStorageService, BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase){
+    private final FotoStorageRepository fotoStorageRepository;
+    public OcorrenciaController(RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase, FotoStorageRepository fotoStorageRepository, BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase){
         this.registrarOcorrenciaUseCase = registrarOcorrenciaUseCase;
-        this.localFileStorageService = localFileStorageService;
+        this.fotoStorageRepository = fotoStorageRepository;
         this.buscarOcorrenciasProximasUseCase = buscarOcorrenciasProximasUseCase;
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> registrarOcorrencia(@Valid @RequestPart("ocorrencia") CriarOcorrenciaRequest dadosRequest, @RequestPart(value="foto", required = false) MultipartFile foto) {
-        String urlFoto = localFileStorageService.salvarArquivo(foto);
+        String urlFoto = fotoStorageRepository.salvarArquivo(foto);
         registrarOcorrenciaUseCase.executar(dadosRequest, urlFoto);
         return ResponseEntity.status(201).body("");
 
