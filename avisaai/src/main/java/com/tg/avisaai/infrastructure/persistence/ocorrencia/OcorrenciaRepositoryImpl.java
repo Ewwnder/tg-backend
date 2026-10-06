@@ -28,15 +28,18 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
 
     @Override
     public List<Ocorrencia> buscarPorLocalizacaoProxima(String latitude, String longitude, double raio) {
-        System.out.println("DEBUG REPO -> LAT: " + latitude + " | LON: " + longitude + " | RAIO: " + raio);
         double lat = Double.parseDouble(latitude);
         double longi = Double.parseDouble(longitude);
-        System.out.println("DEBUG REPO -> LAT: " + lat + " | LON: " + longi + " | RAIO: " + raio);
+       
        
         Point centro = new Point(longi, lat);
         Circle areaBusca = new Circle(centro, new Distance(raio, Metrics.KILOMETERS));
-        System.out.print(areaBusca+"\n\n\n");
         return ocorrenciaRepository.findByGeoLocalizacaoWithin(areaBusca);
+    }
+
+    @Override
+    public List<Ocorrencia> buscarTodasOcorrencias() {
+        return ocorrenciaRepository.findAll();
     }
 
 }

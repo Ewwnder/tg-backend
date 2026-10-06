@@ -16,4 +16,5 @@ import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 public interface OcorrenciaRepositoryMongo extends MongoRepository<Ocorrencia, String> {
 
 List<Ocorrencia> findByGeoLocalizacaoWithin(Circle circle);
+
 }   

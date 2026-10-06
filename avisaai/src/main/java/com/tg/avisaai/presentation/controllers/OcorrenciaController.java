@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciasProximasUseCase;
+import com.tg.avisaai.application.ocorrencia.ListarOcorrenciasUseCase;
 import com.tg.avisaai.application.ocorrencia.RegistrarOcorrenciaUseCase;
 import com.tg.avisaai.application.shared.AmazonS3FileStorageService;
 import com.tg.avisaai.application.shared.LocalFileStorageService;
@@ -23,6 +24,9 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 
 @RequestMapping("ocorrencia")
@@ -30,12 +34,17 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class OcorrenciaController {
 
     private final RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase;
+    private final ListarOcorrenciasUseCase listarOcorrenciasUseCase;
     private final BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase;
     private final FotoStorageRepository fotoStorageRepository;
-    public OcorrenciaController(RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase, FotoStorageRepository fotoStorageRepository, BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase){
+    public OcorrenciaController(RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase, 
+        FotoStorageRepository fotoStorageRepository, 
+        BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase,
+        ListarOcorrenciasUseCase listarOcorrenciasUseCase){
         this.registrarOcorrenciaUseCase = registrarOcorrenciaUseCase;
         this.fotoStorageRepository = fotoStorageRepository;
         this.buscarOcorrenciasProximasUseCase = buscarOcorrenciasProximasUseCase;
+        this.listarOcorrenciasUseCase = listarOcorrenciasUseCase;
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -51,6 +60,12 @@ public class OcorrenciaController {
     
         return ResponseEntity.ok(buscarOcorrenciasProximasUseCase.executar(dto.latitude(), dto.longitude()));
     }
+
+    @GetMapping
+    public ResponseEntity<List<OcorrenciaResponse>> listarTodas() {
+        return ResponseEntity.ok(listarOcorrenciasUseCase.executar());
+    }
+    
     
     
 
