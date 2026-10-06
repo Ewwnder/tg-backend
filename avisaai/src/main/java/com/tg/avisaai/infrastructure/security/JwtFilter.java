@@ -38,14 +38,15 @@ public class JwtFilter extends OncePerRequestFilter {
 
             // 2. Valida o token
             if (jwtService.tokenValido(token)) {
-                String username = jwtService.extrairUsername(token);
+                String userId = jwtService.extrairUserId(token);
+              
                 String role = "ROLE_" + jwtService.extrairRole(token); // Ex: "ADMIN" ou "USER"
 
                 // 3. Cria a autoridade (cargo) para o Spring Security entender
                 var authorities = Collections.singletonList(new SimpleGrantedAuthority(role));
 
                 // 4. Cria o objeto de autenticação do Spring
-                var authentication = new UsernamePasswordAuthenticationToken(username, null, authorities);
+                var authentication = new UsernamePasswordAuthenticationToken(userId, null, authorities);
 
                 // 5. Salva o usuário no contexto de segurança (autenticado com sucesso!)
                 SecurityContextHolder.getContext().setAuthentication(authentication);

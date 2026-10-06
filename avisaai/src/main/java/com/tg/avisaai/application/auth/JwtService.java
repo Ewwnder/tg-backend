@@ -27,9 +27,9 @@ public class JwtService {
     }
 
 
-    public String gerarToken(String userName, String role) {
+    public String gerarToken(String userId, String role) {
        return Jwts.builder()
-            .subject(userName)
+            .subject(userId)
             .claim("role", role)
             .issuedAt(new Date(System.currentTimeMillis()))
             .expiration(new Date(System.currentTimeMillis()+expirationTime))
@@ -44,7 +44,7 @@ public class JwtService {
                 .getPayload(); 
     }
 
-    public String extrairUsername(String token) {
+    public String extrairUserId(String token) {
         return extrairClaims(token).getSubject();
     }
 

@@ -30,6 +30,7 @@ import org.springframework.data.domain.Sort.Direction;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -80,8 +81,14 @@ public class OcorrenciaController {
     }
     
     @GetMapping("{id}")
-    public ResponseEntity<OcorrenciaCompletaResponse> buscarOcorrenciaPorId(@PathVariable String id) {
-        return ResponseEntity.ok(buscarOcorrenciaPorIdUseCase.executar((id)));
+    public ResponseEntity<OcorrenciaCompletaResponse> buscarOcorrenciaPorId(@PathVariable String id, Authentication authentication) {
+        String usuarioIdLogado = null;
+        if (authentication != null && authentication.isAuthenticated()) {
+        
+            usuarioIdLogado = (String) authentication.getPrincipal(); 
+        }
+
+            return ResponseEntity.ok(buscarOcorrenciaPorIdUseCase.executar(id, usuarioIdLogado));
     }
     
     
