@@ -35,7 +35,7 @@ public class BuscarOcorrenciaPorIdUseCase {
             tipoAvaliacao = TipoAvaliacao.NULA.toString();
             jaAvaliou = false;
         }
-        return new OcorrenciaCompletaResponse(ocorrencia.getId(), ocorrencia.getCategoriaNome(), ocorrencia.getDescricao(), ocorrencia.getDataOcorrencia(), ocorrencia.getUrlFoto(), ocorrencia.getLocalizacao(), ocorrencia.getAvaliacoesNegativas(), ocorrencia.getAvaliacoesNegativas(), ocorrencia.getStatusOcorrencia(), jaAvaliou, tipoAvaliacao);
+        return new OcorrenciaCompletaResponse(ocorrencia.getId(), ocorrencia.getCategoriaNome(), ocorrencia.getDescricao(), ocorrencia.getDataOcorrencia(), ocorrencia.getUrlFoto(), ocorrencia.getLocalizacao(), ocorrencia.getAvaliacoesPositivas(), ocorrencia.getAvaliacoesNegativas(), ocorrencia.getStatusOcorrencia(), jaAvaliou, tipoAvaliacao);
     }
 
 }

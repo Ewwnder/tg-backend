@@ -55,10 +55,10 @@ public class AvaliarOcorrenciaUseCase {
                     ocorrencia.removerAvaliacaoPositiva();
                 }
 
-            System.out.println("aaaaaaaaaaaaaaaaaa\n\n\n\n\n");
+           
                 ocorrenciaAvaliacao.setTipoAvaliacao(novoTipo);
             } else{
-                System.out.println("oiiiiii\n\n\n\n\n");
+                
                 return;
             }
         }
