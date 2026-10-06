@@ -12,4 +12,5 @@ public interface OcorrenciaRepository {
     List<Ocorrencia> buscarPorLocalizacaoProxima(String latitude, String longitude, double raio);
     Page<Ocorrencia> buscarTodasOcorrencias(Pageable pageable);
     Ocorrencia buscarPorId(String id);
+    OcorrenciaAvaliacao buscarOcorrenciaAvaliacao(String userId, String ocorrenciaId);
 }
