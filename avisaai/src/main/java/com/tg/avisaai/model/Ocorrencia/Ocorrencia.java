@@ -66,4 +66,23 @@ public class Ocorrencia {
             this.geoLocalizacao = geoLocalizacao;
     }
 
+    public void adicionarAvaliacaoPositiva(){
+        this.avaliacoesPositivas++;
+    }
+    
+    public void adicionarAvaliacaoNegativa(){
+       this.avaliacoesNegativas++;
+    }
+
+    public void removerAvaliacaoPositiva(){
+        if (this.avaliacoesPositivas > 0) {
+            this.avaliacoesPositivas--;
+        }
+    }
+
+    public void removerAvaliacaoNegativa(){
+       if (this.avaliacoesNegativas > 0) {
+            this.avaliacoesNegativas--;
+        }
+    }
 }

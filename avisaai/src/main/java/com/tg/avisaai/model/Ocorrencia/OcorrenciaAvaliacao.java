@@ -26,4 +26,12 @@ public class OcorrenciaAvaliacao {
     private String codOcorrencia;
     private String codUsuario;
     private TipoAvaliacao tipoAvaliacao;
+
+    public OcorrenciaAvaliacao(){}
+
+    public OcorrenciaAvaliacao(String codOcorrencia, String codUsuario, TipoAvaliacao tipoAvaliacao){
+        this.codOcorrencia =codOcorrencia;
+        this.codUsuario = codUsuario;
+        this.tipoAvaliacao = tipoAvaliacao;
+    }
 }

@@ -5,12 +5,14 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.tg.avisaai.application.ocorrencia.AvaliarOcorrenciaUseCase;
 import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciaPorIdUseCase;
 import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciasProximasUseCase;
 import com.tg.avisaai.application.ocorrencia.ListarOcorrenciasUseCase;
 import com.tg.avisaai.application.ocorrencia.RegistrarOcorrenciaUseCase;
 import com.tg.avisaai.application.shared.AmazonS3FileStorageService;
 import com.tg.avisaai.application.shared.LocalFileStorageService;
+import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Ocorrencia.FotoStorageRepository;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.presentation.dto.localizacao.LocalizacaoRequest;
@@ -48,16 +50,20 @@ public class OcorrenciaController {
     private final BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase;
     private final FotoStorageRepository fotoStorageRepository;
     private final BuscarOcorrenciaPorIdUseCase buscarOcorrenciaPorIdUseCase;
+    private final AvaliarOcorrenciaUseCase avaliarOcorrenciaUseCase;
+    private SecurityUtils securityUtils;
     public OcorrenciaController(RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase, 
         FotoStorageRepository fotoStorageRepository, 
         BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase,
         ListarOcorrenciasUseCase listarOcorrenciasUseCase,
-        BuscarOcorrenciaPorIdUseCase buscarOcorrenciaPorIdUseCase){
+        BuscarOcorrenciaPorIdUseCase buscarOcorrenciaPorIdUseCase,
+        AvaliarOcorrenciaUseCase avaliarOcorrenciaUseCase){
         this.registrarOcorrenciaUseCase = registrarOcorrenciaUseCase;
         this.fotoStorageRepository = fotoStorageRepository;
         this.buscarOcorrenciasProximasUseCase = buscarOcorrenciasProximasUseCase;
         this.listarOcorrenciasUseCase = listarOcorrenciasUseCase;
         this.buscarOcorrenciaPorIdUseCase = buscarOcorrenciaPorIdUseCase;
+        this.avaliarOcorrenciaUseCase = avaliarOcorrenciaUseCase;
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -84,12 +90,22 @@ public class OcorrenciaController {
     public ResponseEntity<OcorrenciaCompletaResponse> buscarOcorrenciaPorId(@PathVariable String id, Authentication authentication) {
         String usuarioIdLogado = null;
         if (authentication != null && authentication.isAuthenticated()) {
-        
-            usuarioIdLogado = (String) authentication.getPrincipal(); 
+            usuarioIdLogado = securityUtils.getUsuarioIdLogado(); 
         }
 
-            return ResponseEntity.ok(buscarOcorrenciaPorIdUseCase.executar(id, usuarioIdLogado));
+        return ResponseEntity.ok(buscarOcorrenciaPorIdUseCase.executar(id, usuarioIdLogado));
     }
+
+    @PostMapping("{id}/avaliar")
+    public ResponseEntity<String> avaliarOcorrencia(@PathVariable String id, @RequestParam String tipoAvaliacao, Authentication authentication) {
+        String usuarioIdLogado = null;
+        if (authentication != null && authentication.isAuthenticated()) {
+            usuarioIdLogado = securityUtils.getUsuarioIdLogado(); 
+        }
+        avaliarOcorrenciaUseCase.executar(tipoAvaliacao, id, usuarioIdLogado);
+        return ResponseEntity.ok("Avaliado com sucesso");
+    }
+    
     
     
 

@@ -19,6 +19,8 @@ Modelagem Diagrama de Classes:
     Categoria, salvar só um id. Deixar "nomeCategoria" para garantir redundancia.
     - Incluso descricao (incluir no TG)
 
+- OcorrenciaAvaliacao
+    - incluido esse model para salvar dados "usuario" e Ocorrencia, pra ver se ja avaliou ou nao
 ------------------------------------
 Casos de Uso:
     Faltando no TG:
