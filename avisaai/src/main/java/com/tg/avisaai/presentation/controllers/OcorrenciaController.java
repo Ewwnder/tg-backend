@@ -14,6 +14,7 @@ import com.tg.avisaai.model.Ocorrencia.FotoStorageRepository;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.presentation.dto.localizacao.LocalizacaoRequest;
 import com.tg.avisaai.presentation.dto.ocorrencia.CriarOcorrenciaRequest;
+import com.tg.avisaai.presentation.dto.ocorrencia.ListagemOcorrenciasResponse;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResponse;
 
 import jakarta.validation.Valid;
@@ -67,7 +68,7 @@ public class OcorrenciaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<OcorrenciaResponse>> listarTodas(@PageableDefault(page = 0, size = 25, sort = "dataOcorrencia", direction = Direction.ASC) 
+    public ResponseEntity<List<ListagemOcorrenciasResponse>> listarTodas(@PageableDefault(page = 0, size = 25, sort = "dataOcorrencia", direction = Direction.ASC) 
     Pageable pageable) {
         return ResponseEntity.ok(listarOcorrenciasUseCase.executar(pageable));
     }

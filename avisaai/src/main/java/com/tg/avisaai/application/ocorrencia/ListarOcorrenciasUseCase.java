@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
+import com.tg.avisaai.presentation.dto.ocorrencia.ListagemOcorrenciasResponse;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResponse;
 
 @Service 
@@ -21,25 +22,22 @@ public class ListarOcorrenciasUseCase {
         this.ocorrenciaRepository = ocorrenciaRepository;
     }
 
-    public List<OcorrenciaResponse> executar(Pageable pageable){
+    public List<ListagemOcorrenciasResponse> executar(Pageable pageable){
     
         Page<Ocorrencia> listaOcorrencias = ocorrenciaRepository.buscarTodasOcorrencias(pageable);
         
-            
+
         return listaOcorrencias.stream()
             .map(ocorrencia -> converterParaDTO(ocorrencia))
             .toList();
     }
 
-    public OcorrenciaResponse converterParaDTO(Ocorrencia ocorrencia){
-        return new OcorrenciaResponse(
+    public ListagemOcorrenciasResponse converterParaDTO(Ocorrencia ocorrencia){
+        return new ListagemOcorrenciasResponse(
+            ocorrencia.getId(),
             ocorrencia.getCategoriaNome(), 
-            ocorrencia.getDescricao(),
             ocorrencia.getDataOcorrencia(),
-            ocorrencia.getUrlFoto(),
-            ocorrencia.getLocalizacao(),
-            ocorrencia.getAvaliacoesPositivas(),
-            ocorrencia.getAvaliacoesPositivas(),
-            ocorrencia.getStatusOcorrencia());
-    }
+            ocorrencia.getLocalizacao().getLogradouro()
+            );
+        }
 }
