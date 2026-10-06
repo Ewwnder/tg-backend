@@ -14,7 +14,9 @@ public record OcorrenciaCompletaResponse(
     Localizacao localizacao,
     Long avaliacoesPositivas,
     Long avaliacoesNegativas,
-    StatusOcorrencia statusOcorrencia
+    StatusOcorrencia statusOcorrencia,
+    Boolean usuarioLogadoJaAvaliou,
+    String tipoAvaliacao
     
 
 ) {
