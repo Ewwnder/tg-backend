@@ -2,6 +2,9 @@ package com.tg.avisaai.infrastructure.persistence.ocorrencia;
 
 import java.util.List;
 
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.geo.Circle;
 import org.springframework.data.geo.Distance;
 import org.springframework.data.geo.Metrics;
@@ -38,8 +41,8 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
     }
 
     @Override
-    public List<Ocorrencia> buscarTodasOcorrencias() {
-        return ocorrenciaRepository.findAll();
+    public Page<Ocorrencia> buscarTodasOcorrencias(Pageable pageable) {
+        return ocorrenciaRepository.findAll(pageable);
     }
 
 }

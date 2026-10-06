@@ -2,6 +2,9 @@ package com.tg.avisaai.application.ocorrencia;
 
 import java.util.List;
 
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
@@ -18,9 +21,11 @@ public class ListarOcorrenciasUseCase {
         this.ocorrenciaRepository = ocorrenciaRepository;
     }
 
-    public List<OcorrenciaResponse> executar(){
+    public List<OcorrenciaResponse> executar(Pageable pageable){
     
-        List<Ocorrencia> listaOcorrencias = ocorrenciaRepository.buscarTodasOcorrencias();
+        Page<Ocorrencia> listaOcorrencias = ocorrenciaRepository.buscarTodasOcorrencias(pageable);
+        
+            
         return listaOcorrencias.stream()
             .map(ocorrencia -> converterParaDTO(ocorrencia))
             .toList();

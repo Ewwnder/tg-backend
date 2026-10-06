@@ -20,6 +20,11 @@ import jakarta.validation.Valid;
 
 import java.util.List;
 
+import javax.swing.SortOrder;
+
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort.Direction;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -62,8 +67,9 @@ public class OcorrenciaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<OcorrenciaResponse>> listarTodas() {
-        return ResponseEntity.ok(listarOcorrenciasUseCase.executar());
+    public ResponseEntity<List<OcorrenciaResponse>> listarTodas(@PageableDefault(page = 0, size = 25, sort = "dataOcorrencia", direction = Direction.ASC) 
+    Pageable pageable) {
+        return ResponseEntity.ok(listarOcorrenciasUseCase.executar(pageable));
     }
     
     

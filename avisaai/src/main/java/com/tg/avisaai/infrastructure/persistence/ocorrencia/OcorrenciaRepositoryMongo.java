@@ -2,6 +2,8 @@ package com.tg.avisaai.infrastructure.persistence.ocorrencia;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.geo.Circle;
 import org.springframework.data.geo.Distance;
 import org.springframework.data.geo.Point;
@@ -16,5 +18,5 @@ import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 public interface OcorrenciaRepositoryMongo extends MongoRepository<Ocorrencia, String> {
 
 List<Ocorrencia> findByGeoLocalizacaoWithin(Circle circle);
-
+Page<Ocorrencia> findAll(Pageable pageable);
 }   
