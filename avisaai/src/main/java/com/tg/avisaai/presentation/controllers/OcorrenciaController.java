@@ -15,7 +15,7 @@ import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.presentation.dto.localizacao.LocalizacaoRequest;
 import com.tg.avisaai.presentation.dto.ocorrencia.CriarOcorrenciaRequest;
 import com.tg.avisaai.presentation.dto.ocorrencia.ListagemOcorrenciasResponse;
-import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResponse;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResumidaResponse;
 
 import jakarta.validation.Valid;
 
@@ -62,7 +62,7 @@ public class OcorrenciaController {
     }
 
     @PostMapping("proximas")
-    public ResponseEntity<List<OcorrenciaResponse>> buscarOcorrenciasProximas(@RequestBody @Valid LocalizacaoRequest dto) {
+    public ResponseEntity<List<OcorrenciaResumidaResponse>> buscarOcorrenciasProximas(@RequestBody @Valid LocalizacaoRequest dto) {
     
         return ResponseEntity.ok(buscarOcorrenciasProximasUseCase.executar(dto.latitude(), dto.longitude()));
     }
