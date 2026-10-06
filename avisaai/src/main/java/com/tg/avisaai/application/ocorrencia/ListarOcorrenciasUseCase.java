@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.presentation.dto.ocorrencia.ListagemOcorrenciasResponse;
-import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResponse;
 
 @Service 
 public class ListarOcorrenciasUseCase {

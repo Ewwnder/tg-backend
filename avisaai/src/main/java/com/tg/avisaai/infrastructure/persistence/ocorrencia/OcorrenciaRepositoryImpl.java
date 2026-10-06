@@ -45,4 +45,9 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
         return ocorrenciaRepository.findAll(pageable);
     }
 
+    @Override
+    public Ocorrencia buscarPorId(String id) {
+        return ocorrenciaRepository.findById(id).orElseThrow(() -> new RuntimeException("Nao achou"));
+    }
+
 }

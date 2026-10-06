@@ -7,7 +7,6 @@ import com.tg.avisaai.model.valueobjects.Localizacao;
 
 public record OcorrenciaCompletaResponse(
     String codigoOcorrencia,
-    String categoriaId,
     String categoriaNome,
     String descricao,
     LocalDateTime dataOcorrencia,
@@ -15,8 +14,7 @@ public record OcorrenciaCompletaResponse(
     Localizacao localizacao,
     Long avaliacoesPositivas,
     Long avaliacoesNegativas,
-    StatusOcorrencia statusOcorrencia,
-    String adminResponsavelId
+    StatusOcorrencia statusOcorrencia
     
 
 ) {

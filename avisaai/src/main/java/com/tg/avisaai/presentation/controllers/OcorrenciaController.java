@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciaPorIdUseCase;
 import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciasProximasUseCase;
 import com.tg.avisaai.application.ocorrencia.ListarOcorrenciasUseCase;
 import com.tg.avisaai.application.ocorrencia.RegistrarOcorrenciaUseCase;
@@ -15,6 +16,7 @@ import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.presentation.dto.localizacao.LocalizacaoRequest;
 import com.tg.avisaai.presentation.dto.ocorrencia.CriarOcorrenciaRequest;
 import com.tg.avisaai.presentation.dto.ocorrencia.ListagemOcorrenciasResponse;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaCompletaResponse;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResumidaResponse;
 
 import jakarta.validation.Valid;
@@ -44,14 +46,17 @@ public class OcorrenciaController {
     private final ListarOcorrenciasUseCase listarOcorrenciasUseCase;
     private final BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase;
     private final FotoStorageRepository fotoStorageRepository;
+    private final BuscarOcorrenciaPorIdUseCase buscarOcorrenciaPorIdUseCase;
     public OcorrenciaController(RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase, 
         FotoStorageRepository fotoStorageRepository, 
         BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase,
-        ListarOcorrenciasUseCase listarOcorrenciasUseCase){
+        ListarOcorrenciasUseCase listarOcorrenciasUseCase,
+        BuscarOcorrenciaPorIdUseCase buscarOcorrenciaPorIdUseCase){
         this.registrarOcorrenciaUseCase = registrarOcorrenciaUseCase;
         this.fotoStorageRepository = fotoStorageRepository;
         this.buscarOcorrenciasProximasUseCase = buscarOcorrenciasProximasUseCase;
         this.listarOcorrenciasUseCase = listarOcorrenciasUseCase;
+        this.buscarOcorrenciaPorIdUseCase = buscarOcorrenciaPorIdUseCase;
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -75,8 +80,8 @@ public class OcorrenciaController {
     }
     
     @GetMapping("{id}")
-    public ResponseEntity<?> buscarOcorrenciaPorId(@PathVariable String id) {
-        
+    public ResponseEntity<OcorrenciaCompletaResponse> buscarOcorrenciaPorId(@PathVariable String id) {
+        return ResponseEntity.ok(buscarOcorrenciaPorIdUseCase.executar((id)));
     }
     
     

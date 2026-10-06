@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
-import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResponse;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResumidaResponse;
 
 @Service 
@@ -35,10 +34,10 @@ public class BuscarOcorrenciasProximasUseCase {
 
     public OcorrenciaResumidaResponse converterParaResponse(Ocorrencia ocorrencia){
         return new OcorrenciaResumidaResponse(
-           ocorrencia.getId(),
+            ocorrencia.getId(),
             ocorrencia.getCategoriaNome(),
-        ocorrencia.getLocalizacao(),
-    ocorrencia.getStatusOcorrencia());
+            ocorrencia.getLocalizacao(),
+        ocorrencia.getStatusOcorrencia());
     }
 }
 

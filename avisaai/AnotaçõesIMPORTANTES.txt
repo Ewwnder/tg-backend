@@ -21,9 +21,12 @@ Modelagem Diagrama de Classes:
 
 ------------------------------------
 Casos de Uso:
-Faltando no TG:
-RFA0X - Inativar categoria ocorrência
-RFA0X - Buscar categoria por id 
+    Faltando no TG:
+    RFA0X - Inativar categoria ocorrência
+    RFA0X - Buscar categoria por id 
+
+    Mudar:
+    Detalhamento do caso de uso RFU09 - LISTAR OCORRENCIAS, incluir no texto que retorna a data também!
 
 ---------------------------------
 Regras de negócio:
