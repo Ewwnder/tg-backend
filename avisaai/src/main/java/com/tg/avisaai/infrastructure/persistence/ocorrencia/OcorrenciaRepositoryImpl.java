@@ -13,6 +13,7 @@ import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.stereotype.Repository;
 
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
+import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacao;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 
 @Repository
@@ -49,5 +50,7 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
     public Ocorrencia buscarPorId(String id) {
         return ocorrenciaRepository.findById(id).orElseThrow(() -> new RuntimeException("Nao achou"));
     }
+
+
 
 }

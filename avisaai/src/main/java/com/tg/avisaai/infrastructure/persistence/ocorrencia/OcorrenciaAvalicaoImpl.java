@@ -17,7 +17,7 @@ public class OcorrenciaAvalicaoImpl implements OcorrenciaAvaliacaoRepository {
 
     @Override
     public OcorrenciaAvaliacao buscarOcorrenciaAvaliacao(String userId, String ocorrenciaId) {
-        return ocorrenciaAvaliacaoRepositoryMongo.findByCodOcorrenciaAndCodUsuario(ocorrenciaId, ocorrenciaId).orElseThrow(()-> new RuntimeException("nao achei nenhuma ocorrenciaavaliação"));
+        return ocorrenciaAvaliacaoRepositoryMongo.findByCodOcorrenciaAndCodUsuario(ocorrenciaId, ocorrenciaId).orElse(null);
     }
 
 }
