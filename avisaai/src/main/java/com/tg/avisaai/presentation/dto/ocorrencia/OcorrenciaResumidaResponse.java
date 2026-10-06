@@ -11,16 +11,10 @@ import com.tg.avisaai.model.valueobjects.Localizacao;
 
 
 
-public record OcorrenciaResponse( 
-    
-
+public record OcorrenciaResumidaResponse( 
+    String codigoString,
     String categoriaNome,
-    String descricao,
-    LocalDateTime dataOcorrencia,
-    String urlFoto,
     Localizacao localizacao,
-    Long avaliacoesPositivas,
-    Long avaliacoesNegativas,
     StatusOcorrencia statusOcorrencia
 ) {
 

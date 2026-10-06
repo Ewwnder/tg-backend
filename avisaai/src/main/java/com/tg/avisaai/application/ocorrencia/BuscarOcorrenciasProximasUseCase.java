@@ -8,6 +8,7 @@ import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResponse;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResumidaResponse;
 
 @Service 
 public class BuscarOcorrenciasProximasUseCase {
@@ -22,26 +23,22 @@ public class BuscarOcorrenciasProximasUseCase {
        
     }
 
-    public List<OcorrenciaResponse> executar(String latitude, String longitude){
+    public List<OcorrenciaResumidaResponse> executar(String latitude, String longitude){
         List<Ocorrencia> listaOcorrenciasBanco = ocorrenciaRepository.buscarPorLocalizacaoProxima(latitude, longitude, 0.5);
 
-        List<OcorrenciaResponse> listarReponse = listaOcorrenciasBanco.stream()
+        List<OcorrenciaResumidaResponse> listarReponse = listaOcorrenciasBanco.stream()
                                 .map(ocorrencia -> converterParaResponse(ocorrencia))
                                 .toList();
 
         return listarReponse;
     }
 
-    public OcorrenciaResponse converterParaResponse(Ocorrencia ocorrencia){
-        return new OcorrenciaResponse(
-            ocorrencia.getCategoriaNome(), 
-            ocorrencia.getDescricao(), 
-            ocorrencia.getDataOcorrencia(), 
-            ocorrencia.getUrlFoto(), 
-            ocorrencia.getLocalizacao(), 
-            ocorrencia.getAvaliacoesPositivas(), 
-            ocorrencia.getAvaliacoesNegativas(), 
-            ocorrencia.getStatusOcorrencia());
+    public OcorrenciaResumidaResponse converterParaResponse(Ocorrencia ocorrencia){
+        return new OcorrenciaResumidaResponse(
+           ocorrencia.getId(),
+            ocorrencia.getCategoriaNome(),
+        ocorrencia.getLocalizacao(),
+    ocorrencia.getStatusOcorrencia());
     }
 }
 
