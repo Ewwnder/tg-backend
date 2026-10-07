@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.tg.avisaai.application.ocorrencia.AtualizarStatusOcorrenciaUseCase;
 import com.tg.avisaai.application.ocorrencia.AvaliarOcorrenciaUseCase;
 import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciaPorIdUseCase;
 import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciasProximasUseCase;
@@ -32,12 +33,15 @@ import org.springframework.data.domain.Sort.Direction;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PutMapping;
+
 
 
 
@@ -51,19 +55,21 @@ public class OcorrenciaController {
     private final FotoStorageRepository fotoStorageRepository;
     private final BuscarOcorrenciaPorIdUseCase buscarOcorrenciaPorIdUseCase;
     private final AvaliarOcorrenciaUseCase avaliarOcorrenciaUseCase;
-    private SecurityUtils securityUtils;
+    private final AtualizarStatusOcorrenciaUseCase atualizarStatusOcorrenciaUseCase;
     public OcorrenciaController(RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase, 
         FotoStorageRepository fotoStorageRepository, 
         BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase,
         ListarOcorrenciasUseCase listarOcorrenciasUseCase,
         BuscarOcorrenciaPorIdUseCase buscarOcorrenciaPorIdUseCase,
-        AvaliarOcorrenciaUseCase avaliarOcorrenciaUseCase){
+        AvaliarOcorrenciaUseCase avaliarOcorrenciaUseCase,
+        AtualizarStatusOcorrenciaUseCase atualizarStatusOcorrenciaUseCase){
         this.registrarOcorrenciaUseCase = registrarOcorrenciaUseCase;
         this.fotoStorageRepository = fotoStorageRepository;
         this.buscarOcorrenciasProximasUseCase = buscarOcorrenciasProximasUseCase;
         this.listarOcorrenciasUseCase = listarOcorrenciasUseCase;
         this.buscarOcorrenciaPorIdUseCase = buscarOcorrenciaPorIdUseCase;
         this.avaliarOcorrenciaUseCase = avaliarOcorrenciaUseCase;
+        this.atualizarStatusOcorrenciaUseCase = atualizarStatusOcorrenciaUseCase;
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -90,7 +96,7 @@ public class OcorrenciaController {
     public ResponseEntity<OcorrenciaCompletaResponse> buscarOcorrenciaPorId(@PathVariable String id, Authentication authentication) {
         String usuarioIdLogado = null;
         if (authentication != null && authentication.isAuthenticated()) {
-            usuarioIdLogado = securityUtils.getUsuarioIdLogado(); 
+            usuarioIdLogado = SecurityUtils.getUsuarioIdLogado(); 
         }
 
         return ResponseEntity.ok(buscarOcorrenciaPorIdUseCase.executar(id, usuarioIdLogado));
@@ -100,10 +106,18 @@ public class OcorrenciaController {
     public ResponseEntity<String> avaliarOcorrencia(@PathVariable String id, @RequestParam String tipoAvaliacao, Authentication authentication) {
         String usuarioIdLogado = null;
         if (authentication != null && authentication.isAuthenticated()) {
-            usuarioIdLogado = securityUtils.getUsuarioIdLogado(); 
+            usuarioIdLogado = SecurityUtils.getUsuarioIdLogado(); 
         }
         avaliarOcorrenciaUseCase.executar(tipoAvaliacao, id, usuarioIdLogado);
         return ResponseEntity.ok("Avaliado com sucesso");
+    }
+
+    @PreAuthorize("hasRole('ADMIN')")
+    @PutMapping("{id}")
+    public ResponseEntity<Void> atualizarStatus(@PathVariable String id, @RequestParam String novoStatus) {
+        
+        atualizarStatusOcorrenciaUseCase.executar(id, novoStatus);
+        return ResponseEntity.noContent().build();
     }
     
     
