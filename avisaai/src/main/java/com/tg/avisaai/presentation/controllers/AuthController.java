@@ -3,10 +3,13 @@ package com.tg.avisaai.presentation.controllers;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.tg.avisaai.application.auth.JwtRefreshService;
+import com.tg.avisaai.application.auth.JwtService;
 import com.tg.avisaai.application.auth.RealizarLoginUseCase;
 import com.tg.avisaai.presentation.dto.auth.AuthLoginRequest;
 import com.tg.avisaai.presentation.dto.auth.AuthResponse;
 
+import io.jsonwebtoken.Jwt;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -15,6 +18,8 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 import jakarta.validation.Valid;
+
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -28,9 +33,16 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class AuthController {
 
     private final RealizarLoginUseCase realizarLoginUseCase;
+    private final JwtService jwtService;
+    private final JwtRefreshService jwtRefreshService;
 
-    public AuthController(RealizarLoginUseCase realizarLoginUseCase) {
+    public AuthController(RealizarLoginUseCase realizarLoginUseCase,
+        JwtRefreshService jwtRefreshService,
+        JwtService jwtService
+    ) {
         this.realizarLoginUseCase = realizarLoginUseCase;
+        this.jwtRefreshService = jwtRefreshService;
+        this.jwtService = jwtService;
     }
 
     @Operation(summary = "Endpoint de login", description = """
@@ -45,8 +57,21 @@ public class AuthController {
     })
     @PostMapping("login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody AuthLoginRequest authRequest) {
-        String token = realizarLoginUseCase.executar(authRequest);
-        return ResponseEntity.ok(new AuthResponse(token));
+        AuthResponse response = realizarLoginUseCase.executar(authRequest);
+        return ResponseEntity.ok(response);
     }
+
+    @PostMapping("refresh")
+    public ResponseEntity<?> refreshToken(@RequestBody Map<String, String> request) {
+        String refreshToken = request.get("refreshToken");
+        boolean expirado = jwtRefreshService.verificarExpiracao(refreshToken);
+        if(expirado){
+            return ResponseEntity.badRequest().body("Refresh token expirado! Faça o login novamente.");
+        }
+        String newJwt = jwtService.renovarAccessToken(refreshToken);
+        return ResponseEntity.ok(Map.of("accessToken", newJwt));
+        
+    }
+    
     
 }

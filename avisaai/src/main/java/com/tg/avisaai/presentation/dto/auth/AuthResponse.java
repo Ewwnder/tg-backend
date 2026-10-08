@@ -7,5 +7,6 @@ public record AuthResponse(
 @Schema(description = "Token JWT gerado após autenticação bem sucedida, deve ser utilizado nos headers das próximas requisições junto do texto 'Bearer'",
     example = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
 )
-String token
+String accessToken,
+String refreshToken
 ){}
