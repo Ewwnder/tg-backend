@@ -8,6 +8,8 @@ import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.infrastructure.persistence.jwt.RefreshTokenRepository;
+import com.tg.avisaai.model.Usuario.UsuarioRepository;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -21,12 +23,19 @@ public class JwtService {
     @Value("${jwt.expiration-time}")
     private long expirationTime;
 
+    @Value ("${jwt.refreshExpirationMs}")
+    private Long refreshTokenDurationMs;
+
+    private final RefreshTokenRepository refreshTokenRepository;
+    private final UsuarioRepository userRepository;
+
+
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
 
 
-    public String gerarToken(String userId, String role) {
+    public String gerarAccessToken(String userId, String role) {
        return Jwts.builder()
             .subject(userId)
             .claim("role", role)

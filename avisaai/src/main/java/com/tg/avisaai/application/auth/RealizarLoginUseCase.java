@@ -40,7 +40,7 @@ public class RealizarLoginUseCase {
             throw new IllegalArgumentException("Senhas não batem");
         }   
 
-        return jwtService.gerarToken(usuario.getId(), usuario.getRole().name());
+        return jwtService.gerarAccessToken(usuario.getId(), usuario.getRole().name());
 
 
     }
