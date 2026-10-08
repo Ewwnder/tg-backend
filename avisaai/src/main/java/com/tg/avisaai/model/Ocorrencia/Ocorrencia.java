@@ -43,7 +43,8 @@ public class Ocorrencia {
     
     @GeoSpatialIndexed(type = GeoSpatialIndexType.GEO_2DSPHERE)     
     private GeoJsonPoint geoLocalizacao;
-   
+    
+
     public Ocorrencia(){}
     public Ocorrencia(String usuarioId, String categoriaId, String categoriaNome, String descricao,
         String urlFoto, Localizacao localizacao, GeoJsonPoint geoLocalizacao){
