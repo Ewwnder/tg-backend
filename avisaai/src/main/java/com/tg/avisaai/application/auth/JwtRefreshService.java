@@ -15,7 +15,6 @@ import com.tg.avisaai.model.Usuario.UsuarioRepository;
 @Service 
 public class JwtRefreshService {
 
-    private final UsuarioController usuarioController;
 
     @Value ("${jwt.refreshExpirationMs}")
     private Long refreshTokenDurationMs;
@@ -24,10 +23,9 @@ public class JwtRefreshService {
     private final UsuarioRepository userRepository;
 
     
-    public JwtRefreshService(RefreshTokenRepository repo, UsuarioRepository userRepo, UsuarioController usuarioController) {
+    public JwtRefreshService(RefreshTokenRepository repo, UsuarioRepository userRepo) {
         this.refreshTokenRepository = repo;
         this.userRepository = userRepo;
-        this.usuarioController = usuarioController;
     }
 
     public RefreshToken criarRefreshToken(String userId){

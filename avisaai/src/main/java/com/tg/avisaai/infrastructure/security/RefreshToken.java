@@ -23,6 +23,14 @@ public class RefreshToken {
     @Indexed (unique = true)
     private String token;
 
-    @Indexed (expireAfter = 0)
+    @Indexed (expireAfter = "0s")
     private Instant dataExpiracao;
+
+    public RefreshToken(){}
+
+    public RefreshToken(String usuarioId, String token, Instant dataExpiracao){
+        this.usuarioId = usuarioId;
+        this.token = token;
+        this.dataExpiracao = dataExpiracao;
+    }
 }
