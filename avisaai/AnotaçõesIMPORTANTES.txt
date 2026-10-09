@@ -1,6 +1,7 @@
 Banco de dados:
 - Criado index
 - Criado "CodigoVerificacao"
+- Criado "RefreshToken"
 
 Modelagem Diagrama de Classes:
 -Usuário:
