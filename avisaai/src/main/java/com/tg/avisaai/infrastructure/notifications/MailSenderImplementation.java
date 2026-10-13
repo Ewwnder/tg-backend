@@ -47,4 +47,24 @@ public class MailSenderImplementation {
 
         emailSender.send(message);
     }
+
+    @Async
+    public void enviarLinkRedefinirSenha(String destinatario, String nomeUsuario, String token) throws MessagingException {
+        Context context = new Context();
+        context.setVariable("nome", nomeUsuario);
+        String link = "https://app.seudominio.com/reset-password?".concat(token);
+        context.setVariable("link", link);
+
+        String htmlContent = templateEngine.process("email-esqueci-a-senha", context);
+
+        MimeMessage message = emailSender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+
+        helper.setFrom("gea.fatec.itu@gmail.com");
+        helper.setTo(destinatario);
+        helper.setSubject("Redefinição de senha");
+        helper.setText(htmlContent, true);
+        emailSender.send(message);
+
+    }
 }
