@@ -1,12 +1,10 @@
 package com.tg.avisaai.application.auth;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
-import com.tg.avisaai.infrastructure.security.RefreshToken;
+import com.tg.avisaai.infrastructure.security.security_entities.RefreshToken;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.CPF;

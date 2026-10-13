@@ -1,4 +1,4 @@
-package com.tg.avisaai.infrastructure.security;
+package com.tg.avisaai.infrastructure.security.security_entities;
 
 import java.time.Instant;
 

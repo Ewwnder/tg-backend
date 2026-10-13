@@ -7,8 +7,8 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.tg.avisaai.infrastructure.persistence.jwt.RefreshTokenRepository;
-import com.tg.avisaai.infrastructure.security.RefreshToken;
+import com.tg.avisaai.infrastructure.persistence.security_persistence.RefreshTokenRepository;
+import com.tg.avisaai.infrastructure.security.security_entities.RefreshToken;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 
