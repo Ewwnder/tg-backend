@@ -1,12 +1,10 @@
 package com.tg.avisaai.presentation.controllers;
 
+import com.tg.avisaai.application.auth.*;
+import com.tg.avisaai.presentation.dto.auth.AuthRedefinirSenhaRequest;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.tg.avisaai.application.auth.EsqueciASenhaUseCase;
-import com.tg.avisaai.application.auth.JwtRefreshService;
-import com.tg.avisaai.application.auth.JwtService;
-import com.tg.avisaai.application.auth.RealizarLoginUseCase;
 import com.tg.avisaai.presentation.dto.auth.AuthLoginRequest;
 import com.tg.avisaai.presentation.dto.auth.AuthResponse;
 
@@ -22,6 +20,7 @@ import org.springframework.http.MediaType;
 
 import jakarta.validation.Valid;
 
+import java.lang.annotation.Repeatable;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,16 +40,18 @@ public class AuthController {
     private final JwtService jwtService;
     private final JwtRefreshService jwtRefreshService;
     private final EsqueciASenhaUseCase esqueciASenhaUseCase;
-
+    private final RedefinirASenhaUseCase redefinirASenhaUseCase;
     public AuthController(RealizarLoginUseCase realizarLoginUseCase,
         JwtRefreshService jwtRefreshService,
         JwtService jwtService,
-        EsqueciASenhaUseCase esqueciASenhaUseCase
+        EsqueciASenhaUseCase esqueciASenhaUseCase,
+        RedefinirASenhaUseCase redefinirASenhaUseCase
     ) {
         this.realizarLoginUseCase = realizarLoginUseCase;
         this.jwtRefreshService = jwtRefreshService;
         this.jwtService = jwtService;
         this.esqueciASenhaUseCase = esqueciASenhaUseCase;
+        this.redefinirASenhaUseCase = redefinirASenhaUseCase;
     }
 
     @Operation(summary = "Endpoint de login", description = """
@@ -87,6 +88,12 @@ public class AuthController {
         esqueciASenhaUseCase.executar(request);
         return ResponseEntity.ok("Caso você tenha um usuário cadastrado, será enviado um e-mail contendo o acesso para redefinição da senha");
         
+    }
+
+    @PostMapping("redefinir-senha")
+    public ResponseEntity<String> redefinirSenha(@RequestBody AuthRedefinirSenhaRequest request){
+        redefinirASenhaUseCase.executar(request);
+        return ResponseEntity.ok("Senha redefinida com sucesso!");
     }
     
     
