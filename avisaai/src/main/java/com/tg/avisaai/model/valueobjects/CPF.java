@@ -2,19 +2,21 @@ package com.tg.avisaai.model.valueobjects;
 
 import java.util.Objects;
 
+import com.tg.avisaai.application.exceptions.DomainException;
+
 public class CPF {
 
     private final String value;
 
     public CPF(String value) {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("CPF não pode ser nulo ou vazio.");
+            throw new DomainException("CPF não pode ser nulo ou vazio.");
         }
 
         String digitsOnly = value.replaceAll("\\D", "");
 
         if (!isValidCpf(digitsOnly)) {
-            throw new IllegalArgumentException("CPF inválido: " + value);
+            throw new DomainException("CPF inválido: " + value);
         }
 
         this.value = digitsOnly;

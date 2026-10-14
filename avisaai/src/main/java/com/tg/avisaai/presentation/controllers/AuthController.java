@@ -57,7 +57,7 @@ public class AuthController {
 
     @Operation(summary = "Endpoint de login", description = """
     Este endpoint recebe o login (e-mail ou cpf) e senha, verifica se os dados
-    batem e autentica o usuário retornando um token JWT""")
+    batem e autentica o usuário retornando um token JWT e um RefreshToken""")
     @ApiResponses(value={
         @ApiResponse(responseCode = "200", description = "Usuário autenticado com sucesso", content = @Content(
             mediaType = MediaType.APPLICATION_JSON_VALUE,
@@ -65,9 +65,7 @@ public class AuthController {
         )),
         @ApiResponse(responseCode = "400", description = "Credenciais inválidas ou e-mail ainda não verificado", content = @Content (
             mediaType = MediaType.APPLICATION_JSON_VALUE,
-        examples = @ExampleObject(
-            value = "{\"status\": 400, \"message\": \"Credenciais inválidas ou e-mail ainda não verificado\"}"
-        )
+            examples = @ExampleObject(value = "{\"status\": 400, \"message\": \"Credenciais inválidas ou e-mail ainda não verificado\"}")
         ))
     })
     @PostMapping("login")
@@ -76,6 +74,9 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
+    @Operation (summary = "Endpoint para obter novo AccessToken", description = """
+            Este endpoint recebe o RefreshToken que o usuário recebeu ao realizar o login e retorna um novo AccessToken JWT caso o RefreshToken ainda seja válido
+            """)
     @PostMapping("refresh")
     public ResponseEntity<?> refreshToken(@RequestBody Map<String, String> request) {
         String refreshToken = request.get("refreshToken");

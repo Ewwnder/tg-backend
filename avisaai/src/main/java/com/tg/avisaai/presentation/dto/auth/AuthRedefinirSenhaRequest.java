@@ -11,7 +11,9 @@ import jakarta.validation.constraints.NotNull;
 @Schema (description = "DTO para redefinição de senha")
 public record AuthRedefinirSenhaRequest(
         @NotBlank
-        @Schema (description = "Token incluído no link enviado no e-mail de redefinição de senha")
+        @Schema (description = "Token incluído no link enviado no e-mail de redefinição de senha",
+                example = ""
+        )
         String token,
         
         @NotBlank
@@ -20,7 +22,9 @@ public record AuthRedefinirSenhaRequest(
         String novaSenha,
         
         @NotBlank
-        @Schema (description = "Confirmação da nova senha, deve bater com a informada previamente")
+        @Schema (description = "Confirmação da nova senha, deve bater com a informada previamente",
+                example = "12345Aa!"
+        )
         @Password(message = "A confirmação da nova senha não segue o padrão")
         String novaSenhaConfirm
 ) {

@@ -1,6 +1,9 @@
 package com.tg.avisaai.model.valueobjects;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
+
+import com.tg.avisaai.application.exceptions.DomainException;
+
 import java.util.Objects;
 
 public class Senha {
@@ -11,7 +14,7 @@ public class Senha {
    
     private Senha(String value) {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("A senha não pode ser vazia.");
+            throw new DomainException("A senha não pode ser vazia.");
         }
         this.value = value;
     }
@@ -19,7 +22,7 @@ public class Senha {
    
     public static Senha create(String rawPassword, PasswordEncoder encoder) {
         if (rawPassword == null || !rawPassword.matches(PASSWORD_PATTERN)) {
-            throw new IllegalArgumentException("A senha não atende aos requisitos mínimos de segurança.");
+            throw new DomainException("A senha não atende aos requisitos mínimos de segurança.");
         }
         return new Senha(encoder.encode(rawPassword));
     }

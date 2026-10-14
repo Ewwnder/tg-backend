@@ -4,6 +4,8 @@ import java.io.ObjectInputFilter.Status;
 
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.application.exceptions.BusinessException;
+import com.tg.avisaai.application.exceptions.DomainException;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
@@ -21,7 +23,7 @@ public class AtualizarStatusOcorrenciaUseCase {
         Ocorrencia ocorrencia = ocorrenciaRepository.buscarPorId(ocorrenciaId);
         if(ocorrencia.getStatusOcorrencia() == StatusOcorrencia.CONCLUIDO || 
         ocorrencia.getStatusOcorrencia() == StatusOcorrencia.ARQUIVADO){
-            throw new RuntimeException("Não pode atualizar uma ocorrência já concluída ou atualizada");
+            throw new BusinessException("Não pode atualizar uma ocorrência já concluída ou atualizada");
         }
 
         StatusOcorrencia statusNovo = StatusOcorrencia.doTexto(novoStatus);

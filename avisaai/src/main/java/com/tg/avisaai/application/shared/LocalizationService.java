@@ -9,6 +9,7 @@ import org.springframework.web.client.RestTemplate;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tg.avisaai.application.exceptions.ExternalResourceException;
 import com.tg.avisaai.presentation.dto.localizacao.LocalizacaoResponse;
 
 @Service 
@@ -48,7 +49,7 @@ public class LocalizationService {
 
            return new LocalizacaoResponse(longi, lat, logradouro, bairro, cidade, estado);
         } catch(Exception e){
-            throw new Exception(e.getMessage());
+            throw new ExternalResourceException("Algum erro ocorreu ao buscar os dados da coordenada informada usando a API do OpenStreetMap: " +e.getMessage()); 
         }
     }
       

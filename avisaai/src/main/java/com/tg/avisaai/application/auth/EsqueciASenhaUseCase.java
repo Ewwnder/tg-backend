@@ -1,5 +1,6 @@
 package com.tg.avisaai.application.auth;
 
+import com.tg.avisaai.application.exceptions.NotFoundException;
 import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
 import jakarta.mail.MessagingException;
 import org.springframework.stereotype.Service;
@@ -36,7 +37,7 @@ public class EsqueciASenhaUseCase {
 
         Usuario usuario = usuarioRepository.buscarPeloCpf(new CPF(request.cpf()));
         if(usuario==null){
-            throw new RuntimeException("Usuário com o CPF informado não existe");
+            throw new NotFoundException("Usuário com o CPF informado não existe");
         }
         RedefinirSenhaToken tokenExistente = redefinirSenhaTokenRepository.findByUsuarioId(usuario.getId()).orElse(null);
         if(tokenExistente==null){
@@ -44,10 +45,8 @@ public class EsqueciASenhaUseCase {
             redefinirSenhaTokenRepository.save(tokenExistente);
         }
 
-        try {
-            mailSenderImplementation.enviarLinkRedefinirSenha(usuario.getEmail().getValue(), usuario.getNome(), tokenExistente.getToken());
-        } catch (MessagingException e) {
-            throw new RuntimeException(e);
-        }
+       
+        mailSenderImplementation.enviarLinkRedefinirSenha(usuario.getEmail().getValue(), usuario.getNome(), tokenExistente.getToken());
+        
     }   
 }

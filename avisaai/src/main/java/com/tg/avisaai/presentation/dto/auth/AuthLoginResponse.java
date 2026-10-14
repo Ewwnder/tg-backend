@@ -10,7 +10,7 @@ public record AuthLoginResponse(
 String accessToken,
 
 @Schema (description = "Refresh Token JWT gerado após autenticação bem sucedida, deve ser usada no endpoint /auth/refresh para conseguir outro um Access Token quando o atual expirar",
-    example = ""
+    example = "22fbeb74-51fa-41c3..."
 )
 String refreshToken
 ){}
