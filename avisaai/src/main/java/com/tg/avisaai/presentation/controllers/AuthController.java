@@ -29,6 +29,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import com.tg.avisaai.presentation.ApiError;
 import com.tg.avisaai.presentation.dto.auth.AuthEsqueciASenhaRequest;
 
 
@@ -63,9 +64,17 @@ public class AuthController {
             mediaType = MediaType.APPLICATION_JSON_VALUE,
             schema = @Schema(implementation = AuthLoginResponse.class)
         )),
-        @ApiResponse(responseCode = "400", description = "Credenciais inválidas ou e-mail ainda não verificado", content = @Content (
+        @ApiResponse(responseCode = "400", description = "E-mail ainda não verificado", content = @Content (
             mediaType = MediaType.APPLICATION_JSON_VALUE,
-            examples = @ExampleObject(value = "{\"status\": 400, \"message\": \"Credenciais inválidas ou e-mail ainda não verificado\"}")
+            schema = @Schema (implementation = ApiError.class),
+            examples = @ExampleObject(
+                value = "{\"status\": 400, \"message\": \"Usuário ainda não verificou o seu e-mail!\"}")
+        )),
+         @ApiResponse(responseCode = "401", description = "Senha ou login não estão corretos", content = @Content (
+            mediaType = MediaType.APPLICATION_JSON_VALUE,
+            schema = @Schema (implementation = ApiError.class),
+            examples = @ExampleObject(
+                value = "{\"status\": 401, \"message\": \"Senha ou login informado não estão corretos\"}")
         ))
     })
     @PostMapping("login")
@@ -77,6 +86,14 @@ public class AuthController {
     @Operation (summary = "Endpoint para obter novo AccessToken", description = """
             Este endpoint recebe o RefreshToken que o usuário recebeu ao realizar o login e retorna um novo AccessToken JWT caso o RefreshToken ainda seja válido
             """)
+    @ApiResponses(value={
+        @ApiResponse (responseCode = "200", description = "AccessToken gerado com sucesso", 
+            content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, examples=@ExampleObject(value = "{\"accessToken\": \"eyias...\")}"))
+        ),
+        @ApiResponse (responseCode = "400", description = "Refresh token expirado", 
+            content = @Content(mediaType = MediaType.APPLICATION_JSON_VALUE, examples = @ExampleObject (value = "Refresh token expirado! Faça o login novamente."))
+        )
+    })
     @PostMapping("refresh")
     public ResponseEntity<?> refreshToken(@RequestBody Map<String, String> request) {
         String refreshToken = request.get("refreshToken");
