@@ -2,7 +2,7 @@ package com.tg.avisaai.presentation.dto.ocorrencia;
 
 import jakarta.validation.constraints.NotNull;
 
-public record CriarOcorrenciaRequest(
+public record OcorrenciaCriarRequest(
     
     @NotNull(message = "O id da categoria não pode ser nulo")
     String categoriaId,

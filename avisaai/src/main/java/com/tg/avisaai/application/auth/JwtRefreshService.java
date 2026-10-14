@@ -29,9 +29,15 @@ public class JwtRefreshService {
     }
 
     public RefreshToken criarRefreshToken(String userId){
+        
+        RefreshToken refreshToken = refreshTokenRepository.findByUsuarioId(userId).orElse(null);
+        if(refreshToken!=null){
+            refreshTokenRepository.delete(refreshToken);
+        }
         String token = UUID.randomUUID().toString();
         Instant timeEnd = Instant.now().plusMillis(refreshTokenDurationMs);
-        RefreshToken refreshToken = new RefreshToken(userId, token, timeEnd);
+        
+        refreshToken = new RefreshToken(userId, token, timeEnd);
 
         return refreshTokenRepository.save(refreshToken);
     }
