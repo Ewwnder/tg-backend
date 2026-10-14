@@ -10,6 +10,6 @@ public interface OcorrenciaRepository {
 
     void salvar(Ocorrencia ocorrencia);
     List<Ocorrencia> buscarPorLocalizacaoProxima(String latitude, String longitude, double raio);
-    Page<Ocorrencia> buscarTodasOcorrencias(Pageable pageable);
+    Page<Ocorrencia> buscarTodasOcorrencias(String status, String categoria, Boolean feitosPorMim, Pageable pageable);
     Ocorrencia buscarPorId(String id);
 }

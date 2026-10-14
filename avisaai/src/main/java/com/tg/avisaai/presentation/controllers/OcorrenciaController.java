@@ -87,9 +87,13 @@ public class OcorrenciaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<OcorrenciaListagemResponse>> listarTodas(@PageableDefault(page = 0, size = 25, sort = "dataOcorrencia", direction = Direction.ASC) 
-    Pageable pageable) {
-        return ResponseEntity.ok(listarOcorrenciasUseCase.executar(pageable));
+    public ResponseEntity<List<OcorrenciaListagemResponse>> listarTodas(
+        @RequestParam(required = false) String status,
+        @RequestParam(required = false) String categoria,
+        @RequestParam(required = false) Boolean feitosPorMim,
+        @PageableDefault(page = 0, size = 25, sort = "dataOcorrencia", direction = Direction.ASC) 
+        Pageable pageable) {
+        return ResponseEntity.ok(listarOcorrenciasUseCase.executar(status, categoria, feitosPorMim, pageable));
     }
     
     @GetMapping("{id}")
@@ -118,6 +122,11 @@ public class OcorrenciaController {
         
         atualizarStatusOcorrenciaUseCase.executar(id, novoStatus);
         return ResponseEntity.noContent().build();
+    }
+    
+    @GetMapping("path")
+    public String getMethodName(@RequestParam String param) {
+        return new String();
     }
     
     
