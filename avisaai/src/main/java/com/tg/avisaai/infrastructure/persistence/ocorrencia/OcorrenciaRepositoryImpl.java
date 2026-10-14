@@ -1,28 +1,38 @@
 package com.tg.avisaai.infrastructure.persistence.ocorrencia;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.geo.Circle;
 import org.springframework.data.geo.Distance;
 import org.springframework.data.geo.Metrics;
 import org.springframework.data.geo.Point;
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Repository;
 
+import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacao;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
+
+import software.amazon.awssdk.services.s3.endpoints.internal.Value.Bool;
 
 @Repository
 public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
 
     private final OcorrenciaRepositoryMongo ocorrenciaRepository;
-
-    public OcorrenciaRepositoryImpl(OcorrenciaRepositoryMongo ocorrenciaRepository){
+    private final MongoTemplate mongoTemplate;
+    public OcorrenciaRepositoryImpl(OcorrenciaRepositoryMongo ocorrenciaRepository, 
+        MongoTemplate mongoTemplate){
         this.ocorrenciaRepository = ocorrenciaRepository;
+        this.mongoTemplate = mongoTemplate;
     }
 
     @Override
@@ -42,8 +52,30 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
     }
 
     @Override
-    public Page<Ocorrencia> buscarTodasOcorrencias(Pageable pageable) {
-        return ocorrenciaRepository.findAll(pageable);
+    public Page<Ocorrencia> buscarTodasOcorrencias(String status, String categoria, Boolean feitosPorMim, Pageable pageable) {
+        Query query = new Query();
+        List<Criteria> criterios = new ArrayList<>();
+
+        if(status!=null && !status.isBlank()){
+            criterios.add(Criteria.where("statusOcorrencia").is(status.toUpperCase()));
+        }
+
+        if(categoria !=null && !categoria.isBlank()){
+            criterios.add(Criteria.where("categoriaNome").is(categoria));
+        }
+        if(Boolean.TRUE.equals(feitosPorMim)){
+            criterios.add(Criteria.where("usuarioId").is(SecurityUtils.getUsuarioIdLogado()));
+        }
+
+        if(!criterios.isEmpty()){
+            query.addCriteria(new Criteria().andOperator(criterios.toArray(new Criteria[0])));
+        }
+        query.with(pageable);
+
+        long total = mongoTemplate.count(query, Ocorrencia.class);
+        List<Ocorrencia> resultado = mongoTemplate.find(query, Ocorrencia.class);
+
+        return new PageImpl<>(resultado, pageable, total);
     }
 
     @Override
