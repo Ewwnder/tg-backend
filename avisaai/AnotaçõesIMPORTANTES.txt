@@ -29,8 +29,9 @@ Casos de Uso:
     RFA0X - Buscar categoria por id 
 
     Mudar:
-    Detalhamento do caso de uso RFU09 - LISTAR OCORRENCIAS, incluir no texto que retorna a data também!
-
+    Detalhamento do caso de uso 
+        RFU09 - LISTAR OCORRENCIAS, incluir no texto que retorna a data também!
+        RFU10 - Filtrar Ocorrência - Adaptar ao invés de código da ocorrência colocar "feitosPorMim" 
 ---------------------------------
 Regras de negócio:
 - Ver se a regra de negócio no TG bate com a do código (8 caracteres, 1MAIUSCULO, 1minusculo, 1numero e 1 caracter especial)

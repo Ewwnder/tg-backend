@@ -6,11 +6,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.tg.avisaai.presentation.dto.auth.AuthLoginRequest;
-import com.tg.avisaai.presentation.dto.auth.AuthResponse;
+import com.tg.avisaai.presentation.dto.auth.AuthLoginResponse;
 
 import io.jsonwebtoken.Jwt;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -60,13 +61,18 @@ public class AuthController {
     @ApiResponses(value={
         @ApiResponse(responseCode = "200", description = "Usuário autenticado com sucesso", content = @Content(
             mediaType = MediaType.APPLICATION_JSON_VALUE,
-            schema = @Schema(implementation = AuthResponse.class)
+            schema = @Schema(implementation = AuthLoginResponse.class)
         )),
-        @ApiResponse(responseCode = "400", description = "Credenciais inválidas ou e-mail ainda não verificado")
+        @ApiResponse(responseCode = "400", description = "Credenciais inválidas ou e-mail ainda não verificado", content = @Content (
+            mediaType = MediaType.APPLICATION_JSON_VALUE,
+        examples = @ExampleObject(
+            value = "{\"status\": 400, \"message\": \"Credenciais inválidas ou e-mail ainda não verificado\"}"
+        )
+        ))
     })
     @PostMapping("login")
-    public ResponseEntity<AuthResponse> login(@Valid @RequestBody AuthLoginRequest authRequest) {
-        AuthResponse response = realizarLoginUseCase.executar(authRequest);
+    public ResponseEntity<AuthLoginResponse> login(@Valid @RequestBody AuthLoginRequest authRequest) {
+        AuthLoginResponse response = realizarLoginUseCase.executar(authRequest);
         return ResponseEntity.ok(response);
     }
 
