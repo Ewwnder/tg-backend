@@ -7,6 +7,7 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.application.exceptions.NotFoundException;
 import com.tg.avisaai.infrastructure.persistence.security_persistence.RefreshTokenRepository;
 import com.tg.avisaai.infrastructure.security.security_entities.RefreshToken;
 import com.tg.avisaai.model.Usuario.Usuario;
@@ -43,12 +44,12 @@ public class JwtRefreshService {
     }
 
     public Usuario retornarUserDoToken(String refreshToken){
-        RefreshToken refresh = refreshTokenRepository.findByToken(refreshToken).orElseThrow(()-> new RuntimeException("Refresh token não encontrado!"));
+        RefreshToken refresh = refreshTokenRepository.findByToken(refreshToken).orElseThrow(()-> new NotFoundException("Refresh token não encontrado!"));
         return userRepository.buscarPeloId(refresh.getUsuarioId());
     }   
 
     public boolean verificarExpiracao(String refreshToken) {
-        RefreshToken refresh = refreshTokenRepository.findByToken(refreshToken).orElseThrow(()-> new RuntimeException("Refresh token não encontrado!"));
+        RefreshToken refresh = refreshTokenRepository.findByToken(refreshToken).orElseThrow(()-> new NotFoundException("Refresh token não encontrado!"));
 
         if(refresh.getDataExpiracao().isBefore(Instant.now())){
             refreshTokenRepository.delete(refresh);

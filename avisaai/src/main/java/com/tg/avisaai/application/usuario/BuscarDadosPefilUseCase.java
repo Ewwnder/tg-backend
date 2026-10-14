@@ -4,6 +4,7 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.application.exceptions.NotAuthenticatedException;
 import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
@@ -24,7 +25,7 @@ public class BuscarDadosPefilUseCase {
         if(authentication != null && authentication.isAuthenticated()){
             return converterParaDto(usuarioRepository.buscarPeloId(SecurityUtils.getUsuarioIdLogado()));
         }
-        throw new RuntimeException("Usuário não autenticado.");
+        throw new NotAuthenticatedException("Usuário não autenticado ou AccessToken inválido.");
         
     }
 

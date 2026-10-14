@@ -44,7 +44,7 @@ public class CategoriaController {
     }
 
     @PostMapping
-    public ResponseEntity<?> cadastrar(@RequestBody @Valid CategoriaCadastroRequest request) {
+    public ResponseEntity<String> cadastrar(@RequestBody @Valid CategoriaCadastroRequest request) {
         
         cadastrarCategoriaUseCase.executar(request);
         return ResponseEntity.ok("""
@@ -53,7 +53,7 @@ public class CategoriaController {
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<?> inativar(@PathVariable String id){
+    public ResponseEntity<Void> inativar(@PathVariable String id){
         inativarCategoriaUseCase.executar(id);
         return ResponseEntity.noContent().build();
     }

@@ -2,6 +2,8 @@ package com.tg.avisaai.application.usuario;
 
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.application.exceptions.BusinessException;
+import com.tg.avisaai.application.exceptions.DomainException;
 import com.tg.avisaai.application.shared.ValidarCodigoService;
 import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
@@ -29,8 +31,8 @@ public class AtualizarUsuarioUseCase {
 
     public void executar(String id, UsuarioAtualizarRequest request){
       
-         if(usuarioRepository.existePeloEmail(new Email(request.email()))){
-            throw new IllegalArgumentException("Já existe usuario com esse e-mail");
+        if(usuarioRepository.existePeloEmail(new Email(request.email()))){
+            throw new BusinessException("Já existe usuario com esse e-mail");
         }
         Usuario usuario = usuarioRepository.buscarPeloId(id);
         usuario.setNome(request.nome());
@@ -39,12 +41,9 @@ public class AtualizarUsuarioUseCase {
         usuario.setVerificado(false);
         CodigoVerificacao codigo = validarCodigoService.gerarCodigoVerificacao(request.email());
         usuarioRepository.atualizar(usuario);
-         try {
-            mailSenderImplementation.enviarCodigoVerificacao(request.email(), request.nome(), codigo.getCodigo());
-        } catch (MessagingException e) {
-           
-            e.printStackTrace();
-        }
+         
+        mailSenderImplementation.enviarCodigoVerificacao(request.email(), request.nome(), codigo.getCodigo());
+        
         
     }
 

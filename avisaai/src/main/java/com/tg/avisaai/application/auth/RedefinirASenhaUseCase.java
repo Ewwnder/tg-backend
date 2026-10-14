@@ -1,5 +1,8 @@
 package com.tg.avisaai.application.auth;
 
+import com.tg.avisaai.application.exceptions.NotAuthenticatedException;
+import com.tg.avisaai.application.exceptions.NotFoundException;
+import com.tg.avisaai.application.exceptions.RequisicaoInvalidaException;
 import com.tg.avisaai.infrastructure.persistence.security_persistence.RedefinirSenhaTokenRepository;
 import com.tg.avisaai.infrastructure.security.security_entities.RedefinirSenhaToken;
 import com.tg.avisaai.infrastructure.validations.password.Password;
@@ -28,9 +31,9 @@ public class RedefinirASenhaUseCase {
         String senha = request.novaSenha();
         String senhaConfirm = request.novaSenhaConfirm();
         if(!senha.equals(senhaConfirm)){
-            throw new IllegalArgumentException("Senha e confirmação não batem");
+            throw new RequisicaoInvalidaException("Senha e confirmação não batem");
         }
-        RedefinirSenhaToken redefinirSenhaToken = redefinirSenhaTokenRepository.findByToken(request.token()).orElseThrow(()-> new RuntimeException("Token inválido"));
+        RedefinirSenhaToken redefinirSenhaToken = redefinirSenhaTokenRepository.findByToken(request.token()).orElseThrow(()-> new NotFoundException("Token de redefinição de senha não encontrado"));
         Usuario usuario = usuarioRepository.buscarPeloId(redefinirSenhaToken.getUsuarioId());
 
         usuario.alterarSenha(senha, passwordEncoder);

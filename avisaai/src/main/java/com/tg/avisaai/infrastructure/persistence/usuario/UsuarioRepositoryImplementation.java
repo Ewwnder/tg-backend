@@ -1,9 +1,7 @@
 package com.tg.avisaai.infrastructure.persistence.usuario;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 
-import javax.management.RuntimeErrorException;
 
 import org.springframework.stereotype.Repository;
 

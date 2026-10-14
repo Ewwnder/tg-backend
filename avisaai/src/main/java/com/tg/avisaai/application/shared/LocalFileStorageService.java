@@ -1,6 +1,9 @@
 package com.tg.avisaai.application.shared;
 
 import com.tg.avisaai.application.categoria.InativarCategoriaUseCase;
+import com.tg.avisaai.application.exceptions.BusinessException;
+import com.tg.avisaai.application.exceptions.DomainException;
+import com.tg.avisaai.application.exceptions.ExternalResourceException;
 import com.tg.avisaai.model.Ocorrencia.FotoStorageRepository;
 
 import java.io.File;
@@ -28,7 +31,7 @@ public class LocalFileStorageService implements FotoStorageRepository{
         try{
             long tamanhoMaximo = 5 *1024*1024;
             if(arqFile.getSize()>tamanhoMaximo){
-                throw new IllegalArgumentException("Tamanho da imagem é superior a 5MB.");
+                throw new BusinessException("Tamanho da imagem é superior a 5MB.");
             }
 
             if(arqFile.isEmpty()){
@@ -47,7 +50,7 @@ public class LocalFileStorageService implements FotoStorageRepository{
 
             return "/uploads/" + nomeUnico;
         }catch(Exception e){
-            throw new RuntimeException(e.getMessage());
+            throw new ExternalResourceException("Ocorreu algum erro ao enviar a imagem para armazernar localmente no servidor: " + e.getMessage());
         }
     }
 }
