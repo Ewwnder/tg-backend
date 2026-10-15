@@ -3,27 +3,9 @@
   <component name="CompilerConfiguration">
     <annotationProcessing>
       <profile default="true" name="Default" enabled="true" />
-<<<<<<< HEAD
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="avisaai" target="17" />
     </bytecodeTargetLevel>
-=======
-      <profile name="Annotation profile for avisaai" enabled="true">
-        <sourceOutputDir name="target/generated-sources/annotations" />
-        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
-        <outputRelativeToContentRoot value="true" />
-        <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar" />
-        </processorPath>
-        <module name="avisaai" />
-      </profile>
-    </annotationProcessing>
-  </component>
-  <component name="JavacSettings">
-    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
-      <module name="avisaai" options="-parameters" />
-    </option>
->>>>>>> 3ec22d269400b69d98e19b5491c3aed43eca3629
   </component>
 </project>
