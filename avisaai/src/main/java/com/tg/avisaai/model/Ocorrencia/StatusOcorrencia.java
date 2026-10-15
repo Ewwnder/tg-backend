@@ -1,5 +1,7 @@
 package com.tg.avisaai.model.Ocorrencia;
 
+import com.tg.avisaai.application.exceptions.DomainException;
+
 public enum StatusOcorrencia {
     PENDENTE,
     EM_ANDAMENTO,
@@ -11,7 +13,7 @@ public enum StatusOcorrencia {
         try {
             return StatusOcorrencia.valueOf(texto.toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new RuntimeException("Status Ocorrencia inválido");
+            throw new DomainException("Status ocorrencia inválido, os válidos são: PENDENTE, EM_ANDAMENTO, ARQUIVADO, CONCLUIDO");
         }
     }
 }

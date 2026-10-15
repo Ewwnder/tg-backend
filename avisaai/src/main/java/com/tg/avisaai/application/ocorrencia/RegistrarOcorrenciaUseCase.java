@@ -13,7 +13,7 @@ import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.Email;
 import com.tg.avisaai.model.valueobjects.Localizacao;
-import com.tg.avisaai.presentation.dto.ocorrencia.CriarOcorrenciaRequest;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaCriarRequest;
 
 @Service
 public class RegistrarOcorrenciaUseCase {
@@ -27,7 +27,7 @@ public class RegistrarOcorrenciaUseCase {
        
     }
 
-    public void executar(CriarOcorrenciaRequest request, String urlFoto){
+    public void executar(OcorrenciaCriarRequest request, String urlFoto){
         String email = SecurityContextHolder.getContext().getAuthentication().getName();
         Usuario usuario = usuarioRepository.buscarPeloEmail(new Email(email));
 

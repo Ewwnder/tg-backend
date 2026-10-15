@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 import org.thymeleaf.context.Context;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 
+import com.tg.avisaai.application.exceptions.EmailSendingException;
+
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 
@@ -27,7 +29,7 @@ public class MailSenderImplementation {
     } // Injeta o motor de templates do Thymeleaf
 
    @Async
-   public void enviarCodigoVerificacao(String destinatario, String nomeUsuario, String codigo) throws MessagingException {
+   public void enviarCodigoVerificacao(String destinatario, String nomeUsuario, String codigo) {
         // 1. Passa as variáveis para o contexto do Thymeleaf
         Context context = new Context();
         context.setVariable("nome", nomeUsuario);
@@ -38,6 +40,9 @@ public class MailSenderImplementation {
 
         // 3. Monta e envia a mensagem em HTML
         MimeMessage message = emailSender.createMimeMessage();
+        try{
+
+        
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
         helper.setFrom("gea.fatec.itu@gmail.com");
@@ -46,5 +51,33 @@ public class MailSenderImplementation {
         helper.setText(htmlContent, true); // 'true' habilita renderização HTML
 
         emailSender.send(message);
+        }catch(MessagingException e){
+            throw new EmailSendingException("Não foi possível enviar o e-mail com o código de verificação, tente novamente. Caso o erro persista contate algum administrador do sistema. Erro informado: " + e.getMessage());
+        }
+    }
+
+    @Async
+    public void enviarLinkRedefinirSenha(String destinatario, String nomeUsuario, String token) {
+        Context context = new Context();
+        context.setVariable("nome", nomeUsuario);
+        String link = "https://app.seudominio.com/reset-password?".concat(token);
+        context.setVariable("link", link);
+
+        String htmlContent = templateEngine.process("email-esqueci-a-senha", context);
+
+        MimeMessage message = emailSender.createMimeMessage();
+        try{
+
+        
+        MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+
+        helper.setFrom("gea.fatec.itu@gmail.com");
+        helper.setTo(destinatario);
+        helper.setSubject("Redefinição de senha");
+        helper.setText(htmlContent, true);
+        emailSender.send(message);
+        }catch(MessagingException e){
+            throw new EmailSendingException("Não foi possível enviar o e-mail de redefinição de senha, tente novamente. Caso o erro persista contate algum administrador do sistem. Erro informado: " + e.getMessage());
+        }
     }
 }

@@ -3,10 +3,10 @@ package com.tg.avisaai.infrastructure.persistence.categoria;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import javax.management.RuntimeErrorException;
 
 import org.springframework.stereotype.Repository;
 
+import com.tg.avisaai.application.exceptions.NotFoundException;
 import com.tg.avisaai.model.Categoria.Categoria;
 import com.tg.avisaai.model.Categoria.CategoriaRepository;
 
@@ -45,7 +45,7 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
 
     @Override
     public Categoria buscarPeloId(String id) {
-       return repoMongo.findById(id).orElseThrow(()->new RuntimeErrorException(null));
+       return repoMongo.findById(id).orElseThrow(()->new NotFoundException("Categoria de id: " + id + " não existe"));
     }
 
     @Override

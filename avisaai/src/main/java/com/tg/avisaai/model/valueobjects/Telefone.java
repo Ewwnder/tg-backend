@@ -2,6 +2,8 @@ package com.tg.avisaai.model.valueobjects;
 
 import java.util.Objects;
 
+import com.tg.avisaai.application.exceptions.DomainException;
+
 public class Telefone {
 
     private static final String PHONE_PATTERN = "^(?:55)?([1-9]{2})(?:9[1-9]\\d{7}|[2-5]\\d{7})$";
@@ -9,13 +11,13 @@ public class Telefone {
 
     public Telefone(String value) {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("Telefone não pode ser nulo ou vazio.");
+            throw new DomainException("Telefone não pode ser nulo ou vazio.");
         }
 
         String digitsOnly = value.replaceAll("\\D", "");
 
         if (!digitsOnly.matches(PHONE_PATTERN)) {
-            throw new IllegalArgumentException("Telefone inválido: " + value);
+            throw new DomainException("Telefone inválido: " + value + " siga os padrões: (XX) XXXXX-XXXX ou (XX) XXXX-XXXX");
         }
 
         this.value = digitsOnly;

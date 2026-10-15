@@ -7,8 +7,9 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.tg.avisaai.infrastructure.persistence.jwt.RefreshTokenRepository;
-import com.tg.avisaai.infrastructure.security.RefreshToken;
+import com.tg.avisaai.application.exceptions.NotFoundException;
+import com.tg.avisaai.infrastructure.persistence.security_persistence.RefreshTokenRepository;
+import com.tg.avisaai.infrastructure.security.security_entities.RefreshToken;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 
@@ -29,20 +30,26 @@ public class JwtRefreshService {
     }
 
     public RefreshToken criarRefreshToken(String userId){
+        
+        RefreshToken refreshToken = refreshTokenRepository.findByUsuarioId(userId).orElse(null);
+        if(refreshToken!=null){
+            refreshTokenRepository.delete(refreshToken);
+        }
         String token = UUID.randomUUID().toString();
         Instant timeEnd = Instant.now().plusMillis(refreshTokenDurationMs);
-        RefreshToken refreshToken = new RefreshToken(userId, token, timeEnd);
+        
+        refreshToken = new RefreshToken(userId, token, timeEnd);
 
         return refreshTokenRepository.save(refreshToken);
     }
 
     public Usuario retornarUserDoToken(String refreshToken){
-        RefreshToken refresh = refreshTokenRepository.findByToken(refreshToken).orElseThrow(()-> new RuntimeException("Refresh token não encontrado!"));
+        RefreshToken refresh = refreshTokenRepository.findByToken(refreshToken).orElseThrow(()-> new NotFoundException("Refresh token não encontrado!"));
         return userRepository.buscarPeloId(refresh.getUsuarioId());
     }   
 
     public boolean verificarExpiracao(String refreshToken) {
-        RefreshToken refresh = refreshTokenRepository.findByToken(refreshToken).orElseThrow(()-> new RuntimeException("Refresh token não encontrado!"));
+        RefreshToken refresh = refreshTokenRepository.findByToken(refreshToken).orElseThrow(()-> new NotFoundException("Refresh token não encontrado!"));
 
         if(refresh.getDataExpiracao().isBefore(Instant.now())){
             refreshTokenRepository.delete(refresh);

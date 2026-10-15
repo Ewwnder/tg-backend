@@ -2,6 +2,8 @@ package com.tg.avisaai.model.valueobjects;
 
 import java.util.Objects;
 
+import com.tg.avisaai.application.exceptions.DomainException;
+
 public class Email {
 
     private static final String EMAIL_PATTERN = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
@@ -10,13 +12,13 @@ public class Email {
 
     public Email(String value) {
         if (value == null || value.isBlank()) {
-            throw new IllegalArgumentException("E-mail não pode ser nulo ou vazio.");
+            throw new DomainException("E-mail não pode ser nulo ou vazio.");
         }
 
         String normalized = value.trim().toLowerCase();
 
         if (!normalized.matches(EMAIL_PATTERN)) {
-            throw new IllegalArgumentException("E-mail inválido: " + value);
+            throw new DomainException("E-mail inválido: " + value + " siga o exemplo: example@example.com");
         }
 
         this.value = normalized;

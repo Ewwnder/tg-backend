@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
 import com.tg.avisaai.model.valueobjects.Localizacao;
 
-public record ListagemOcorrenciasResponse(  
+public record OcorrenciaListagemResponse(  
     String codigoOcorrencia,
     String categoriaNome,
     LocalDateTime dataOcorrencia,

@@ -1,18 +1,19 @@
 package com.tg.avisaai.application.auth;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
-import com.tg.avisaai.infrastructure.security.RefreshToken;
+import com.tg.avisaai.application.exceptions.BusinessException;
+import com.tg.avisaai.application.exceptions.DomainException;
+import com.tg.avisaai.application.exceptions.NotAuthenticatedException;
+import com.tg.avisaai.infrastructure.security.security_entities.RefreshToken;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.CPF;
 import com.tg.avisaai.model.valueobjects.Email;
 import com.tg.avisaai.presentation.dto.auth.AuthLoginRequest;
-import com.tg.avisaai.presentation.dto.auth.AuthResponse;
+import com.tg.avisaai.presentation.dto.auth.AuthLoginResponse;
 
 @Service
 public class RealizarLoginUseCase {
@@ -32,7 +33,7 @@ public class RealizarLoginUseCase {
         this.jwtRefreshService = jwtRefreshService;
     }
 
-    public AuthResponse executar(AuthLoginRequest request){
+    public AuthLoginResponse executar(AuthLoginRequest request){
         Usuario usuario;
         if(request.login().contains("@")){
             usuario = usuarioRepository.buscarPeloEmail(new Email(request.login()));
@@ -40,16 +41,16 @@ public class RealizarLoginUseCase {
             usuario = usuarioRepository.buscarPeloCpf(new CPF(request.login()));
         }
         if(!usuario.isVerificado()){
-            throw new IllegalArgumentException("Usuário ainda não verificou o seu e-mail!");
+            throw new BusinessException("Usuário ainda não verificou o seu e-mail!");
         }
 
         if(!usuario.getSenha().matches(request.senha(), passwordEncoder)){
-            throw new IllegalArgumentException("Senhas não batem");
+            throw new NotAuthenticatedException("Senha ou login informado não estão corretos");
         }   
         String accessToken = jwtService.gerarAccessTokenLogin(usuario.getId(), usuario.getRole().name());
         RefreshToken refreshToken = jwtRefreshService.criarRefreshToken(usuario.getId());
         
-        return new AuthResponse(accessToken, refreshToken.getToken());
+        return new AuthLoginResponse(accessToken, refreshToken.getToken());
 
 
     }

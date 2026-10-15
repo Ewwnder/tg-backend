@@ -2,7 +2,6 @@ package com.tg.avisaai.model.Usuario;
 
 import java.time.LocalDateTime;
 
-import javax.management.RuntimeErrorException;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
@@ -10,6 +9,7 @@ import org.springframework.data.mongodb.core.index.CompoundIndexes;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import com.tg.avisaai.application.exceptions.DomainException;
 import com.tg.avisaai.model.valueobjects.CPF;
 import com.tg.avisaai.model.valueobjects.Email;
 import com.tg.avisaai.model.valueobjects.Senha;
@@ -72,7 +72,7 @@ public class Usuario {
 
     public void promoverAdmin(){
         if(!this.verificado){
-            throw new IllegalArgumentException("Não verificado");
+            throw new DomainException("Usuário não pode ser promovido pois ainda não é verificado");
         }
         this.role = Role.ADMIN;
     }

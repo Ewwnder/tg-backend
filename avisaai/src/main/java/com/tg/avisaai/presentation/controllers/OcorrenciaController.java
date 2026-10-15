@@ -17,8 +17,8 @@ import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Ocorrencia.FotoStorageRepository;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.presentation.dto.localizacao.LocalizacaoRequest;
-import com.tg.avisaai.presentation.dto.ocorrencia.CriarOcorrenciaRequest;
-import com.tg.avisaai.presentation.dto.ocorrencia.ListagemOcorrenciasResponse;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaCriarRequest;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaListagemResponse;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaCompletaResponse;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResumidaResponse;
 
@@ -73,7 +73,7 @@ public class OcorrenciaController {
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<?> registrarOcorrencia(@Valid @RequestPart("ocorrencia") CriarOcorrenciaRequest dadosRequest, @RequestPart(value="foto", required = false) MultipartFile foto) {
+    public ResponseEntity<?> registrarOcorrencia(@Valid @RequestPart("ocorrencia") OcorrenciaCriarRequest dadosRequest, @RequestPart(value="foto", required = false) MultipartFile foto) {
         String urlFoto = fotoStorageRepository.salvarArquivo(foto);
         registrarOcorrenciaUseCase.executar(dadosRequest, urlFoto);
         return ResponseEntity.status(201).body("");
@@ -87,9 +87,13 @@ public class OcorrenciaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ListagemOcorrenciasResponse>> listarTodas(@PageableDefault(page = 0, size = 25, sort = "dataOcorrencia", direction = Direction.ASC) 
-    Pageable pageable) {
-        return ResponseEntity.ok(listarOcorrenciasUseCase.executar(pageable));
+    public ResponseEntity<List<OcorrenciaListagemResponse>> listarTodas(
+        @RequestParam(required = false) String status,
+        @RequestParam(required = false) String categoria,
+        @RequestParam(required = false) Boolean feitosPorMim,
+        @PageableDefault(page = 0, size = 25, sort = "dataOcorrencia", direction = Direction.ASC) 
+        Pageable pageable) {
+        return ResponseEntity.ok(listarOcorrenciasUseCase.executar(status, categoria, feitosPorMim, pageable));
     }
     
     @GetMapping("{id}")
@@ -118,6 +122,11 @@ public class OcorrenciaController {
         
         atualizarStatusOcorrenciaUseCase.executar(id, novoStatus);
         return ResponseEntity.noContent().build();
+    }
+    
+    @GetMapping("path")
+    public String getMethodName(@RequestParam String param) {
+        return new String();
     }
     
     

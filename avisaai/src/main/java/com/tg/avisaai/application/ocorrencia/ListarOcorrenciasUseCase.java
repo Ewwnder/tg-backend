@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
-import com.tg.avisaai.presentation.dto.ocorrencia.ListagemOcorrenciasResponse;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaListagemResponse;
 
 @Service 
 public class ListarOcorrenciasUseCase {
@@ -21,9 +21,9 @@ public class ListarOcorrenciasUseCase {
         this.ocorrenciaRepository = ocorrenciaRepository;
     }
 
-    public List<ListagemOcorrenciasResponse> executar(Pageable pageable){
+    public List<OcorrenciaListagemResponse> executar(String status, String categoria, Boolean feitosPorMim, Pageable pageable){
     
-        Page<Ocorrencia> listaOcorrencias = ocorrenciaRepository.buscarTodasOcorrencias(pageable);
+        Page<Ocorrencia> listaOcorrencias = ocorrenciaRepository.buscarTodasOcorrencias(status, categoria, feitosPorMim, pageable);
         
 
         return listaOcorrencias.stream()
@@ -31,8 +31,8 @@ public class ListarOcorrenciasUseCase {
             .toList();
     }
 
-    public ListagemOcorrenciasResponse converterParaDTO(Ocorrencia ocorrencia){
-        return new ListagemOcorrenciasResponse(
+    public OcorrenciaListagemResponse converterParaDTO(Ocorrencia ocorrencia){
+        return new OcorrenciaListagemResponse(
             ocorrencia.getId(),
             ocorrencia.getCategoriaNome(), 
             ocorrencia.getDataOcorrencia(),

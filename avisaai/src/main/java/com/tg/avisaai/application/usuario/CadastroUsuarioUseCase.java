@@ -6,6 +6,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.application.exceptions.DomainException;
+import com.tg.avisaai.application.exceptions.EmailSendingException;
 import com.tg.avisaai.application.shared.ValidarCodigoService;
 import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.usuario.CodigoRepositoryMongo;
@@ -37,11 +39,11 @@ public class CadastroUsuarioUseCase {
 
     public void executar(UsuarioCadastroRequest usuarioCadastroRequest) throws Exception{
         if(usuarioRepository.existePeloEmail(new Email(usuarioCadastroRequest.email()))){
-            throw new IllegalArgumentException("Já existe usuario com esse e-mail");
+            throw new DomainException("Já existe usuario com o e-mail informado: " + usuarioCadastroRequest.email());
         }
 
         if(usuarioRepository.existePeloCPF(new CPF((usuarioCadastroRequest.cpf())))){
-            throw new IllegalArgumentException("Já existe usuario com esse CPF");
+            throw new DomainException("Já existe usuario com o CPF informado: " + usuarioCadastroRequest.cpf());
         }
 
        
@@ -57,13 +59,8 @@ public class CadastroUsuarioUseCase {
 
         CodigoVerificacao codigoVerificacao = validarCodigoService.gerarCodigoVerificacao(usuarioCadastroRequest.email());
         
-        try {
-            mailSenderImplementation.enviarCodigoVerificacao(usuarioCadastroRequest.email(), usuarioCadastroRequest.nome(), codigoVerificacao.getCodigo());
-        } catch (MessagingException e) {
-           
-            e.printStackTrace();
-        }
-         
+        
+        mailSenderImplementation.enviarCodigoVerificacao(usuarioCadastroRequest.email(), usuarioCadastroRequest.nome(), codigoVerificacao.getCodigo());
         usuarioRepository.cadastrar(usuario);
     }
 }

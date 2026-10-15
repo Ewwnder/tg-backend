@@ -1,18 +1,17 @@
 package com.tg.avisaai.application.shared;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-import javax.management.RuntimeErrorException;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.tg.avisaai.application.exceptions.BusinessException;
+import com.tg.avisaai.application.exceptions.ExternalResourceException;
 import com.tg.avisaai.model.Ocorrencia.FotoStorageRepository;
 
 import io.awspring.cloud.s3.S3Resource;
@@ -40,7 +39,7 @@ public class AmazonS3FileStorageService implements FotoStorageRepository {
             String tipoArquivo = nomeOriginal.substring(nomeOriginal.lastIndexOf(".")).toLowerCase();
             
             if(!validarTipoArquivo(tipoArquivo)){
-                throw new RuntimeException("Tipo de arquivo não permitido: " + tipoArquivo);
+                throw new BusinessException("Tipo de arquivo não permitido: " + tipoArquivo);
             }
 
             StringBuilder nomeArquivo = new StringBuilder(key);
@@ -53,7 +52,7 @@ public class AmazonS3FileStorageService implements FotoStorageRepository {
             String urlAmazonS3 = String.format("https://%://amazonaws.com", this.bucket, nomeArquivo);
             return urlAmazonS3;
         } catch(IOException ex){
-            throw new RuntimeException("erro ao salvar no s3:  " + ex.getMessage());
+            throw new ExternalResourceException("Ocorreu um erro ao salvar a imagem no S3:  " + ex.getMessage());
         }
 
     }
