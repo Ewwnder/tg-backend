@@ -3,6 +3,12 @@
   <component name="CompilerConfiguration">
     <annotationProcessing>
       <profile default="true" name="Default" enabled="true" />
+<<<<<<< HEAD
+    </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="avisaai" target="17" />
+    </bytecodeTargetLevel>
+=======
       <profile name="Annotation profile for avisaai" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -18,5 +24,6 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="avisaai" options="-parameters" />
     </option>
+>>>>>>> 3ec22d269400b69d98e19b5491c3aed43eca3629
   </component>
 </project>
