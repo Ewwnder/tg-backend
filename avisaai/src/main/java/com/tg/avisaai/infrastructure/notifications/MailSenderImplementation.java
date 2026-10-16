@@ -20,6 +20,8 @@ public class MailSenderImplementation {
 
     private final JavaMailSender emailSender;
 
+    @Value("${spring.mail.username}")
+    private String username;
    
     private SpringTemplateEngine templateEngine;
 
@@ -45,7 +47,7 @@ public class MailSenderImplementation {
         
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
-        helper.setFrom("gea.fatec.itu@gmail.com");
+        helper.setFrom(username);
         helper.setTo(destinatario);
         helper.setSubject("Seu código de verificação");
         helper.setText(htmlContent, true); // 'true' habilita renderização HTML
@@ -71,7 +73,7 @@ public class MailSenderImplementation {
         
         MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
-        helper.setFrom("gea.fatec.itu@gmail.com");
+        helper.setFrom(username);
         helper.setTo(destinatario);
         helper.setSubject("Redefinição de senha");
         helper.setText(htmlContent, true);
