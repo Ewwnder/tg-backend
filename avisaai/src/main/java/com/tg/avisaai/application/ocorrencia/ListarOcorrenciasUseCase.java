@@ -34,7 +34,8 @@ public class ListarOcorrenciasUseCase {
     public OcorrenciaListagemResponse converterParaDTO(Ocorrencia ocorrencia){
         return new OcorrenciaListagemResponse(
             ocorrencia.getId(),
-            ocorrencia.getCategoriaNome(), 
+            ocorrencia.getCategoriaNome(),
+            ocorrencia.getStatusOcorrencia().toString(),
             ocorrencia.getDataOcorrencia(),
             ocorrencia.getLocalizacao().getLogradouro()
             );
