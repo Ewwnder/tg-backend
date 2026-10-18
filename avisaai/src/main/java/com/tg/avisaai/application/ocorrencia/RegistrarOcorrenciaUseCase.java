@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.mongodb.client.model.geojson.Point;
 import com.mongodb.client.model.geojson.Position;
+import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Ocorrencia.FotoStorageRepository;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
@@ -28,11 +29,11 @@ public class RegistrarOcorrenciaUseCase {
     }
 
     public void executar(OcorrenciaCriarRequest request, String urlFoto){
-        String email = SecurityContextHolder.getContext().getAuthentication().getName();
-        Usuario usuario = usuarioRepository.buscarPeloEmail(new Email(email));
+        String userId = SecurityUtils.getUsuarioIdLogado();
+        
 
         GeoJsonPoint point = new GeoJsonPoint(request.longitude(), request.latitude());
-        Ocorrencia ocorrencia = new Ocorrencia(usuario.getId(), 
+        Ocorrencia ocorrencia = new Ocorrencia(userId, 
         request.categoriaId(), 
         request.categoriaNome(), 
         request.descricao(), 
