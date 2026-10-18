@@ -74,6 +74,12 @@ public class OcorrenciaController {
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> registrarOcorrencia(@Valid @RequestPart("ocorrencia") OcorrenciaCriarRequest dadosRequest, @RequestPart(value="foto", required = false) MultipartFile foto) {
+        
+        
+    System.out.println("ENTROU NO ENDPOINT DE OCORRÊNCIA");
+    System.out.println("Dados: " + dadosRequest);
+    System.out.println("Foto recebida: " + (foto != null));
+    
         String urlFoto = fotoStorageRepository.salvarArquivo(foto);
         registrarOcorrenciaUseCase.executar(dadosRequest, urlFoto);
         return ResponseEntity.status(201).body("");
