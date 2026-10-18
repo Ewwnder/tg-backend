@@ -76,12 +76,15 @@ public class OcorrenciaController {
     public ResponseEntity<?> registrarOcorrencia(@Valid @RequestPart("ocorrencia") OcorrenciaCriarRequest dadosRequest, @RequestPart(value="foto", required = false) MultipartFile foto) {
         
         
-    System.out.println("ENTROU NO ENDPOINT DE OCORRÊNCIA");
-    System.out.println("Dados: " + dadosRequest);
-    System.out.println("Foto recebida: " + (foto != null));
-    
-        String urlFoto = fotoStorageRepository.salvarArquivo(foto);
-        registrarOcorrenciaUseCase.executar(dadosRequest, urlFoto);
+    System.out.println("1 - Entrou no endpoint");
+
+String urlFoto = fotoStorageRepository.salvarArquivo(foto);
+
+System.out.println("2 - Foto salva: " + urlFoto);
+
+registrarOcorrenciaUseCase.executar(dadosRequest, urlFoto);
+
+System.out.println("3 - Ocorrência registrada");
         return ResponseEntity.status(201).body("");
 
     }
