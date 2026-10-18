@@ -49,7 +49,11 @@ public class AmazonS3FileStorageService implements FotoStorageRepository {
 
             
             S3Resource uploaded = template.upload(bucket, arquivo, file);
-            String urlAmazonS3 = String.format("https://%://amazonaws.com", this.bucket, nomeArquivo);
+            String urlAmazonS3 = String.format(
+                "https://%s.s3.sa-east-1.amazonaws.com/%s",
+                this.bucket,
+                nomeArquivo
+            );            
             return urlAmazonS3;
         } catch(IOException ex){
             throw new ExternalResourceException("Ocorreu um erro ao salvar a imagem no S3:  " + ex.getMessage());
