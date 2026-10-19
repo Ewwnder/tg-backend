@@ -21,10 +21,14 @@ jobs:
           cd /home/ubuntu/avisaai/avisaai
       
           git pull --ff-only origin setup_inicial
+          
+          # Força a limpeza do cache de montagem (--mount=type=cache) do Maven
+          sudo docker builder prune --filter type=exec.cachemount -f
       
-          DOCKER_BUILDKIT=1 sudo -E docker compose build --progress=plain
+          DOCKER_BUILDKIT=1 sudo -E docker compose build --no-cache --progress=plain
           sudo docker compose up -d --no-build
       
           sudo docker image prune -f
+
 
       
