@@ -22,6 +22,7 @@ COPY src ./src
 
 # Compila a aplicação reaproveitando o cache Maven
 RUN --mount=type=cache,target=/root/.m2 \
+    MAVEN_OPTS="-Xms64m -Xmx256m -XX:MaxMetaspaceSize=128m" \
     ./mvnw -B package -DskipTests
 
 # Estágio 2: execução
