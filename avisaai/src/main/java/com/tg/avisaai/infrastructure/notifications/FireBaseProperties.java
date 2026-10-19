@@ -14,5 +14,11 @@ import lombok.Setter;
 public class FireBaseProperties {
 
   private Resource serviceAccount;
+
+  public FireBaseProperties(){}
+
+  public FireBaseProperties(Resource serviceAccount){
+        this.serviceAccount = serviceAccount;
+  }
 }
 
