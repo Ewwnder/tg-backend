@@ -17,7 +17,7 @@ RUN chmod +x mvnw
 RUN --mount=type=cache,target=/root/.m2 \
     ./mvnw -B dependency:go-offline
 
-# Copia o código somente depois das dependências
+# Copia o código somente depois das dependências aa
 COPY src ./src
 
 # Compila a aplicação reaproveitando o cache Maven
