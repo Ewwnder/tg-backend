@@ -41,11 +41,10 @@ public class ValidarCodigoService {
         return true;
     }
 
-    public CodigoVerificacao gerarCodigoVerificacao(String email){
+    public void gerarCodigoVerificacao(String email){
         String codigo = String.format("%06d", new Random().nextInt(999999));
         CodigoVerificacao codigoVerificacao = new CodigoVerificacao(email, codigo);
         codigoRepositoryMongo.save(codigoVerificacao);
-        return codigoVerificacao;
     }
 
     
