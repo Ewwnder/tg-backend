@@ -1,6 +1,7 @@
 Banco de dados:
 - Criado index
 - Criado "CodigoVerificacao"
+- Criado "RefreshToken"
 
 Modelagem Diagrama de Classes:
 -Usuário:
@@ -9,7 +10,7 @@ Modelagem Diagrama de Classes:
         dataCriacao
         dataAtualizacao
         Roles 
-
+//testeteste
 -CódigoVerificacao:
     Nova entidade
 
@@ -19,14 +20,22 @@ Modelagem Diagrama de Classes:
     Categoria, salvar só um id. Deixar "nomeCategoria" para garantir redundancia.
     - Incluso descricao (incluir no TG)
 
+- OcorrenciaAvaliacao
+    - incluido esse model para salvar dados "usuario" e Ocorrencia, pra ver se ja avaliou ou nao
 ------------------------------------
 Casos de Uso:
-Faltando no TG:
-RFA0X - Inativar categoria ocorrência
-RFA0X - Buscar categoria por id 
+    Faltando no TG:
+    RFA0X - Inativar categoria ocorrência
+    RFA0X - Buscar categoria por id 
 
+    Mudar:
+    Detalhamento do caso de uso 
+        RFU09 - LISTAR OCORRENCIAS, incluir no texto que retorna a data também!
+        RFU10 - Filtrar Ocorrência - Adaptar ao invés de código da ocorrência colocar "feitosPorMim" 
 ---------------------------------
 Regras de negócio:
 - Ver se a regra de negócio no TG bate com a do código (8 caracteres, 1MAIUSCULO, 1minusculo, 1numero e 1 caracter especial)
 - Pensar sobre a validação de código (obrigatorio validar e-mail e sms? só e-mail? só sms)
 
+Citar no TG que estamos usando o OpenStreetMap para geolocalização, motivo: gratuito
+        

@@ -10,7 +10,7 @@ public record ValidarCodigoRequest(
     String email,
 
     @NotNull(message = "O código não pode ser nulo ou vazio, verifique seu e-mail e envie o código")
-    @Size(min = 6, max=6)
+    @Size(min = 8, max=8)
     String codigo
 ) {
     

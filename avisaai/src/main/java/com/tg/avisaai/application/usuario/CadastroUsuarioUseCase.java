@@ -38,7 +38,14 @@ public class CadastroUsuarioUseCase {
     }
 
     public void executar(UsuarioCadastroRequest usuarioCadastroRequest) throws Exception{
-        if(usuarioRepository.existePeloEmail(new Email(usuarioCadastroRequest.email()))){
+        
+        Usuario usuarioExistente; 
+        usuarioExistente = usuarioRepository.buscarPeloEmail(new Email(usuarioCadastroRequest.email()));
+        if(usuarioExistente != null){
+            if(!usuarioExistente.ehVerificado()){
+                validarCodigoService.gerarCodigoVerificacao(usuarioCadastroRequest.email());
+                throw new DomainException("Já existe um usuário com o e-mail informado com cadastro não finalizado, o código de verificação foi reenviado no endereço de e-mail");
+            }
             throw new DomainException("Já existe usuario com o e-mail informado: " + usuarioCadastroRequest.email());
         }
 
@@ -56,11 +63,10 @@ public class CadastroUsuarioUseCase {
             usuarioCadastroRequest.telefone(),
             usuarioCadastroRequest.cpf(),
             senha);
-
-        CodigoVerificacao codigoVerificacao = validarCodigoService.gerarCodigoVerificacao(usuarioCadastroRequest.email());
         
-        
-        mailSenderImplementation.enviarCodigoVerificacao(usuarioCadastroRequest.email(), usuarioCadastroRequest.nome(), codigoVerificacao.getCodigo());
         usuarioRepository.cadastrar(usuario);
+        validarCodigoService.gerarCodigoVerificacao(usuarioCadastroRequest.email());
+        
+       
     }
 }
