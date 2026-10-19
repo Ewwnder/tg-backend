@@ -43,7 +43,7 @@ public class SecurityConfig {
                 .requestMatchers("/v3/api-docs/**",
                 "/swagger-ui/**",
                 "/swagger-ui.html",
-                "/test/notificacoes").permitAll()
+                "/test/notificacoes/**").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
