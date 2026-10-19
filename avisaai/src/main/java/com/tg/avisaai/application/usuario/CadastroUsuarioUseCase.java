@@ -43,8 +43,7 @@ public class CadastroUsuarioUseCase {
         usuarioExistente = usuarioRepository.buscarPeloEmail(new Email(usuarioCadastroRequest.email()));
         if(usuarioExistente != null){
             if(!usuarioExistente.ehVerificado()){
-                CodigoVerificacao codigoVerificacao = validarCodigoService.gerarCodigoVerificacao(usuarioCadastroRequest.email());
-                mailSenderImplementation.enviarCodigoVerificacao(usuarioCadastroRequest.email(), usuarioCadastroRequest.nome(), codigoVerificacao.getCodigo());
+                validarCodigoService.gerarCodigoVerificacao(usuarioCadastroRequest.email());
                 throw new DomainException("Já existe um usuário com o e-mail informado com cadastro não finalizado, o código de verificação foi reenviado no endereço de e-mail");
             }
             throw new DomainException("Já existe usuario com o e-mail informado: " + usuarioCadastroRequest.email());
