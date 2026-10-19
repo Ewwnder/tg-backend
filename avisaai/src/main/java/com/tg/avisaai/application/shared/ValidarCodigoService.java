@@ -7,6 +7,7 @@ import java.util.Random;
 
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.usuario.CodigoRepositoryMongo;
 import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
 import com.tg.avisaai.model.Usuario.CodigoVerificacao;
@@ -21,10 +22,13 @@ public class ValidarCodigoService {
     
     private final CodigoRepositoryMongo codigoRepositoryMongo;
     private final UsuarioRepository usuarioRepositoryImplementation;
-    public ValidarCodigoService(CodigoRepositoryMongo codigoRepositoryMongo, UsuarioRepository usuarioRepositoryImplementation){
+    private final MailSenderImplementation mailSenderImplementation;
+    public ValidarCodigoService(CodigoRepositoryMongo codigoRepositoryMongo, 
+        UsuarioRepository usuarioRepositoryImplementation,
+        MailSenderImplementation mailSenderImplementation){
         this.codigoRepositoryMongo = codigoRepositoryMongo;
         this.usuarioRepositoryImplementation = usuarioRepositoryImplementation;
-
+        this.mailSenderImplementation = mailSenderImplementation;
     }
 
     public Boolean validarCodigo(String email, String codigo) {
@@ -43,24 +47,24 @@ public class ValidarCodigoService {
         return true;
     }
 
-    public CodigoVerificacao gerarCodigoVerificacao(String email){
-        static final String CARACTERES = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-        static final SecureRandom random = new SecureRandom();
-        SecureRandom secureRandom = new SecureRandom();
-        String codigo = String.format("%08d", secureRandom.nextInt(99999999));
+    public void gerarCodigoVerificacao(String email){   
+        String CARACTERES = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        SecureRandom random = new SecureRandom();
+
+        //código de 8 caracteres, podendo ter 52 letras + 10 numeros, sendo
+        // 62^8 combinações possiveis =~ 2^48 combinações possiveis
+        StringBuilder sb = new StringBuilder(8);
+        for(int i=0; i<8; i++){
+            sb.append(CARACTERES.charAt(random.nextInt(CARACTERES.length())));
+        }
+        String codigo = sb.toString();
         CodigoVerificacao codigoVerificacao = new CodigoVerificacao(email, codigo);
+        Usuario usuario = usuarioRepositoryImplementation.buscarPeloEmail(new Email(email));
         codigoRepositoryMongo.save(codigoVerificacao);
-        return codigoVerificacao;
+         
+        mailSenderImplementation.enviarCodigoVerificacao(email, usuario.getNome(), codigoVerificacao.getCodigo());
+        
     }   
-
-    public CodigoVerificacao buscarCodigoVerificacaoMaisNovo(String email){
-       return codigoRepositoryMongo.findByEmail(email).orElse(null); 
-    }
-
-    public void reenviarCodigo(String email) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'reenviarCodigo'");
-    }
 
     
 }
