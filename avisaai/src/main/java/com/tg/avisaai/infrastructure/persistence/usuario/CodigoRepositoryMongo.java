@@ -11,4 +11,6 @@ import com.tg.avisaai.model.Usuario.CodigoVerificacao;
 public interface CodigoRepositoryMongo extends MongoRepository<CodigoVerificacao, String>{
 
     Optional<CodigoVerificacao> findFirstByEmailOrderByDataCriacaoDesc(String email);
+
+    Optional<CodigoVerificacao> findByEmail(String email);
 }

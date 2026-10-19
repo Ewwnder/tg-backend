@@ -1,6 +1,7 @@
 package com.tg.avisaai.application.shared;
 
 
+import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Random;
 
@@ -13,6 +14,8 @@ import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.Email;
 
+import jakarta.validation.constraints.NotBlank;
+
 @Service
 public class ValidarCodigoService {
     
@@ -23,8 +26,7 @@ public class ValidarCodigoService {
         this.usuarioRepositoryImplementation = usuarioRepositoryImplementation;
 
     }
-    
-    
+
     public Boolean validarCodigo(String email, String codigo) {
         
         CodigoVerificacao code = codigoRepositoryMongo.findFirstByEmailOrderByDataCriacaoDesc(email).orElse(null);
@@ -42,10 +44,22 @@ public class ValidarCodigoService {
     }
 
     public CodigoVerificacao gerarCodigoVerificacao(String email){
-        String codigo = String.format("%06d", new Random().nextInt(999999));
+        static final String CARACTERES = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+        static final SecureRandom random = new SecureRandom();
+        SecureRandom secureRandom = new SecureRandom();
+        String codigo = String.format("%08d", secureRandom.nextInt(99999999));
         CodigoVerificacao codigoVerificacao = new CodigoVerificacao(email, codigo);
         codigoRepositoryMongo.save(codigoVerificacao);
         return codigoVerificacao;
+    }   
+
+    public CodigoVerificacao buscarCodigoVerificacaoMaisNovo(String email){
+       return codigoRepositoryMongo.findByEmail(email).orElse(null); 
+    }
+
+    public void reenviarCodigo(String email) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'reenviarCodigo'");
     }
 
     
