@@ -39,11 +39,9 @@ public class AtualizarUsuarioUseCase {
         usuario.setEmail(new Email(request.email()));
         usuario.setTelefone(new Telefone(request.telefone()));
         usuario.setVerificado(false);
-        CodigoVerificacao codigo = validarCodigoService.gerarCodigoVerificacao(request.email());
+        validarCodigoService.gerarCodigoVerificacao(request.email());
         usuarioRepository.atualizar(usuario);
-         
-        mailSenderImplementation.enviarCodigoVerificacao(request.email(), request.nome(), codigo.getCodigo());
-        
+     
         
     }
 
