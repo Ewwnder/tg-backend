@@ -16,8 +16,12 @@ import com.tg.avisaai.application.exceptions.ExternalResourceException;
 @Configuration 
 public class FireBaseConfiguration {
 
-    @Autowired 
-    private final FireBaseProperties fireBaseProperties; 
+    private FireBaseProperties fireBaseProperties; 
+
+    public FireBaseConfiguration(FireBaseProperties fireBaseProperties){
+        this.fireBaseProperties = fireBaseProperties;
+    }
+
 
     @Bean 
     FirebaseMessaging firebaseMessaging(FirebaseApp firebaseApp) {
