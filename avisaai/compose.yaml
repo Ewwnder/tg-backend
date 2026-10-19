@@ -6,4 +6,8 @@ services:
     ports:
       - "8080:8080"
     env_file:
-      - /etc/avisaai.env
+      - /etc/avisaai.env  
+    volumes:
+      - /etc/firebase-service-account.json:/app/firebase-service-account.json # <-- Mapeia o arquivo para dentro
+    environment:
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/firebase-service-account.json # <-- Aponta a variável lá dentro
