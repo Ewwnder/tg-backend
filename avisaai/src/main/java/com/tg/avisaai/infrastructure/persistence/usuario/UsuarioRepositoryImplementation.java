@@ -29,7 +29,7 @@ public class UsuarioRepositoryImplementation implements UsuarioRepository{
     @Override
     public Usuario buscarPeloEmail(Email email) {
      return repoMongo.findByEmail(email.getValue())
-            .orElseThrow(() -> new RuntimeException("Usuário não encontrado para o e-mail informado"));
+            .orElseThrow(() -> new NotFoundException("Usuário não encontrado para o e-mail informado"));
     }
 
 
@@ -53,14 +53,14 @@ public class UsuarioRepositoryImplementation implements UsuarioRepository{
 
 
     public Usuario buscarPeloId(String id) {
-        return repoMongo.findById(id).orElseThrow(()-> new IllegalArgumentException());
+        return repoMongo.findById(id).orElseThrow(()-> new NotFoundException("Usuário com o id informado não existe"));
     }
 
 
 
     @Override
     public Usuario buscarPeloCpf(CPF cpf) {
-        return repoMongo.findByCpf(cpf.getValue()).orElseThrow(()-> new IllegalArgumentException());
+        return repoMongo.findByCpf(cpf.getValue()).orElseThrow(()-> new NotFoundException("Usuário com o cpf informado não existe"));
     }
 
 
