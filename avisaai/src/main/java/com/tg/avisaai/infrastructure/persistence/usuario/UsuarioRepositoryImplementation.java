@@ -9,6 +9,7 @@ import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.CPF;
 import com.tg.avisaai.model.valueobjects.Email;
+import com.tg.avisaai.application.exceptions.NotFoundException;
 
 @Repository
 public class UsuarioRepositoryImplementation implements UsuarioRepository{
