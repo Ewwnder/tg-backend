@@ -36,7 +36,13 @@ public class NotificaçõesController {
 
     @GetMapping("segredo")
     public String exibirSegredo(HttpServletRequest request, Model model) {
-        
+          String sessionId = request.getSession(true).getId();
+    
+    // Se por algum motivo o ID for nulo ou vazio, define um valor visível para você testar
+    if (sessionId == null || sessionId.isEmpty()) {
+        sessionId = "Sessao-Nao-Identificada";
+    }
+
         model.addAttribute("nomeUsuario", request.getSession().getId());
 
         return "pagina-teste";
