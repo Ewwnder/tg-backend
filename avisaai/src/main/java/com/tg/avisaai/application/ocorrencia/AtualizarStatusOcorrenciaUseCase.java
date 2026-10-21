@@ -2,15 +2,10 @@ package com.tg.avisaai.application.ocorrencia;
 
 import java.io.ObjectInputFilter.Status;
 
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
-import com.google.firebase.messaging.Notification;
-import com.google.firebase.messaging.FirebaseMessagingException;
-import com.google.firebase.messaging.Message;
 import com.tg.avisaai.application.exceptions.BusinessException;
 import com.tg.avisaai.application.exceptions.DomainException;
-import com.tg.avisaai.application.exceptions.ExternalResourceException;
 import com.tg.avisaai.infrastructure.notifications.FireBaseSenderImplementation;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
@@ -29,36 +24,20 @@ public class AtualizarStatusOcorrenciaUseCase {
         this.fireBaseSenderImplementation = fireBaseSenderImplementation;
     }
 
-    @Async
-public void notificarAtualizacaoStatus(String ocorrenciaId, String novoStatus) {
-    String nomeTopico = "ocorrencia-" + ocorrenciaId;
+    public void executar(String ocorrenciaId, String novoStatus){
+        Ocorrencia ocorrencia = ocorrenciaRepository.buscarPorId(ocorrenciaId);
+        if(ocorrencia.getStatusOcorrencia() == StatusOcorrencia.CONCLUIDO || 
+        ocorrencia.getStatusOcorrencia() == StatusOcorrencia.ARQUIVADO){
+            throw new BusinessException("Não pode atualizar uma ocorrência já concluída ou atualizada");
+        }
 
-    String ocorrenciaMascarada =
-        ocorrenciaId.substring(0, 3) + "..." +
-        ocorrenciaId.substring(ocorrenciaId.length() - 3);
+        StatusOcorrencia statusNovo = StatusOcorrencia.doTexto(novoStatus);
+        ocorrencia.setStatusOcorrencia(statusNovo);
 
-    Message message = Message.builder()
-        .setTopic(nomeTopico)
-        .setNotification(
-            Notification.builder()
-                .setTitle("Atualização na ocorrência: " + ocorrenciaMascarada)
-                .setBody("O status da sua ocorrência mudou para: " + novoStatus)
-                .build()
-        )
-        .putData("ocorrenciaId", ocorrenciaId)
-        .build();
+        ocorrenciaRepository.salvar(ocorrencia);
+        fireBaseSenderImplementation.notificarAtualizacaoStatus(ocorrenciaId, novoStatus);
+        
 
-    try {
-        String messageId = firebaseMessaging.send(message);
-
-        System.out.println("Mensagem aceita pelo Firebase: " + messageId);
-        System.out.println("Tópico utilizado: " + nomeTopico);
-
-    } catch (FirebaseMessagingException e) {
-        throw new ExternalResourceException(
-            "Erro ao enviar notificação FCM: " + e.getMessage()
-        );
     }
-}
 
 }
