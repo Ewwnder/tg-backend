@@ -66,24 +66,37 @@ public class FireBaseSenderImplementation {
         return fireBaseTokenRepositoryMongo.findByUserId(userId).orElse(null);
     }
 
-    public void notificarAtualizacaoStatus(String ocorrenciaId, String novoStatus){
-        String nomeTopico = "ocorrencia-"+ocorrenciaId;
-        String ocorrenciaMascarada = ocorrenciaId.substring(0, 3) + ocorrenciaId.substring(ocorrenciaId.length()-3, ocorrenciaId.length());
+    @Async
+public void notificarAtualizacaoStatus(String ocorrenciaId, String novoStatus) {
+    String nomeTopico = "ocorrencia-" + ocorrenciaId;
 
-        Message message = Message.builder()
-                                .setTopic(nomeTopico)
-                                .putData("title", "Atualização no status da sua ocorrência: " + ocorrenciaMascarada)
-                                .putData("body", "O status da sua ocorrência mudou para: " + novoStatus)
-                                .putData("ocorrenciaId", ocorrenciaId)
-                                .build();
+    String ocorrenciaMascarada =
+        ocorrenciaId.substring(0, 3) + "..." +
+        ocorrenciaId.substring(ocorrenciaId.length() - 3);
 
-                                  try {
-        firebaseMessaging.send(message);
-        } catch (FirebaseMessagingException e) {
-            throw new ExternalResourceException("Erro ao enviar notificação FCM: " + e.getMessage());
-        }
+    Message message = Message.builder()
+        .setTopic(nomeTopico)
+        .setNotification(
+            Notification.builder()
+                .setTitle("Atualização na ocorrência: " + ocorrenciaMascarada)
+                .setBody("O status da sua ocorrência mudou para: " + novoStatus)
+                .build()
+        )
+        .putData("ocorrenciaId", ocorrenciaId)
+        .build();
 
+    try {
+        String messageId = firebaseMessaging.send(message);
+
+        System.out.println("Mensagem aceita pelo Firebase: " + messageId);
+        System.out.println("Tópico utilizado: " + nomeTopico);
+
+    } catch (FirebaseMessagingException e) {
+        throw new ExternalResourceException(
+            "Erro ao enviar notificação FCM: " + e.getMessage()
+        );
     }
+}
 
 
 }
