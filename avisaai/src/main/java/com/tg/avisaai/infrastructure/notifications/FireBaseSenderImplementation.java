@@ -38,8 +38,8 @@ public class FireBaseSenderImplementation {
                 }
                 fireBaseTokenEntity.setFcmToken(fcmToken);
             }
-            
-        }
+
+        
        
 
         fireBaseTokenRepositoryMongo.save(fireBaseTokenEntity);

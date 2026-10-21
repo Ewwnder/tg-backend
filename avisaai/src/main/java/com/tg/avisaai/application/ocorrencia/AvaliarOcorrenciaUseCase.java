@@ -1,5 +1,6 @@
 package com.tg.avisaai.application.ocorrencia;
 
+import com.tg.avisaai.infrastructure.notifications.FireBaseSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.ocorrencia.OcorrenciaAvaliacaoRepositoryMongo;
 
 import com.tg.avisaai.infrastructure.persistence.ocorrencia.OcorrenciaAvalicaoImpl;
@@ -22,14 +23,18 @@ public class AvaliarOcorrenciaUseCase {
     private final OcorrenciaAvaliacaoRepositoryMongo ocorrenciaAvaliacaoRepositoryMongo;
     private final OcorrenciaRepository ocorrenciaRepository;
     private final OcorrenciaAvaliacaoRepository ocorrenciaAvaliacaoRepository;
-
+    private final FireBaseSenderImplementation fireBaseSender;
     public AvaliarOcorrenciaUseCase(OcorrenciaRepository ocorrenciaRepository,
-        OcorrenciaAvaliacaoRepository ocorrenciaAvaliacaoRepository, OcorrenciaAvaliacaoRepositoryMongo ocorrenciaAvaliacaoRepositoryMongo, OcorrenciaAvalicaoImpl ocorrenciaAvalicaoImpl
+        OcorrenciaAvaliacaoRepository ocorrenciaAvaliacaoRepository, 
+        OcorrenciaAvaliacaoRepositoryMongo ocorrenciaAvaliacaoRepositoryMongo, 
+        OcorrenciaAvalicaoImpl ocorrenciaAvalicaoImpl,
+        FireBaseSenderImplementation fireBaseSender
     ){
         this.ocorrenciaAvaliacaoRepository = ocorrenciaAvaliacaoRepository;
         this.ocorrenciaRepository = ocorrenciaRepository;
         this.ocorrenciaAvaliacaoRepositoryMongo = ocorrenciaAvaliacaoRepositoryMongo;
         this.ocorrenciaAvalicaoImpl = ocorrenciaAvalicaoImpl;
+        this.fireBaseSender = fireBaseSender;
     }
 
     public void executar(String tipoAvaliacao, String ocorrenciaId, String userId){
@@ -62,6 +67,7 @@ public class AvaliarOcorrenciaUseCase {
                 return;
             }
         }
+        fireBaseSender.inscreverEmOcorrencia(userId, ocorrenciaId);
         ocorrenciaAvaliacaoRepository.salvar(ocorrenciaAvaliacao);
         ocorrenciaRepository.salvar(ocorrencia);
 
