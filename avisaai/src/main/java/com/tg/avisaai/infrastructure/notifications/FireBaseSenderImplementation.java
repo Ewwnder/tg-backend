@@ -10,6 +10,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.firebase.messaging.FirebaseMessagingException;
 import com.google.firebase.messaging.Message;
 import com.google.firebase.messaging.Notification;
+import com.google.firebase.messaging.TopicManagementResponse;
 import com.tg.avisaai.application.exceptions.ExternalResourceException;
 import com.tg.avisaai.application.exceptions.NotFoundException;
 import com.tg.avisaai.infrastructure.notifications.notifications_entities.FireBaseTokenEntity;
@@ -55,11 +56,25 @@ public class FireBaseSenderImplementation {
             return;
         }
         String nomeTopico = "ocorrencia-" + ocorrenciaId;
-        try{
-            firebaseMessaging.subscribeToTopic(List.of(fireBaseTokenEntity.getFcmToken()), nomeTopico);
-        }catch (FirebaseMessagingException e) {
-            throw new ExternalResourceException("Erro ao inscrever usuário no tópico do Firebase: "+ e);
-         }
+       try {
+        TopicManagementResponse response = firebaseMessaging.subscribeToTopic(
+            List.of(fireBaseTokenEntity.getFcmToken()),
+            nomeTopico
+        );
+
+        System.out.println("Tópico: " + nomeTopico);
+        System.out.println("Inscrições: " + response.getSuccessCount());
+        System.out.println("Falhas: " + response.getFailureCount());
+
+        response.getErrors().forEach(error ->
+            System.err.println("Erro FCM: " + error.getReason())
+        );
+
+    } catch (FirebaseMessagingException e) {
+        throw new ExternalResourceException(
+            "Erro ao inscrever usuário no tópico: " + e.getMessage()
+        );
+    }
 
     }
 
