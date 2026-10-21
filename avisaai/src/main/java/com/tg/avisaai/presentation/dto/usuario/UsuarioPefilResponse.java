@@ -7,6 +7,7 @@ import com.tg.avisaai.infrastructure.validations.phone.PhoneNumber;
 import jakarta.validation.constraints.Email;
 
 public record UsuarioPefilResponse(
+    String id,
     String nome,
     String email,
     String telefone,

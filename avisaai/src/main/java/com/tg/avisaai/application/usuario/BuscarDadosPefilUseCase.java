@@ -30,7 +30,7 @@ public class BuscarDadosPefilUseCase {
     }
 
     public UsuarioPefilResponse converterParaDto(Usuario usuario){
-        return new UsuarioPefilResponse(usuario.getNome(), usuario.getEmail().getValue(), usuario.getTelefone().getValue(), usuario.getCpf().getValue());
+        return new UsuarioPefilResponse(usuario.getId(), usuario.getNome(), usuario.getEmail().getValue(), usuario.getTelefone().getValue(), usuario.getCpf().getValue());
     }
 
 }
