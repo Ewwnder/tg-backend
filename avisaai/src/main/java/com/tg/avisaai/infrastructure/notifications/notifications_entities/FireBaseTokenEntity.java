@@ -1,6 +1,7 @@
 package com.tg.avisaai.infrastructure.notifications.notifications_entities;
 
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import lombok.Getter;
@@ -15,6 +16,8 @@ public class FireBaseTokenEntity {
     private String id;
 
     private String fcmToken;
+
+    @Indexed(unique = true)
 
     private String userId;
 
