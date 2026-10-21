@@ -9,6 +9,7 @@ import com.google.firebase.FirebaseApp;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.firebase.messaging.FirebaseMessagingException;
 import com.google.firebase.messaging.Message;
+import com.google.firebase.messaging.Notification;
 import com.tg.avisaai.application.exceptions.ExternalResourceException;
 import com.tg.avisaai.application.exceptions.NotFoundException;
 import com.tg.avisaai.infrastructure.notifications.notifications_entities.FireBaseTokenEntity;
