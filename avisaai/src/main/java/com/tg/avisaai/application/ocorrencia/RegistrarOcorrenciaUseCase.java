@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.mongodb.client.model.geojson.Point;
 import com.mongodb.client.model.geojson.Position;
+import com.tg.avisaai.infrastructure.notifications.FireBaseSenderImplementation;
 import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Ocorrencia.FotoStorageRepository;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
@@ -21,11 +22,14 @@ public class RegistrarOcorrenciaUseCase {
 
     private final OcorrenciaRepository ocorrenciaRepository;
     private final UsuarioRepository usuarioRepository;
-    public RegistrarOcorrenciaUseCase(OcorrenciaRepository ocorrenciaRepository, UsuarioRepository usuarioRepository
+    private final FireBaseSenderImplementation fireBaseSenderImplementation;
+    public RegistrarOcorrenciaUseCase(OcorrenciaRepository ocorrenciaRepository, 
+        UsuarioRepository usuarioRepository,
+        FireBaseSenderImplementation fireBaseSenderImplementation
     ){
         this.ocorrenciaRepository = ocorrenciaRepository;
         this.usuarioRepository = usuarioRepository;
-       
+        this.fireBaseSenderImplementation = fireBaseSenderImplementation;
     }
 
     public void executar(OcorrenciaCriarRequest request, String urlFoto){
@@ -49,5 +53,6 @@ public class RegistrarOcorrenciaUseCase {
         point);
         
         ocorrenciaRepository.salvar(ocorrencia);
+        fireBaseSenderImplementation.inscreverEmOcorrencia(userId, ocorrencia.getId());
     }
 }

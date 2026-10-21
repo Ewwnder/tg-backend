@@ -11,6 +11,8 @@ import com.tg.avisaai.application.categoria.AtualizarCategoriaUseCase;
 import com.tg.avisaai.application.usuario.AtualizarUsuarioUseCase;
 import com.tg.avisaai.application.usuario.BuscarDadosPefilUseCase;
 import com.tg.avisaai.application.usuario.CadastroUsuarioUseCase;
+import com.tg.avisaai.infrastructure.notifications.FireBaseSenderImplementation;
+import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.presentation.dto.usuario.UsuarioAtualizarRequest;
 import com.tg.avisaai.presentation.dto.usuario.UsuarioCadastroRequest;
 import com.tg.avisaai.presentation.dto.usuario.UsuarioPefilResponse;
@@ -31,13 +33,16 @@ public class UsuarioController {
     private final CadastroUsuarioUseCase cadastroUsuarioUseCase;
     private final AtualizarUsuarioUseCase atualizarUsuarioUseCase;
     private final BuscarDadosPefilUseCase buscarDadosPefilUseCase;
+    private final FireBaseSenderImplementation fireBaseSenderImplementation;
     public UsuarioController(
         CadastroUsuarioUseCase cadastroUsuarioUseCase, 
         AtualizarUsuarioUseCase atualizarUsuarioUseCase,
-        BuscarDadosPefilUseCase buscarDadosPefilUseCase){
+        BuscarDadosPefilUseCase buscarDadosPefilUseCase,
+        FireBaseSenderImplementation fireBaseSenderImplementation){
         this.cadastroUsuarioUseCase = cadastroUsuarioUseCase;
         this.atualizarUsuarioUseCase = atualizarUsuarioUseCase;
         this.buscarDadosPefilUseCase = buscarDadosPefilUseCase;
+        this.fireBaseSenderImplementation = fireBaseSenderImplementation;
     }
 
     @PostMapping("cadastrar")
@@ -55,9 +60,17 @@ public class UsuarioController {
 
     @GetMapping("me")
     public ResponseEntity<UsuarioPefilResponse> verDadosDoPefil(Authentication authentication){
-
         return ResponseEntity.ok(buscarDadosPefilUseCase.executar(authentication));
+    }
+    
+    @PostMapping("fcm-token")
+    public ResponseEntity<String> registrarFcmToken(@RequestBody String fcmToken, Authentication authentication) {
+        String userId = SecurityUtils.getUsuarioIdLogado();
 
+        fireBaseSenderImplementation.registrarFCMToken(fcmToken, userId);
+
+        
+        return ResponseEntity.ok("Token registrado com sucesso");
     }
     
 
