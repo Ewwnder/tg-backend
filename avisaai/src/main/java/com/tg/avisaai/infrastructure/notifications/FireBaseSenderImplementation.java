@@ -2,6 +2,7 @@ package com.tg.avisaai.infrastructure.notifications;
 
 import java.util.List;
 
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import com.google.firebase.FirebaseApp;
@@ -9,24 +10,47 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.firebase.messaging.FirebaseMessagingException;
 import com.google.firebase.messaging.Message;
 import com.tg.avisaai.application.exceptions.ExternalResourceException;
+import com.tg.avisaai.application.exceptions.NotFoundException;
+import com.tg.avisaai.infrastructure.notifications.notifications_entities.FireBaseTokenEntity;
+import com.tg.avisaai.infrastructure.persistence.notifications_persistence.FireBaseTokenRepositoryMongo;
+import com.tg.avisaai.model.Usuario.Usuario;
+import com.tg.avisaai.model.Usuario.UsuarioRepository;
 
 @Service 
 public class FireBaseSenderImplementation {
 
     private final FirebaseMessaging firebaseMessaging;
-
-    public FireBaseSenderImplementation(FirebaseMessaging firebaseMessaging){
+    private final FireBaseTokenRepositoryMongo fireBaseTokenRepositoryMongo;
+    public FireBaseSenderImplementation(FirebaseMessaging firebaseMessaging, 
+        FireBaseTokenRepositoryMongo fireBaseTokenRepositoryMongo){
         this.firebaseMessaging = firebaseMessaging;
+        this.fireBaseTokenRepositoryMongo = fireBaseTokenRepositoryMongo;
     }
 
-    public void inscreverEmOcorrencia(String token, String ocorrenciaId){
+    public void registrarFCMToken(String fcmToken, String userId){
+        FireBaseTokenEntity fireBaseTokenEntity = new FireBaseTokenEntity(fcmToken, userId);
+        fireBaseTokenRepositoryMongo.save(fireBaseTokenEntity);
+
+
+    }
+
+    @Async 
+    public void inscreverEmOcorrencia(String userId, String ocorrenciaId){
+        FireBaseTokenEntity fireBaseTokenEntity = buscarTokenPeloUserId(userId);
+        if(fireBaseTokenEntity == null){
+            return;
+        }
         String nomeTopico = "ocorrencia-" + ocorrenciaId;
         try{
-            firebaseMessaging.subscribeToTopic(List.of(token), nomeTopico);
+            firebaseMessaging.subscribeToTopic(List.of(fireBaseTokenEntity.getFcmToken()), nomeTopico);
         }catch (FirebaseMessagingException e) {
             throw new ExternalResourceException("Erro ao inscrever usuário no tópico do Firebase: "+ e);
          }
 
+    }
+
+    public FireBaseTokenEntity buscarTokenPeloUserId(String userId){
+        return fireBaseTokenRepositoryMongo.findByUserId(userId).orElse(null);
     }
 
     public void notificarAtualizacaoStatus(String ocorrenciaId, String novoStatus){
