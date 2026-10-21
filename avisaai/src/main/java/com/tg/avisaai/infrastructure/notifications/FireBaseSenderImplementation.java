@@ -28,7 +28,20 @@ public class FireBaseSenderImplementation {
     }
 
     public void registrarFCMToken(String fcmToken, String userId){
-        FireBaseTokenEntity fireBaseTokenEntity = new FireBaseTokenEntity(fcmToken, userId);
+        
+        FireBaseTokenEntity fireBaseTokenEntity = fireBaseTokenRepositoryMongo.findByUserId(userId).orElse(null);
+        if(fireBaseTokenEntity == null){
+            fireBaseTokenEntity = new FireBaseTokenEntity(fcmToken, userId);
+        } else{
+                if(fireBaseTokenEntity.getFcmToken().equals(fcmToken)){
+                    return;
+                }
+                fireBaseTokenEntity.setFcmToken(fcmToken);
+            }
+            
+        }
+       
+
         fireBaseTokenRepositoryMongo.save(fireBaseTokenEntity);
 
 
