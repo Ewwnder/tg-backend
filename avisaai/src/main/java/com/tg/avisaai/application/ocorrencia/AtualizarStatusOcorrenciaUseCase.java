@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.application.exceptions.BusinessException;
 import com.tg.avisaai.application.exceptions.DomainException;
+import com.tg.avisaai.infrastructure.notifications.FireBaseSenderImplementation;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
@@ -14,9 +15,13 @@ import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
 public class AtualizarStatusOcorrenciaUseCase {
 
     private final OcorrenciaRepository ocorrenciaRepository;
+    private final FireBaseSenderImplementation fireBaseSenderImplementation;
 
-    public AtualizarStatusOcorrenciaUseCase(OcorrenciaRepository ocorrenciaRepository){
+    public AtualizarStatusOcorrenciaUseCase(OcorrenciaRepository ocorrenciaRepository,
+        FireBaseSenderImplementation fireBaseSenderImplementation
+    ){
         this.ocorrenciaRepository = ocorrenciaRepository;
+        this.fireBaseSenderImplementation = fireBaseSenderImplementation;
     }
 
     public void executar(String ocorrenciaId, String novoStatus){
