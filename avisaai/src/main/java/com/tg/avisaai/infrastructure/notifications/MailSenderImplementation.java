@@ -64,9 +64,10 @@ public class MailSenderImplementation {
     @Async
     public void enviarLinkRedefinirSenha(String destinatario, String nomeUsuario, String token) {
         Context context = new Context();
-        context.setVariable("nome", nomeUsuario);
-        String link = "tgreactnative://redefinir-senha?token="
+          String link = "tgreactnative://redefinir-senha?token="
             + URLEncoder.encode(token, StandardCharsets.UTF_8);
+        context.setVariable("nome", link);
+      
         context.setVariable("link", link);
 
         String htmlContent = templateEngine.process("email-esqueci-a-senha", context);
