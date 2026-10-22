@@ -51,7 +51,7 @@ public class ValidarCodigoService {
         String CARACTERES = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
         SecureRandom random = new SecureRandom();
 
-        //código de 8 caracteres, podendo ter 52 letras + 10 numeros, sendo
+        //código de 8 caracteres, podendo ter 52 letras + 10 numeros,sendo
         // 62^8 combinações possiveis =~ 2^48 combinações possiveis
         StringBuilder sb = new StringBuilder(8);
         for(int i=0; i<8; i++){
