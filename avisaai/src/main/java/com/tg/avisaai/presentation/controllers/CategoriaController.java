@@ -64,7 +64,7 @@ public class CategoriaController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping()
+    @GetMapping
     public ResponseEntity<List<CategoriaListagemResponse>> listarTodos() {
         return ResponseEntity.ok(listarCategoriaUseCase.listarTodasExecutar());
     }

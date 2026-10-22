@@ -70,9 +70,10 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
         if(!criterios.isEmpty()){
             query.addCriteria(new Criteria().andOperator(criterios.toArray(new Criteria[0])));
         }
+        long total = mongoTemplate.count(query, Ocorrencia.class);
+
         query.with(pageable);
 
-        long total = mongoTemplate.count(query, Ocorrencia.class);
         List<Ocorrencia> resultado = mongoTemplate.find(query, Ocorrencia.class);
 
         return new PageImpl<>(resultado, pageable, total);
