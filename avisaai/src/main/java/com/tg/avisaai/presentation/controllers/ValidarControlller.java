@@ -36,8 +36,7 @@ public class ValidarControlller {
             ResponseEntity.ok("[OK] Código validado") : 
             ResponseEntity.badRequest().body("[ERRO] Não foi possível validar o código, tente novamente");
     }
-
-    @PostMapping
+    @PostMapping("/reenviar-codigo")
     public ResponseEntity <String> reenviarCodigo(@RequestBody @Valid ValidarCodigoReenvioRequest validarCodigoReenvioRequest) {
         
         validarCodigoService.gerarCodigoVerificacao(validarCodigoReenvioRequest.email());
