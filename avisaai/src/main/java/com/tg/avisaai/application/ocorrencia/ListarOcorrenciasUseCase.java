@@ -21,14 +21,12 @@ public class ListarOcorrenciasUseCase {
         this.ocorrenciaRepository = ocorrenciaRepository;
     }
 
-    public List<OcorrenciaListagemResponse> executar(String status, String categoria, Boolean feitosPorMim, Pageable pageable){
+    public Page<OcorrenciaListagemResponse> executar(String status, String categoria, Boolean feitosPorMim, Pageable pageable){
     
         Page<Ocorrencia> listaOcorrencias = ocorrenciaRepository.buscarTodasOcorrencias(status, categoria, feitosPorMim, pageable);
         
 
-        return listaOcorrencias.stream()
-            .map(ocorrencia -> converterParaDTO(ocorrencia))
-            .toList();
+        return listaOcorrencias.map(ocorrencia -> converterParaDTO(ocorrencia));
     }
 
     public OcorrenciaListagemResponse converterParaDTO(Ocorrencia ocorrencia){

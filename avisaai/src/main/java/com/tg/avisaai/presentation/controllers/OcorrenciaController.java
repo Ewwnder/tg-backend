@@ -28,6 +28,7 @@ import java.util.List;
 
 import javax.swing.SortOrder;
 
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort.Direction;
 import org.springframework.data.web.PageableDefault;
@@ -93,11 +94,11 @@ public class OcorrenciaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<OcorrenciaListagemResponse>> listarTodas(
+    public ResponseEntity<Page<OcorrenciaListagemResponse>> listarTodas(
         @RequestParam(required = false) String status,
         @RequestParam(required = false) String categoria,
         @RequestParam(required = false) Boolean feitosPorMim,
-        @PageableDefault(page = 0, size = 25, sort = "dataOcorrencia", direction = Direction.ASC) 
+        @PageableDefault(page = 0, size = 5, sort = "dataOcorrencia", direction = Direction.DESC) 
         Pageable pageable) {
         return ResponseEntity.ok(listarOcorrenciasUseCase.executar(status, categoria, feitosPorMim, pageable));
     }

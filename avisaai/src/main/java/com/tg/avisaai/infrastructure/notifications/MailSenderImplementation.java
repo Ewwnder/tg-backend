@@ -1,5 +1,6 @@
 package com.tg.avisaai.infrastructure.notifications;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,7 +64,8 @@ public class MailSenderImplementation {
     public void enviarLinkRedefinirSenha(String destinatario, String nomeUsuario, String token) {
         Context context = new Context();
         context.setVariable("nome", nomeUsuario);
-        String link = "https://app.seudominio.com/reset-password?".concat(token);
+      String link = "avisaai://redefinir-senha?token="
+    + URLEncoder.encode(token, StandardCharsets.UTF_8);
         context.setVariable("link", link);
 
         String htmlContent = templateEngine.process("email-esqueci-a-senha", context);
