@@ -74,12 +74,9 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
         }
         long total = mongoTemplate.count(query, Ocorrencia.class);
 
-        System.out.println("TOTAL NO BANCO: " + total);
-        System.out.println("PAGEABLE: " + pageable);
         query.with(pageable);
 
         List<Ocorrencia> resultado = mongoTemplate.find(query, Ocorrencia.class);
-        System.out.println("RESULTADOS: " + resultado.size());
 
         return new PageImpl<>(resultado, pageable, total);
     }
