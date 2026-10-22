@@ -64,9 +64,9 @@ public class MailSenderImplementation {
     @Async
     public void enviarLinkRedefinirSenha(String destinatario, String nomeUsuario, String token) {
         Context context = new Context();
-          String link = "tgreactnative://redefinir-senha?token="
+          String link = "https://avisaai.duckdns.org/redefinir-senha?token="
             + URLEncoder.encode(token, StandardCharsets.UTF_8);
-        context.setVariable("nome", link);
+        context.setVariable("nome", nomeUsuario);
       
         context.setVariable("link", link);
 

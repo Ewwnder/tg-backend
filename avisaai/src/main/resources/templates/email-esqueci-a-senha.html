@@ -28,16 +28,13 @@
   </head>
   <body>
     <div class="card">
-      <h2>Olá, <span th:text="${link}">Usuário</span>!</h2>
+      <h2>Olá, <span th:text="${nome}">Usuário</span>!</h2>
       <p>
         Recebemos a sua solicitação por ter esquecido a senha de acesso.
         Selecione a opção abaixo para ser redirecionado a função de redefinição
         de senha:
       </p>
-      <a href="https://www.google.com" class="botao"> Redefinir minha senha </a>
-      <a href="https://www.tgreactnative.com">salga</a>
-      <a href="tgreactive://">di</a>
-      <a th:href="@{{link}}" class="botao"> Redefinir minha senha </a>
+      <a th:href="${link}" class="botao"> Redefinir minha senha </a>
 
       <p>Esse link é válido por 15 minutos.</p>
       <p>Se você não solicitou</p>
