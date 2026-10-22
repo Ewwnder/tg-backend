@@ -39,7 +39,7 @@ public class SecurityConfig {
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth->auth
-                .requestMatchers("/auth/login", "/auth/esqueci-a-senha", "/auth/redefinir-senha", "/usuario/cadastrar", "/codigo/validar", "/codigo/").permitAll()
+                .requestMatchers("/auth/login", "/auth/esqueci-a-senha", "/auth/redefinir-senha", "/usuario/cadastrar", "/usuario/reenviar-codigo", "/codigo/validar", "/codigo/").permitAll()
                 .requestMatchers("/v3/api-docs/**",
                 "/swagger-ui/**",
                 "/swagger-ui.html",

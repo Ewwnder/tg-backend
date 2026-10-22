@@ -80,7 +80,7 @@ public class UsuarioController {
         return ResponseEntity.ok("Token registrado com sucesso");
     }
     
-     @PostMapping("/reenviar-codigo")
+     @PostMapping("reenviar-codigo")
     public ResponseEntity <String> reenviarCodigo(@RequestBody @Valid ValidarCodigoReenvioRequest validarCodigoReenvioRequest) {
         
         validarCodigoService.gerarCodigoVerificacao(validarCodigoReenvioRequest.email());
