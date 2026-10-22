@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.tg.avisaai.application.categoria.AtualizarCategoriaUseCase;
+import com.tg.avisaai.application.shared.ValidarCodigoService;
 import com.tg.avisaai.application.usuario.AtualizarUsuarioUseCase;
 import com.tg.avisaai.application.usuario.BuscarDadosPefilUseCase;
 import com.tg.avisaai.application.usuario.CadastroUsuarioUseCase;
@@ -16,6 +17,7 @@ import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.presentation.dto.usuario.UsuarioAtualizarRequest;
 import com.tg.avisaai.presentation.dto.usuario.UsuarioCadastroRequest;
 import com.tg.avisaai.presentation.dto.usuario.UsuarioPefilResponse;
+import com.tg.avisaai.presentation.dto.usuario.ValidarCodigoReenvioRequest;
 
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -34,15 +36,20 @@ public class UsuarioController {
     private final AtualizarUsuarioUseCase atualizarUsuarioUseCase;
     private final BuscarDadosPefilUseCase buscarDadosPefilUseCase;
     private final FireBaseSenderImplementation fireBaseSenderImplementation;
+    private final ValidarCodigoService validarCodigoService;
+
     public UsuarioController(
         CadastroUsuarioUseCase cadastroUsuarioUseCase, 
         AtualizarUsuarioUseCase atualizarUsuarioUseCase,
         BuscarDadosPefilUseCase buscarDadosPefilUseCase,
-        FireBaseSenderImplementation fireBaseSenderImplementation){
+        FireBaseSenderImplementation fireBaseSenderImplementation,
+    ValidarCodigoService validarCodigoService){
         this.cadastroUsuarioUseCase = cadastroUsuarioUseCase;
         this.atualizarUsuarioUseCase = atualizarUsuarioUseCase;
         this.buscarDadosPefilUseCase = buscarDadosPefilUseCase;
         this.fireBaseSenderImplementation = fireBaseSenderImplementation;
+        this.validarCodigoService=validarCodigoService;
+
     }
 
     @PostMapping("cadastrar")
@@ -73,6 +80,12 @@ public class UsuarioController {
         return ResponseEntity.ok("Token registrado com sucesso");
     }
     
+     @PostMapping("/reenviar-codigo")
+    public ResponseEntity <String> reenviarCodigo(@RequestBody @Valid ValidarCodigoReenvioRequest validarCodigoReenvioRequest) {
+        
+        validarCodigoService.gerarCodigoVerificacao(validarCodigoReenvioRequest.email());
+        return ResponseEntity.ok("Um novo código foi reenviado no e-mail informado");
+    }
 
     
     
