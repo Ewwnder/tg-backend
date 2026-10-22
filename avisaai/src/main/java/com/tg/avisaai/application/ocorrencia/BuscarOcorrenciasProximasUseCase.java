@@ -23,7 +23,7 @@ public class BuscarOcorrenciasProximasUseCase {
     }
 
     public List<OcorrenciaResumidaResponse> executar(String latitude, String longitude){
-        List<Ocorrencia> listaOcorrenciasBanco = ocorrenciaRepository.buscarPorLocalizacaoProxima(latitude, longitude, 2);
+        List<Ocorrencia> listaOcorrenciasBanco = ocorrenciaRepository.buscarPorLocalizacaoProxima(latitude, longitude, 10);
 
         List<OcorrenciaResumidaResponse> listarReponse = listaOcorrenciasBanco.stream()
                                 .map(ocorrencia -> converterParaResponse(ocorrencia))
