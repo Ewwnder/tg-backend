@@ -61,6 +61,7 @@ public class ValidarCodigoService {
         CodigoVerificacao codigoVerificacao = new CodigoVerificacao(email, codigo);
         Usuario usuario = usuarioRepositoryImplementation.buscarPeloEmail(new Email(email));
         codigoRepositoryMongo.save(codigoVerificacao);
+        mailSenderImplementation.enviarCodigoVerificacao(email, usuario.getNome(), codigo);
     }
 
     
