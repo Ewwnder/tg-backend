@@ -1,5 +1,6 @@
 package com.tg.avisaai.infrastructure.notifications;
 
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
@@ -64,8 +65,8 @@ public class MailSenderImplementation {
     public void enviarLinkRedefinirSenha(String destinatario, String nomeUsuario, String token) {
         Context context = new Context();
         context.setVariable("nome", nomeUsuario);
-      String link = "avisaai://redefinir-senha?token="
-    + URLEncoder.encode(token, StandardCharsets.UTF_8);
+        String link = "avisaai://redefinir-senha?token="
+            + URLEncoder.encode(token, StandardCharsets.UTF_8);
         context.setVariable("link", link);
 
         String htmlContent = templateEngine.process("email-esqueci-a-senha", context);
