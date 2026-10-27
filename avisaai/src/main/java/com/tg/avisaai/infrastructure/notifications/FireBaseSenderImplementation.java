@@ -97,10 +97,11 @@ public class FireBaseSenderImplementation {
             ocorrenciaId.substring(ocorrenciaId.length() - 3);
 
         
-        Notificacao notificacao = new Notificacao();
 
         String titulo = "Atualização na ocorrência " + ocorrenciaMascarada;
         String mensagem = "O status da sua ocorrência " + ocorrenciaId +  " mudou para: " + novoStatus;
+        Notificacao notificacao = new Notificacao(usuarioId);
+
 
         Message message = Message.builder()
             .setTopic(nomeTopico)

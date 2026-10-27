@@ -1,5 +1,6 @@
 package com.tg.avisaai.presentation.dto.ocorrencia;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;

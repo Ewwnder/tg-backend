@@ -49,6 +49,6 @@ public class NotificacaoRepositoryImplementation implements NotificacaoRepositor
     @Override
     public Page<Notificacao> buscarPorUsuarioENaoLidas(String userId, boolean lida, Pageable pageable) {
         return mongo.findByUsuarioIdAndLida(userId, false, pageable);
-    }
+    }   
 
 }

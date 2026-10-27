@@ -1,5 +1,23 @@
 package com.tg.avisaai.application.notificacao;
 
+import org.springframework.stereotype.Service;
+
+import com.tg.avisaai.model.Notificacoes.Notificacao;
+import com.tg.avisaai.model.Notificacoes.NotificacaoRepository;
+
+@Service 
 public class RegistrarNotificacaoUseCase {
+
+    private final NotificacaoRepository repository;
+
+    public RegistrarNotificacaoUseCase(NotificacaoRepository repository){
+        this.repository = repository;
+    }
+
+
+    public void executar(String mensagem, String tipoAlteracao, String ocorrenciaId, String usuarioId){
+        Notificacao notificacao = new Notificacao(usuarioId, ocorrenciaId, tipoAlteracao, mensagem);
+        repository.salvar(notificacao);
+    }
 
 }

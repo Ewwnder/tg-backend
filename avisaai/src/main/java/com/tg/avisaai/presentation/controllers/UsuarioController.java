@@ -16,7 +16,7 @@ import com.tg.avisaai.infrastructure.notifications.FireBaseSenderImplementation;
 import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.presentation.dto.usuario.UsuarioAtualizarRequest;
 import com.tg.avisaai.presentation.dto.usuario.UsuarioCadastroRequest;
-import com.tg.avisaai.presentation.dto.usuario.UsuarioPefilResponse;
+import com.tg.avisaai.presentation.dto.usuario.UsuarioPerfilResponse;
 import com.tg.avisaai.presentation.dto.usuario.ValidarCodigoReenvioRequest;
 
 import jakarta.validation.Valid;
@@ -66,7 +66,7 @@ public class UsuarioController {
     }
 
     @GetMapping("me")
-    public ResponseEntity<UsuarioPefilResponse> verDadosDoPefil(Authentication authentication){
+    public ResponseEntity<UsuarioPerfilResponse> verDadosDoPefil(Authentication authentication){
         return ResponseEntity.ok(buscarDadosPefilUseCase.executar(authentication));
     }
     

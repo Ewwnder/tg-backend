@@ -10,11 +10,11 @@ import com.tg.avisaai.model.Notificacoes.NotificacaoRepository;
 import com.tg.avisaai.presentation.dto.notificacao.NotificacaoResponse;
 
 @Service 
-public class BuscarNotificacoesUseCase {
+public class ListarNotificacoesUseCase {
 
     private final NotificacaoRepository repository;
 
-    public BuscarNotificacoesUseCase(NotificacaoRepository repository){
+    public ListarNotificacoesUseCase(NotificacaoRepository repository){
         this.repository = repository;
     }
     public Page<NotificacaoResponse> executar(Pageable pageable){
