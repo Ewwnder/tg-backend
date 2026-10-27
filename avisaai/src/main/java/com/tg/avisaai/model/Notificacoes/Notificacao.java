@@ -5,6 +5,8 @@ import java.time.LocalDateTime;
 
 import org.springframework.cglib.core.Local;
 import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import lombok.Getter;
@@ -13,6 +15,7 @@ import lombok.Setter;
 @Document 
 @Getter 
 @Setter 
+@CompoundIndex(name = "usuario_lida_data", def = "{'usuarioId': 1, 'lida': 1, 'dataNotificacao': -1}")
 public class Notificacao {
 
 
@@ -27,8 +30,22 @@ public class Notificacao {
 
     private String mensagem;
 
-    private boolean lida;
+    private boolean lida = false;
 
+    @Indexed (expireAfter = "30d")
     private Instant dataNotificacao;
 
+    public Notificacao(){}
+    public Notificacao(String usuarioId, String ocorrenciaId, String tipoAlteracao, String mensagem){
+        this.usuarioId = usuarioId;
+        this.ocorrenciaId = ocorrenciaId;
+        this.tipoAlteracao = tipoAlteracao;
+        this.mensagem = mensagem;
+        this.dataNotificacao = Instant.now();
+        this.lida = false; 
+    }
+
+    public void marcarComoLida(){
+        this.lida = true;
+    }
 }
