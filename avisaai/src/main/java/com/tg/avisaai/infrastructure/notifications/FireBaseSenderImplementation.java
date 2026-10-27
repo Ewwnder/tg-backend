@@ -23,29 +23,25 @@ public class FireBaseSenderImplementation {
 
     private final FirebaseMessaging firebaseMessaging;
     private final FireBaseTokenRepositoryMongo fireBaseTokenRepositoryMongo;
+    private final UsuarioRepository usuarioRepository;
+
     public FireBaseSenderImplementation(FirebaseMessaging firebaseMessaging, 
-        FireBaseTokenRepositoryMongo fireBaseTokenRepositoryMongo){
+        FireBaseTokenRepositoryMongo fireBaseTokenRepositoryMongo,
+        UsuarioRepository usuarioRepository){
         this.firebaseMessaging = firebaseMessaging;
         this.fireBaseTokenRepositoryMongo = fireBaseTokenRepositoryMongo;
+        this.usuarioRepository = usuarioRepository;
     }
 
     public void registrarFCMToken(String fcmToken, String userId){
-        
+        Usuario usuario = usuarioRepository.buscarPeloId(userId);
         FireBaseTokenEntity fireBaseTokenEntity = fireBaseTokenRepositoryMongo.findByUserId(userId).orElse(null);
         if(fireBaseTokenEntity == null){
-            fireBaseTokenEntity = new FireBaseTokenEntity(fcmToken, userId);
+            fireBaseTokenEntity = new FireBaseTokenEntity(userId, usuario.getEmail().getValue(), fcmToken);
         } else{
-                if(fireBaseTokenEntity.getFcmToken().equals(fcmToken)){
-                    return;
-                }
-                fireBaseTokenEntity.setFcmToken(fcmToken);
-            }
-
-        
-       
-
+            fireBaseTokenEntity.adicionarToken(fcmToken);        
+        }
         fireBaseTokenRepositoryMongo.save(fireBaseTokenEntity);
-
 
     }
 
@@ -57,8 +53,13 @@ public class FireBaseSenderImplementation {
         }
         String nomeTopico = "ocorrencia-" + ocorrenciaId;
        try {
+        List<String> tokens = fireBaseTokenEntity.getFcmTokens()
+                                            .stream()
+                                            .map(d -> d.getToken())
+                                            .toList();
+
         TopicManagementResponse response = firebaseMessaging.subscribeToTopic(
-            List.of(fireBaseTokenEntity.getFcmToken()),
+            tokens,
             nomeTopico
         );
 
