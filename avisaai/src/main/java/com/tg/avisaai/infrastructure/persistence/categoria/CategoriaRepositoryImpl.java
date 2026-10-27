@@ -1,5 +1,6 @@
 package com.tg.avisaai.infrastructure.persistence.categoria;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -26,7 +27,7 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
 
     @Override
     public void atualizar(Categoria categoria) {
-        categoria.setDataUltimaAtualizacao(LocalDateTime.now());
+        categoria.setDataUltimaAtualizacao(Instant.now());
         repoMongo.save(categoria);
     }
 

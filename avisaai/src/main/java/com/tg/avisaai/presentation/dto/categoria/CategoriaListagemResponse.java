@@ -1,5 +1,6 @@
 package com.tg.avisaai.presentation.dto.categoria;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 
@@ -10,8 +11,8 @@ public record CategoriaListagemResponse(
     String id,
     String nome, 
     String descricao,
-    ZonedDateTime dataCadastro,
-    ZonedDateTime dataUltimaAtualizacao,
+    Instant dataCadastro,
+    Instant dataUltimaAtualizacao,
     boolean status
 ) {
     

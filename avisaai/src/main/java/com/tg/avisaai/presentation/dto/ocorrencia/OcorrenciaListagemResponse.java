@@ -9,7 +9,7 @@ public record OcorrenciaListagemResponse(
     String codigoOcorrencia,
     String categoriaNome,
     String status,
-    LocalDateTime dataOcorrencia,
+    Instant dataOcorrencia,
     String nomeRua
     ) {
 

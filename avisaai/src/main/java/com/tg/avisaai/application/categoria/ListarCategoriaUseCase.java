@@ -40,8 +40,8 @@ public class ListarCategoriaUseCase {
                 c.getId(), 
                 c.getNome(), 
                 c.getDescricao(), 
-                c.getDataCadastro().atZone(ZoneId.of("America/Sao_Paulo")),
-                c.getDataUltimaAtualizacao().atZone(ZoneId.of("America/Sao_Paulo")),
+                c.getDataCadastro(),
+                c.getDataUltimaAtualizacao(),
                 c.isAtiva());
 
     }

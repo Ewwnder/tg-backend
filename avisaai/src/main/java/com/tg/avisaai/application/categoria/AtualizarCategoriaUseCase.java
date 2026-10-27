@@ -30,7 +30,7 @@ public class AtualizarCategoriaUseCase {
        
         categoriaAtual.setNome(request.nome());
         categoriaAtual.setDescricao(request.descricao());
-        categoriaAtual.setDataUltimaAtualizacao(LocalDateTime.now());
+        categoriaAtual.setDataUltimaAtualizacao(Instant.now());
         categoriaRepositoryImpl.atualizar(categoriaAtual);
     }
 
