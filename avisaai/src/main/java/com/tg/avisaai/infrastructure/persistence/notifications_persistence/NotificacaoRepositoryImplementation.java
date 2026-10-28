@@ -1,6 +1,8 @@
 package com.tg.avisaai.infrastructure.persistence.notifications_persistence;
 
 
+import java.util.List;
+
 import org.springdoc.core.converters.models.Pageable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -49,6 +51,12 @@ public class NotificacaoRepositoryImplementation implements NotificacaoRepositor
     @Override
     public Page<Notificacao> buscarPorUsuarioENaoLidas(String userId, boolean lida, Pageable pageable) {
         return mongo.findByUsuarioIdAndLida(userId, false, pageable);
+    }
+
+
+    @Override
+    public void salvarVarias(List<Notificacao> notificacoes) {
+        mongo.saveAll(notificacoes);
     }   
 
 }

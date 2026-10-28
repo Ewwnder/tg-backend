@@ -1,5 +1,7 @@
 package com.tg.avisaai.application.notificacao;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.model.Notificacoes.Notificacao;
@@ -18,6 +20,10 @@ public class RegistrarNotificacaoUseCase {
     public void executar(String mensagem, String tipoAlteracao, String ocorrenciaId, String usuarioId){
         Notificacao notificacao = new Notificacao(usuarioId, ocorrenciaId, tipoAlteracao, mensagem);
         repository.salvar(notificacao);
+    }
+
+    public void executarVarias(List<Notificacao> notificacoes){
+        repository.salvarVarias(notificacoes);
     }
 
 }

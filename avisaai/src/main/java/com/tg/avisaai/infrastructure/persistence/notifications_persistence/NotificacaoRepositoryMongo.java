@@ -21,5 +21,5 @@ public interface NotificacaoRepositoryMongo extends MongoRepository<Notificacao,
     Page<Notificacao> findAll(Pageable pageable);
 
     Page<Notificacao> findByUsuarioIdAndLida(String userId, boolean lida, Pageable pageable);
-
+    
 } 
