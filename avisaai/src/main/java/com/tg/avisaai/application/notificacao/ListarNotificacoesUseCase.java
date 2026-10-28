@@ -23,6 +23,6 @@ public class ListarNotificacoesUseCase {
     }
 
     public NotificacaoResponse converterParaDTO(Notificacao notificacao){
-        return new NotificacaoResponse(notificacao.getOcorrenciaId(), notificacao.getTipoNotificacao(), notificacao.getMensagem(), notificacao.isLida(), notificacao.getDataNotificacao());
+        return new NotificacaoResponse(notificacao.getId(), notificacao.getOcorrenciaId(), notificacao.getTipoNotificacao(), notificacao.getMensagem(), notificacao.isLida(), notificacao.getDataNotificacao());
     }
 }

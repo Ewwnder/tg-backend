@@ -3,6 +3,7 @@ package com.tg.avisaai.presentation.dto.notificacao;
 import java.time.Instant;
 
 public record NotificacaoResponse(
+    String id,
     String ocorrenciaId,
     String tipoAlteracao,
     String mensagem,
