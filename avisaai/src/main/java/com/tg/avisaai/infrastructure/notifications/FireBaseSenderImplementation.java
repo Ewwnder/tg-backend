@@ -1,5 +1,6 @@
 package com.tg.avisaai.infrastructure.notifications;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.scheduling.annotation.Async;
@@ -13,8 +14,11 @@ import com.google.firebase.messaging.Notification;
 import com.google.firebase.messaging.TopicManagementResponse;
 import com.tg.avisaai.application.exceptions.ExternalResourceException;
 import com.tg.avisaai.application.exceptions.NotFoundException;
+import com.tg.avisaai.application.notificacao.RegistrarNotificacaoUseCase;
+import com.tg.avisaai.application.ocorrencia.BuscarInteressadosNaOcorrenciaUseCase;
 import com.tg.avisaai.infrastructure.notifications.notifications_entities.FireBaseTokenEntity;
 import com.tg.avisaai.infrastructure.persistence.notifications_persistence.FireBaseTokenRepositoryMongo;
+import com.tg.avisaai.model.Notificacoes.Notificacao;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 
@@ -23,29 +27,30 @@ public class FireBaseSenderImplementation {
 
     private final FirebaseMessaging firebaseMessaging;
     private final FireBaseTokenRepositoryMongo fireBaseTokenRepositoryMongo;
+    private final UsuarioRepository usuarioRepository;
+    private final RegistrarNotificacaoUseCase registrarNotificacaoUseCase;
+    private final BuscarInteressadosNaOcorrenciaUseCase buscarInteressadosNaOcorrenciaUseCase;
     public FireBaseSenderImplementation(FirebaseMessaging firebaseMessaging, 
-        FireBaseTokenRepositoryMongo fireBaseTokenRepositoryMongo){
+        FireBaseTokenRepositoryMongo fireBaseTokenRepositoryMongo,
+        UsuarioRepository usuarioRepository,
+        RegistrarNotificacaoUseCase registrarNotificacaoUseCase,
+        BuscarInteressadosNaOcorrenciaUseCase buscarInteressadosNaOcorrenciaUseCase){
         this.firebaseMessaging = firebaseMessaging;
         this.fireBaseTokenRepositoryMongo = fireBaseTokenRepositoryMongo;
+        this.usuarioRepository = usuarioRepository;
+        this.registrarNotificacaoUseCase = registrarNotificacaoUseCase;
+        this.buscarInteressadosNaOcorrenciaUseCase = buscarInteressadosNaOcorrenciaUseCase;
     }
 
     public void registrarFCMToken(String fcmToken, String userId){
-        
+        Usuario usuario = usuarioRepository.buscarPeloId(userId);
         FireBaseTokenEntity fireBaseTokenEntity = fireBaseTokenRepositoryMongo.findByUserId(userId).orElse(null);
         if(fireBaseTokenEntity == null){
-            fireBaseTokenEntity = new FireBaseTokenEntity(fcmToken, userId);
+            fireBaseTokenEntity = new FireBaseTokenEntity(userId, usuario.getEmail().getValue(), fcmToken);
         } else{
-                if(fireBaseTokenEntity.getFcmToken().equals(fcmToken)){
-                    return;
-                }
-                fireBaseTokenEntity.setFcmToken(fcmToken);
-            }
-
-        
-       
-
+            fireBaseTokenEntity.adicionarToken(fcmToken);        
+        }
         fireBaseTokenRepositoryMongo.save(fireBaseTokenEntity);
-
 
     }
 
@@ -57,8 +62,13 @@ public class FireBaseSenderImplementation {
         }
         String nomeTopico = "ocorrencia-" + ocorrenciaId;
        try {
+        List<String> tokens = fireBaseTokenEntity.getFcmTokens()
+                                            .stream()
+                                            .map(d -> d.getToken())
+                                            .toList();
+
         TopicManagementResponse response = firebaseMessaging.subscribeToTopic(
-            List.of(fireBaseTokenEntity.getFcmToken()),
+            tokens,
             nomeTopico
         );
 
@@ -83,35 +93,50 @@ public class FireBaseSenderImplementation {
     }
 
     @Async
-public void notificarAtualizacaoStatus(String ocorrenciaId, String novoStatus) {
-    String nomeTopico = "ocorrencia-" + ocorrenciaId;
+    public void notificarAtualizacaoStatus(String ocorrenciaId, String novoStatus) {
+        
+        String nomeTopico = "ocorrencia-" + ocorrenciaId;
 
-    String ocorrenciaMascarada =
-        ocorrenciaId.substring(0, 3) + "..." +
-        ocorrenciaId.substring(ocorrenciaId.length() - 3);
+        String ocorrenciaMascarada =
+            ocorrenciaId.substring(0, 3) + "..." +
+            ocorrenciaId.substring(ocorrenciaId.length() - 3);
 
-    Message message = Message.builder()
-        .setTopic(nomeTopico)
-        .setNotification(
-            Notification.builder()
-                .setTitle("Atualização na ocorrência: " + ocorrenciaMascarada)
-                .setBody("O status da sua ocorrência mudou para: " + novoStatus)
-                .build()
-        )
-        .putData("ocorrenciaId", ocorrenciaId)
-        .build();
+        
 
-    try {
-        String messageId = firebaseMessaging.send(message);
+        String titulo = "Atualização na ocorrência " + ocorrenciaMascarada;
+        String mensagem = "O status da sua ocorrência " + ocorrenciaId +  " mudou para: " + novoStatus;
+        List<String> usuariosInteressados = buscarInteressadosNaOcorrenciaUseCase.executar(ocorrenciaId);
+        List<Notificacao> listaNotificacoes = new ArrayList<Notificacao>();
+        usuariosInteressados.forEach(
+            userId -> listaNotificacoes.add(
+                new Notificacao(userId, ocorrenciaId, "ALTERAÇÃO STATUS OCORRÊNCIA", mensagem)
+        ));
+        
 
-        System.out.println("Mensagem aceita pelo Firebase: " + messageId);
-        System.out.println("Tópico utilizado: " + nomeTopico);
 
-    } catch (FirebaseMessagingException e) {
-        throw new ExternalResourceException(
-            "Erro ao enviar notificação FCM: " + e.getMessage()
-        );
-    }
+        Message message = Message.builder()
+            .setTopic(nomeTopico)
+            .setNotification(
+                Notification.builder()
+                    .setTitle(titulo)
+                    .setBody(mensagem)
+                    .build()
+            )
+            .putData("ocorrenciaId", ocorrenciaId)
+            .build();
+
+        try {
+            String messageId = firebaseMessaging.send(message);
+
+            System.out.println("Mensagem aceita pelo Firebase: " + messageId);
+            System.out.println("Tópico utilizado: " + nomeTopico);
+            registrarNotificacaoUseCase.executarVarias(listaNotificacoes);
+
+        } catch (FirebaseMessagingException e) {
+            throw new ExternalResourceException(
+                "Erro ao enviar notificação FCM: " + e.getMessage()
+            );
+        }
 }
 
 

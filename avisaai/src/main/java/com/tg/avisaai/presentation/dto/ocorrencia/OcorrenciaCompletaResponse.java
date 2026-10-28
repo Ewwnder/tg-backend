@@ -1,5 +1,6 @@
 package com.tg.avisaai.presentation.dto.ocorrencia;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
@@ -9,7 +10,7 @@ public record OcorrenciaCompletaResponse(
     String codigoOcorrencia,
     String categoriaNome,
     String descricao,
-    LocalDateTime dataOcorrencia,
+    Instant dataOcorrencia,
     String urlFoto,
     Localizacao localizacao,
     Long avaliacoesPositivas,

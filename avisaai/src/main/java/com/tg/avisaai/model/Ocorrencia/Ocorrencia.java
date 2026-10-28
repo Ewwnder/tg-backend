@@ -1,5 +1,6 @@
 package com.tg.avisaai.model.Ocorrencia;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -32,7 +33,7 @@ public class Ocorrencia {
     
 
     private String descricao;
-    private LocalDateTime dataOcorrencia;
+    private Instant dataOcorrencia;
     private String urlFoto;
     private Localizacao localizacao;
     private Long avaliacoesPositivas;
@@ -53,7 +54,7 @@ public class Ocorrencia {
             this.categoriaId = categoriaId;
             this.categoriaNome=categoriaNome;
             this.descricao = descricao;
-            this.dataOcorrencia = LocalDateTime.now();
+            this.dataOcorrencia = Instant.now();
             if(urlFoto.equals("") || urlFoto==null){
                 this.urlFoto = "";
             } else{

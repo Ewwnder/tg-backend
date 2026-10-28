@@ -3,7 +3,7 @@ package com.tg.avisaai.application.ocorrencia;
 import com.tg.avisaai.infrastructure.notifications.FireBaseSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.ocorrencia.OcorrenciaAvaliacaoRepositoryMongo;
 
-import com.tg.avisaai.infrastructure.persistence.ocorrencia.OcorrenciaAvalicaoImpl;
+import com.tg.avisaai.infrastructure.persistence.ocorrencia.OcorrenciaAvaliacaoImpl;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -19,7 +19,7 @@ import com.tg.avisaai.model.Ocorrencia.TipoAvaliacao;
 
 @Service 
 public class AvaliarOcorrenciaUseCase {
-    private final OcorrenciaAvalicaoImpl ocorrenciaAvalicaoImpl;
+    private final OcorrenciaAvaliacaoImpl ocorrenciaAvalicaoImpl;
     private final OcorrenciaAvaliacaoRepositoryMongo ocorrenciaAvaliacaoRepositoryMongo;
     private final OcorrenciaRepository ocorrenciaRepository;
     private final OcorrenciaAvaliacaoRepository ocorrenciaAvaliacaoRepository;
@@ -27,7 +27,7 @@ public class AvaliarOcorrenciaUseCase {
     public AvaliarOcorrenciaUseCase(OcorrenciaRepository ocorrenciaRepository,
         OcorrenciaAvaliacaoRepository ocorrenciaAvaliacaoRepository, 
         OcorrenciaAvaliacaoRepositoryMongo ocorrenciaAvaliacaoRepositoryMongo, 
-        OcorrenciaAvalicaoImpl ocorrenciaAvalicaoImpl,
+        OcorrenciaAvaliacaoImpl ocorrenciaAvalicaoImpl,
         FireBaseSenderImplementation fireBaseSender
     ){
         this.ocorrenciaAvaliacaoRepository = ocorrenciaAvaliacaoRepository;

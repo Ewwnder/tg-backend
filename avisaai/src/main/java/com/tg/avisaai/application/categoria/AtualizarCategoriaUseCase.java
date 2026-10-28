@@ -1,5 +1,6 @@
 package com.tg.avisaai.application.categoria;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Service;
@@ -30,7 +31,7 @@ public class AtualizarCategoriaUseCase {
        
         categoriaAtual.setNome(request.nome());
         categoriaAtual.setDescricao(request.descricao());
-        categoriaAtual.setDataUltimaAtualizacao(LocalDateTime.now());
+        categoriaAtual.setDataUltimaAtualizacao(Instant.now());
         categoriaRepositoryImpl.atualizar(categoriaAtual);
     }
 

@@ -1,5 +1,6 @@
 package com.tg.avisaai.model.Categoria;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import org.springframework.data.annotation.Id;
@@ -18,8 +19,8 @@ public class Categoria {
     String descricao;
 
     boolean ativa;
-    LocalDateTime dataCadastro;
-    LocalDateTime dataUltimaAtualizacao;
+    Instant dataCadastro;
+    Instant dataUltimaAtualizacao;
 
     public Categoria(){}
 
@@ -27,8 +28,8 @@ public class Categoria {
         this.nome = nome;
         this.descricao = descricao;
         this.ativa = true;
-        this.dataCadastro = LocalDateTime.now();
-        this.dataUltimaAtualizacao = LocalDateTime.now();
+        this.dataCadastro = Instant.now();
+        this.dataUltimaAtualizacao = Instant.now();
     }
 
     public void ativar(){

@@ -1,0 +1,32 @@
+package com.tg.avisaai.application.ocorrencia;
+
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
+import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacaoRepository;
+import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
+
+@Service 
+public class BuscarInteressadosNaOcorrenciaUseCase {
+
+    private final OcorrenciaAvaliacaoRepository ocorrenciaAvaliacaoRepository;
+    private final OcorrenciaRepository ocorrenciaRepository;
+    
+    public BuscarInteressadosNaOcorrenciaUseCase(OcorrenciaAvaliacaoRepository ocorrenciaAvaliacaoRepository,
+        OcorrenciaRepository ocorrenciaRepository
+    ){
+        this.ocorrenciaAvaliacaoRepository = ocorrenciaAvaliacaoRepository;
+        this.ocorrenciaRepository = ocorrenciaRepository;
+    }
+
+    public List<String> executar(String ocorrenciaId){
+
+        List<String> usuariosQueAvaliaram = ocorrenciaAvaliacaoRepository.buscarUsuariosQueAvaliaram(ocorrenciaId);
+        String usuarioQueCriou = ocorrenciaRepository.buscarPorId(ocorrenciaId).getUsuarioId();
+        usuariosQueAvaliaram.add(usuarioQueCriou);
+
+        return usuariosQueAvaliaram;
+    }
+
+}

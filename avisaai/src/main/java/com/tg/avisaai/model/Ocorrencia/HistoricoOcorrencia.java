@@ -1,6 +1,7 @@
 package com.tg.avisaai.model.Ocorrencia;
 
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 import org.springframework.data.annotation.Id;
@@ -17,7 +18,7 @@ public class HistoricoOcorrencia {
     @Id 
     private String id;
     private String codOcorrencia;
-    private LocalDateTime dataModificacao;
+    private Instant dataModificacao;
     private String idAdminResponsavel;
     private String descricaoModificacao;
     private StatusOcorrencia statusAnterior;
@@ -35,7 +36,7 @@ public class HistoricoOcorrencia {
 
     ){
         this.codOcorrencia = codOcorrencia;
-        this.dataModificacao = LocalDateTime.now();
+        this.dataModificacao = Instant.now();
         this.idAdminResponsavel = idAdminResponsavel;
         this.descricaoModificacao = descricaoModificacao;
         this.statusAnterior = statusAnterior;

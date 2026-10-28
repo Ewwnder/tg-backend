@@ -8,6 +8,6 @@ services:
     env_file:
       - /etc/avisaai.env  
     volumes:
-      - /etc/firebase-service-account.json:/app/firebase-service-account.json # <-- Mapeia o arquivo para dentro
+      - /etc/firebase-service-account.json:/app/firebase-service-account.json # 
     environment:
-      - GOOGLE_APPLICATION_CREDENTIALS=/app/firebase-service-account.json # <-- Aponta a variável lá dentro
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/firebase-service-account.json # 

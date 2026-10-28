@@ -8,7 +8,7 @@ import com.tg.avisaai.application.exceptions.NotAuthenticatedException;
 import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
-import com.tg.avisaai.presentation.dto.usuario.UsuarioPefilResponse;
+import com.tg.avisaai.presentation.dto.usuario.UsuarioPerfilResponse;
 
 @Service 
 public class BuscarDadosPefilUseCase {
@@ -21,7 +21,7 @@ public class BuscarDadosPefilUseCase {
         this.securityUtils = securityUtils;
     }
 
-    public UsuarioPefilResponse executar(Authentication authentication) {
+    public UsuarioPerfilResponse executar(Authentication authentication) {
         if(authentication != null && authentication.isAuthenticated()){
             return converterParaDto(usuarioRepository.buscarPeloId(SecurityUtils.getUsuarioIdLogado()));
         }
@@ -29,8 +29,8 @@ public class BuscarDadosPefilUseCase {
         
     }
 
-    public UsuarioPefilResponse converterParaDto(Usuario usuario){
-        return new UsuarioPefilResponse(usuario.getId(), usuario.getNome(), usuario.getEmail().getValue(), usuario.getTelefone().getValue(), usuario.getCpf().getValue());
+    public UsuarioPerfilResponse converterParaDto(Usuario usuario){
+        return new UsuarioPerfilResponse(usuario.getId(), usuario.getNome(), usuario.getEmail().getValue(), usuario.getTelefone().getValue(), usuario.getCpf().getValue());
     }
 
 }
