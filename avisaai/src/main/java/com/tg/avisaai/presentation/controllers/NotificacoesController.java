@@ -19,12 +19,12 @@ import com.tg.avisaai.presentation.dto.notificacao.NotificacaoResponse;
 
 @RestController 
 @RequestMapping ("notificacoes")
-public class NotificaçõesController {
+public class NotificacoesController {
 
 
     private final ListarNotificacoesUseCase listarNotificacoesUseCase;
 
-    public NotificaçõesController(ListarNotificacoesUseCase listarNotificacoesUseCase){
+    public NotificacoesController(ListarNotificacoesUseCase listarNotificacoesUseCase){
         this.listarNotificacoesUseCase = listarNotificacoesUseCase;
     }
 
@@ -35,7 +35,7 @@ public class NotificaçõesController {
         return ResponseEntity.ok(listarNotificacoesUseCase.executar(pageable));
     }
 
-    public NotificacaoResponse converterParaDTO(Notificacao notificacao){
+  public NotificacaoResponse converterParaDTO(Notificacao notificacao){
         return new NotificacaoResponse(notificacao.getOcorrenciaId(), notificacao.getTipoAlteracao(), notificacao.getMensagem(), notificacao.isLida(), notificacao.getDataNotificacao());
     }
 
