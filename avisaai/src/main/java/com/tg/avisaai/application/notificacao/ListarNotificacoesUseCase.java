@@ -1,6 +1,6 @@
 package com.tg.avisaai.application.notificacao;
 
-import org.springdoc.core.converters.models.Pageable;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 
