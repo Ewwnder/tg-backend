@@ -26,8 +26,8 @@ public class BuscarInteressadosNaOcorrenciaUseCase {
         List<String> usuariosQueAvaliaram = new ArrayList<>(ocorrenciaAvaliacaoRepository.buscarUsuariosQueAvaliaram(ocorrenciaId));
         String usuarioQueCriou = ocorrenciaRepository.buscarPorId(ocorrenciaId).getUsuarioId();
         usuariosQueAvaliaram.add(usuarioQueCriou);
-
-        return usuariosQueAvaliaram;
+        
+        return usuariosQueAvaliaram.stream().distinct().toList();
     }
 
 }

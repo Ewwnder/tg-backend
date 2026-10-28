@@ -35,9 +35,6 @@ public class NotificacoesController {
         return ResponseEntity.ok(listarNotificacoesUseCase.executar(pageable));
     }
 
-  public NotificacaoResponse converterParaDTO(Notificacao notificacao){
-        return new NotificacaoResponse(notificacao.getOcorrenciaId(), notificacao.getTipoAlteracao(), notificacao.getMensagem(), notificacao.isLida(), notificacao.getDataNotificacao());
-    }
 
 }
 //

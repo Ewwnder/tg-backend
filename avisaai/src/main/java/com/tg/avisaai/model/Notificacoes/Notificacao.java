@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 import org.springframework.cglib.core.Local;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;
+import org.springframework.data.mongodb.core.index.CompoundIndexes;
 import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
@@ -15,7 +16,10 @@ import lombok.Setter;
 @Document 
 @Getter 
 @Setter 
-@CompoundIndex(name = "usuario_lida_data", def = "{'usuarioId': 1, 'lida': 1, 'dataNotificacao': -1}")
+@CompoundIndexes({
+    @CompoundIndex(name = "usuario_lida_data", def = "{'usuarioId': 1, 'lida': 1, 'dataNotificacao': -1}"),
+    @CompoundIndex(name = "notificacao_unica_evento", def = "{'usuarioId': 1, 'ocorrenciaId': 1, 'tipoAlteracao': 1}", unique = true)
+})
 public class Notificacao {
 
 
@@ -26,7 +30,9 @@ public class Notificacao {
 
     private String ocorrenciaId;
 
-    private String tipoAlteracao;
+
+    private String tipoNotificacao; // CRIADA, MODIFICADA, EXCLUIDA
+    private String tipoStatus;      // PENDENTE, EM_ANDAMENTO, CONCLUIDA, ARQUIVADA
 
     private String mensagem;
 
@@ -36,10 +42,11 @@ public class Notificacao {
     private Instant dataNotificacao;
 
     public Notificacao(){}
-    public Notificacao(String usuarioId, String ocorrenciaId, String tipoAlteracao, String mensagem){
+    public Notificacao(String usuarioId, String ocorrenciaId, String tipoNotificacao, String tipoStatus, String mensagem){
         this.usuarioId = usuarioId;
         this.ocorrenciaId = ocorrenciaId;
-        this.tipoAlteracao = tipoAlteracao;
+        this.tipoNotificacao = tipoNotificacao;
+        this.tipoStatus = tipoStatus;
         this.mensagem = mensagem;
         this.dataNotificacao = Instant.now();
         this.lida = false; 

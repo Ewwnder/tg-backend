@@ -109,7 +109,7 @@ public class FireBaseSenderImplementation {
         List<Notificacao> listaNotificacoes = new ArrayList<Notificacao>();
         usuariosInteressados.forEach(
             userId -> listaNotificacoes.add(
-                new Notificacao(userId, ocorrenciaId, "ALTERAÇÃO STATUS OCORRÊNCIA", mensagem)
+                new Notificacao(userId, ocorrenciaId, "MODIFICAÇÃO", novoStatus, mensagem)
         ));
         
 

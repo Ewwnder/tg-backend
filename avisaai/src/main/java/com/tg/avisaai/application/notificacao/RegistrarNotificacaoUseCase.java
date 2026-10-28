@@ -17,8 +17,8 @@ public class RegistrarNotificacaoUseCase {
     }
 
 
-    public void executar(String mensagem, String tipoAlteracao, String ocorrenciaId, String usuarioId){
-        Notificacao notificacao = new Notificacao(usuarioId, ocorrenciaId, tipoAlteracao, mensagem);
+    public void executar(String mensagem, String tipoNotificacao, String novoStatus, String ocorrenciaId, String usuarioId){
+        Notificacao notificacao = new Notificacao(usuarioId, ocorrenciaId, tipoNotificacao, novoStatus, mensagem);
         repository.salvar(notificacao);
     }
 
