@@ -1,5 +1,6 @@
 package com.tg.avisaai.application.ocorrencia;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -22,7 +23,7 @@ public class BuscarInteressadosNaOcorrenciaUseCase {
 
     public List<String> executar(String ocorrenciaId){
 
-        List<String> usuariosQueAvaliaram = ocorrenciaAvaliacaoRepository.buscarUsuariosQueAvaliaram(ocorrenciaId);
+        List<String> usuariosQueAvaliaram = new ArrayList<>(ocorrenciaAvaliacaoRepository.buscarUsuariosQueAvaliaram(ocorrenciaId));
         String usuarioQueCriou = ocorrenciaRepository.buscarPorId(ocorrenciaId).getUsuarioId();
         usuariosQueAvaliaram.add(usuarioQueCriou);
 
