@@ -1,36 +1,35 @@
+
 package com.tg.avisaai.presentation.dto.ocorrencia;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public record OcorrenciaCriarRequest(
-    
-    @NotNull(message = "O id da categoria não pode ser nulo")
+
+    @NotBlank(message = "O id da categoria não pode ser vazio")
     String categoriaId,
 
-    @NotNull(message = "O nome da categoria não pode ser nulo")
-    String categoriaNome,
-
-    @NotNull(message = "A descrição da ocorrência não pode ser nulo")
+    @NotBlank(message = "A descrição não pode ser vazia")
+    @Size(min = 10, message = "A descrição deve possuir no mínimo 10 caracteres")
     String descricao,
 
     @NotNull(message = "A latitude não pode ser nula")
-    double latitude,
+    Double latitude,
 
     @NotNull(message = "A longitude não pode ser nula")
-    double longitude,
+    Double longitude,
 
-    @NotNull(message = "O logradouro não pode ser nula")
+    @NotBlank(message = "O logradouro não pode ser vazio")
     String logradouro,
 
-    @NotNull(message = "O bairro não pode ser nulo")
+    @NotBlank(message = "O bairro não pode ser vazio")
     String bairro,
 
-    @NotNull(message = "A cidade não pode ser nula")
+    @NotBlank(message = "A cidade não pode ser vazia")
     String cidade,
 
-    @NotNull(message = "O estado não pode ser nulo")
+    @NotBlank(message = "O estado não pode ser vazio")
     String estado
 
-) {
-
-}
+) {}

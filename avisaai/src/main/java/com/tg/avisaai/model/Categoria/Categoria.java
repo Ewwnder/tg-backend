@@ -17,7 +17,7 @@ public class Categoria {
     String id;
     String nome;
     String descricao;
-
+    
     boolean ativa;
     Instant dataCadastro;
     Instant dataUltimaAtualizacao;

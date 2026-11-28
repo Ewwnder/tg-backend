@@ -4,6 +4,9 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.cglib.core.Local;
 import org.springframework.data.annotation.Id;
@@ -29,9 +32,6 @@ public class Ocorrencia {
     
     private String usuarioId;
     private String categoriaId;
-    private String categoriaNome;
-    
-
     private String descricao;
     private Instant dataOcorrencia;
     private String urlFoto;
@@ -41,32 +41,61 @@ public class Ocorrencia {
     private StatusOcorrencia statusOcorrencia;
 
     private String adminResponsavelId;
-    
+    private GrauCriticidade grauCriticidade;
+    private Instant dataEstimadaSolucao;
+    private List<HistoricoOcorrencia> historicoOcorrencias;
+
     @GeoSpatialIndexed(type = GeoSpatialIndexType.GEO_2DSPHERE)     
     private GeoJsonPoint geoLocalizacao;
     
+public Ocorrencia() {}
 
-    public Ocorrencia(){}
-    public Ocorrencia(String usuarioId, String categoriaId, String categoriaNome, String descricao,
-        String urlFoto, Localizacao localizacao, GeoJsonPoint geoLocalizacao){
+public Ocorrencia(
+    String usuarioId,
+    String categoriaId,
+    String descricao,
+    String urlFoto,
+    Localizacao localizacao,
+    GeoJsonPoint geoLocalizacao
+) {
 
-            this.usuarioId = usuarioId;
-            this.categoriaId = categoriaId;
-            this.categoriaNome=categoriaNome;
-            this.descricao = descricao;
-            this.dataOcorrencia = Instant.now();
-            if(urlFoto.equals("") || urlFoto==null){
-                this.urlFoto = "";
-            } else{
-                this.urlFoto=urlFoto;
-            }
-            this.statusOcorrencia=StatusOcorrencia.PENDENTE;
-            this.localizacao = localizacao;
-            this.avaliacoesNegativas = 0L;
-            this.avaliacoesPositivas = 0L;
-            this.adminResponsavelId = "";
-            this.geoLocalizacao = geoLocalizacao;
-    }
+    this.usuarioId = usuarioId;
+    this.categoriaId = categoriaId;
+    this.descricao = descricao;
+    this.dataOcorrencia = Instant.now();
+
+    this.urlFoto = (urlFoto == null) ? "" : urlFoto;
+
+    this.statusOcorrencia = StatusOcorrencia.PENDENTE;
+
+    this.localizacao = localizacao;
+
+    this.avaliacoesNegativas = 0L;
+    this.avaliacoesPositivas = 0L;
+
+    this.adminResponsavelId = null;
+
+    this.geoLocalizacao = geoLocalizacao;
+
+    this.grauCriticidade = GrauCriticidade.BAIXA;
+
+    this.dataEstimadaSolucao = this.dataOcorrencia.plus(
+        this.grauCriticidade.getPrazoDias(),
+        ChronoUnit.DAYS
+    );
+
+    this.historicoOcorrencias = new ArrayList<>();
+
+    this.historicoOcorrencias.add(
+        new HistoricoOcorrencia(
+            usuarioId,
+            "Ocorrência criada",
+            StatusOcorrencia.PENDENTE,
+            this.urlFoto
+        )
+    );
+}
+
 
     public void adicionarAvaliacaoPositiva(){
         this.avaliacoesPositivas++;

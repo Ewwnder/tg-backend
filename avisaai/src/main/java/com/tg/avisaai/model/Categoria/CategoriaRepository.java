@@ -10,6 +10,8 @@ public interface CategoriaRepository {
     boolean buscarPeloNome(String nome);
     Categoria buscarPeloId(String id);
     List<Categoria> buscarTodas();
+    List<Categoria> buscarPorIds(List<String> ids);
+
     
 
 }

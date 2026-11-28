@@ -54,4 +54,11 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
         return repoMongo.findAll();
     }
 
+    @Override
+    public List<Categoria> buscarPorIds(List<String> ids) {
+       return repoMongo.findAllByIdIn(ids)
+            .stream()
+            .toList();
+
+}
 }

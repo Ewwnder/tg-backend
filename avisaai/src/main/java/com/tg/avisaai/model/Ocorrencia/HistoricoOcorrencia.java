@@ -10,37 +10,31 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import lombok.Getter;
 import lombok.Setter;
 
-@Document 
 @Getter 
 @Setter 
 public class HistoricoOcorrencia {
 
-    @Id 
-    private String id;
-    private String codOcorrencia;
-    private Instant dataModificacao;
-    private String idAdminResponsavel;
-    private String descricaoModificacao;
-    private StatusOcorrencia statusAnterior;
-    private StatusOcorrencia statusNovo;
+    
+    private StatusOcorrencia status;
+    private String descricao;
+    private String urlFoto;
+    private String responsavelId;
+    private Instant dataEnvio;
 
     public HistoricoOcorrencia(){}
 
     public HistoricoOcorrencia(
-        String codOcorrencia, 
-        String idAdminResponsavel,
-        String descricaoModificacao,
-        StatusOcorrencia statusAnterior,
-        StatusOcorrencia statusNovo
-
+        String responsavelId,
+        String descricao,
+        StatusOcorrencia status,
+        String urlFoto
 
     ){
-        this.codOcorrencia = codOcorrencia;
-        this.dataModificacao = Instant.now();
-        this.idAdminResponsavel = idAdminResponsavel;
-        this.descricaoModificacao = descricaoModificacao;
-        this.statusAnterior = statusAnterior;
-        this.statusNovo = statusNovo;
+        this.descricao = descricao;
+        this.dataEnvio = Instant.now();
+        this.status = status;
+        this.responsavelId = responsavelId;
+        this.urlFoto = urlFoto;
     }
 
 }

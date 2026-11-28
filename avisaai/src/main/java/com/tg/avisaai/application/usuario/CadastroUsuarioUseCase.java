@@ -30,6 +30,7 @@ public class CadastroUsuarioUseCase {
     private final ValidarCodigoService validarCodigoService;
     private final MailSenderImplementation mailSenderImplementation;
     private final PasswordEncoder passwordEncoder;
+    
     public CadastroUsuarioUseCase(PasswordEncoder passwordEncoder, MailSenderImplementation mailSenderImplementation, UsuarioRepository usuarioRepository, ValidarCodigoService validarCodigoService){
         this.usuarioRepository = usuarioRepository;
         this.validarCodigoService = validarCodigoService;

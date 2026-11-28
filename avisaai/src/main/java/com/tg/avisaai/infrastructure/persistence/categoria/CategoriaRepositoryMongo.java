@@ -1,5 +1,7 @@
 package com.tg.avisaai.infrastructure.persistence.categoria;
 
+import java.util.List;
+
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 
@@ -10,4 +12,5 @@ public interface CategoriaRepositoryMongo extends MongoRepository<Categoria, Str
     @Query(value="{'nome': ?0}", exists = true)
     boolean exitsByNome(String nome);
 
+    List<Categoria> findAllByIdIn(List<String> ids);
 }
