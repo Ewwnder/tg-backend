@@ -37,7 +37,7 @@ public class BuscarOcorrenciaPorIdUseCase {
                 avaliarOcorrenciaUseCase.buscarOcorrenciaAvaliacao(usuarioId, id);
 
         String categoriaNome = categoriaRepository
-                .buscarPorId(ocorrencia.getCategoriaId())
+                .buscarPeloId(ocorrencia.getCategoriaId())
                 .getNome();
 
         return converterParaDTO(ocorrencia, ocorrenciaAvaliacao, categoriaNome);
