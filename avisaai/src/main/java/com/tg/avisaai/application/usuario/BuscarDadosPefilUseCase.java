@@ -14,11 +14,9 @@ import com.tg.avisaai.presentation.dto.usuario.UsuarioPerfilResponse;
 public class BuscarDadosPefilUseCase {
 
     private final UsuarioRepository usuarioRepository;
-    private final SecurityUtils securityUtils;
 
-    public BuscarDadosPefilUseCase(UsuarioRepository usuarioRepository, SecurityUtils securityUtils){
+    public BuscarDadosPefilUseCase(UsuarioRepository usuarioRepository){
         this.usuarioRepository = usuarioRepository;
-        this.securityUtils = securityUtils;
     }
 
     public UsuarioPerfilResponse executar(Authentication authentication) {

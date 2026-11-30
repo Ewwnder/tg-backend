@@ -1,7 +1,7 @@
 package com.tg.avisaai.infrastructure.persistence.usuario;
 
 import java.time.LocalDateTime;
-
+import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
@@ -62,6 +62,18 @@ public class UsuarioRepositoryImplementation implements UsuarioRepository{
     @Override
     public Usuario buscarPeloCpf(CPF cpf) {
         return repoMongo.findByCpf(cpf.getValue()).orElseThrow(()-> new NotFoundException("Usuário com o cpf informado não existe"));
+    }
+
+
+    @Override
+    public Usuario buscarPeloEmailProvisorio(Email email) {
+      return repoMongo.findByEmailProvisorio(email).orElse(null);
+    }
+
+
+    @Override
+    public List<Usuario> buscarPelosIds(List<String> ids) {
+        return repoMongo.findAllById(ids);
     }
 
 

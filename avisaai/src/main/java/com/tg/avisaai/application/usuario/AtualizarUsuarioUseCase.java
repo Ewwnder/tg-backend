@@ -1,9 +1,11 @@
 package com.tg.avisaai.application.usuario;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.application.exceptions.BusinessException;
 import com.tg.avisaai.application.exceptions.DomainException;
+import com.tg.avisaai.application.exceptions.NotAuthenticatedException;
 import com.tg.avisaai.application.shared.ValidarCodigoService;
 import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
@@ -12,6 +14,8 @@ import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.Email;
 import com.tg.avisaai.model.valueobjects.Telefone;
+import com.tg.avisaai.model.valueobjects.Senha;
+
 import com.tg.avisaai.presentation.dto.usuario.UsuarioAtualizarRequest;
 
 import jakarta.mail.MessagingException;
@@ -22,24 +26,35 @@ public class AtualizarUsuarioUseCase {
     private final UsuarioRepository usuarioRepository;
     private final ValidarCodigoService validarCodigoService;
     private final MailSenderImplementation mailSenderImplementation;
+    private final PasswordEncoder passwordEncoder;
    
-    public AtualizarUsuarioUseCase(MailSenderImplementation mailSenderImplementation, UsuarioRepository usuarioRepository, ValidarCodigoService validarCodigoService){
+    public AtualizarUsuarioUseCase(MailSenderImplementation mailSenderImplementation,
+        PasswordEncoder encoder, UsuarioRepository usuarioRepository, ValidarCodigoService validarCodigoService){
         this.usuarioRepository = usuarioRepository;
         this.validarCodigoService = validarCodigoService;
         this.mailSenderImplementation = mailSenderImplementation;
+        this.passwordEncoder = encoder;
     }
 
     public void executar(String id, UsuarioAtualizarRequest request){
-      
-        if(usuarioRepository.existePeloEmail(new Email(request.email()))){
+        Usuario usuario = usuarioRepository.buscarPeloId(id);
+
+        if(!usuario.getSenha().matches(request.senhaAtual(), passwordEncoder)){
+            throw new NotAuthenticatedException("Senha atual está incorreta");
+        }   
+
+        if(request.email()!=null && usuarioRepository.existePeloEmail(new Email(request.email()))){
             throw new BusinessException("Já existe usuario com esse e-mail");
         }
-        Usuario usuario = usuarioRepository.buscarPeloId(id);
-        usuario.setNome(request.nome());
-        usuario.setEmail(new Email(request.email()));
-        usuario.setTelefone(new Telefone(request.telefone()));
-        usuario.setVerificado(false);
-        validarCodigoService.gerarCodigoVerificacao(request.email());
+        if(request.nome()!=null) usuario.setNome(request.nome());
+        if(request.email()!=null) {
+            usuario.setEmailProvisorio(new Email(request.email()));
+            validarCodigoService.gerarCodigoVerificacao(request.email());
+        }
+        if(request.telefone()!=null) usuario.setTelefone(new Telefone(request.telefone()));
+        if(request.novaSenha()!=null && request.novaSenha().equals(request.confirmarNovaSenha())){
+            usuario.alterarSenha(request.novaSenha(), passwordEncoder);
+        }
         usuarioRepository.atualizar(usuario);
      
         

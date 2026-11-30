@@ -139,5 +139,68 @@ public class FireBaseSenderImplementation {
         }
 }
 
+@Async
+public void notificarNovaOcorrencia(
+    String adminId,
+    String ocorrenciaId,
+    String mensagem
+) {
+
+    FireBaseTokenEntity tokenEntity = buscarTokenPeloUserId(adminId);
+
+    Notificacao notificacao = new Notificacao(
+        adminId,
+        ocorrenciaId,
+        "CRIADA",
+        "PENDENTE",
+        mensagem
+    );
+
+    registrarNotificacaoUseCase.executarVarias(
+        List.of(notificacao)
+    );
+
+    if (tokenEntity == null || tokenEntity.getFcmTokens().isEmpty()) {
+        return;
+    }
+
+    List<String> tokens = tokenEntity.getFcmTokens()
+        .stream()
+        .map(token -> token.getToken())
+        .toList();
+
+    for (String token : tokens) {
+
+        Message message = Message.builder()
+            .setToken(token)
+            .setNotification(
+                Notification.builder()
+                    .setTitle("Nova ocorrência atribuída a você")
+                    .setBody(mensagem)
+                    .build()
+            )
+            .putData("ocorrenciaId", ocorrenciaId)
+            .putData("tipoNotificacao", "CRIADA")
+            .putData("tipoStatus", "PENDENTE")
+            .build();
+
+        try {
+
+            String messageId = firebaseMessaging.send(message);
+
+            System.out.println(
+                "Notificação enviada ao administrador: " + messageId
+            );
+
+        } catch (FirebaseMessagingException e) {
+
+            throw new ExternalResourceException(
+                "Erro ao notificar administrador: " + e.getMessage()
+            );
+
+        }
+    }
+}
+
 
 }

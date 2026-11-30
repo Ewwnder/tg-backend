@@ -7,7 +7,7 @@ import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
 public record HistoricoAtualizacaoResponse(  StatusOcorrencia status,
     String descricao,
     String urlFoto,
-    String responsavelId,
+    String responsavelNome,
     Instant dataEnvio) {
 
 }

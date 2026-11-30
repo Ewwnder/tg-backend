@@ -7,9 +7,11 @@ import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
+import com.tg.avisaai.application.exceptions.BusinessException;
 import com.tg.avisaai.application.exceptions.NotFoundException;
 import com.tg.avisaai.model.Categoria.Categoria;
 import com.tg.avisaai.model.Categoria.CategoriaRepository;
+import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
 
 @Repository
 public class CategoriaRepositoryImpl implements CategoriaRepository {
@@ -32,9 +34,19 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
     }
 
     @Override
-    public void inativar(Categoria categoria) {
+    public void atualizarStatus(Categoria categoria) {
+        boolean existeImpeditivos = existePelaCategoriaEStatusOcorrencia(categoria.getId(), List.of(StatusOcorrencia.PENDENTE, StatusOcorrencia.EM_ANDAMENTO));
+
+
+        if(categoria.isAtiva()){
+            if(existeImpeditivos){
+                throw new BusinessException("Não é possível inativar a categoria, pois ainda existem ocorrências com status PENDENTE ou EM ANDAMENTO");
+            }
+            categoria.inativar();
+        }else{
+            categoria.ativar();
+        }
         
-        categoria.inativar();
         atualizar(categoria);
         
     }
@@ -61,4 +73,9 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
             .toList();
 
 }
+
+    @Override
+    public boolean existePelaCategoriaEStatusOcorrencia(String categoriaId, List<StatusOcorrencia> statusOcorrencias) {
+        return repoMongo.existsByCategoriaIdAndStatusOcorrenciaIn(categoriaId, statusOcorrencias);
+    }
 }

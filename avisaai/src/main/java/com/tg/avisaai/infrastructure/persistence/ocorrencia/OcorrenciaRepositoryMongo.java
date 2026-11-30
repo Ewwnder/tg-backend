@@ -19,4 +19,9 @@ public interface OcorrenciaRepositoryMongo extends MongoRepository<Ocorrencia, S
 
 List<Ocorrencia> findByGeoLocalizacaoWithin(Circle circle);
 Page<Ocorrencia> findAll(Pageable pageable);
+List<Ocorrencia> findByCategoriaIdAndGeoLocalizacaoNear(
+        String categoriaId,
+        Point ponto,
+        Distance distancia
+    );
 }   

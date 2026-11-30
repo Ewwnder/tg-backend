@@ -33,6 +33,7 @@ public class Usuario {
     private String nome;
 
     private Email email;
+    private Email emailProvisorio;
     private Senha senha;
     private CPF cpf;
     private Telefone telefone;
@@ -45,9 +46,10 @@ public class Usuario {
 
     }
 
-    public Usuario(String nome, String email, String telefone, String cpf, Senha senha){
+    public Usuario(String nome, String email, String emailProvisorio, String telefone, String cpf, Senha senha){
         this.nome = nome;
         this.email = new Email(email);
+        this.emailProvisorio = null;
         this.telefone = new Telefone(telefone);
         this.cpf = new CPF(cpf);
         this.criadoEm = LocalDateTime.now();

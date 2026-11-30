@@ -86,6 +86,24 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
         return ocorrenciaRepository.findById(id).orElseThrow(() -> new RuntimeException("Nao achou"));
     }
 
+    @Override
+    public List<Ocorrencia> buscarPorLocalizacaoProximaSugestao(Double latitude, Double longitude, String categoriaId,
+            double raioMetros) {
+        Point ponto = new Point(longitude, latitude);
+
+        Distance distancia = new Distance(
+            raioMetros / 1000.0,
+            Metrics.KILOMETERS
+        );
+
+    return ocorrenciaRepository
+        .findByCategoriaIdAndGeoLocalizacaoNear(
+            categoriaId,
+            ponto,
+            distancia
+        );
+    }
+
 
 
 }

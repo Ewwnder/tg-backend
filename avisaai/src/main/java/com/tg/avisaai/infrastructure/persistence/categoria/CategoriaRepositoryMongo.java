@@ -6,6 +6,7 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 
 import com.tg.avisaai.model.Categoria.Categoria;
+import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
 
 public interface CategoriaRepositoryMongo extends MongoRepository<Categoria, String> {
 
@@ -13,4 +14,6 @@ public interface CategoriaRepositoryMongo extends MongoRepository<Categoria, Str
     boolean exitsByNome(String nome);
 
     List<Categoria> findAllByIdIn(List<String> ids);
+
+    boolean existsByCategoriaIdAndStatusOcorrenciaIn(String categoriaId, List<StatusOcorrencia> status);
 }

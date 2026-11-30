@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.tg.avisaai.application.ocorrencia.AtualizarStatusOcorrenciaUseCase;
+import com.tg.avisaai.application.ocorrencia.AtualizarOcorrenciaUseCase;
 import com.tg.avisaai.application.ocorrencia.AvaliarOcorrenciaUseCase;
 import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciaPorIdUseCase;
 import com.tg.avisaai.application.ocorrencia.BuscarOcorrenciasProximasUseCase;
@@ -19,8 +19,11 @@ import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.presentation.dto.localizacao.LocalizacaoRequest;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaCriarRequest;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaListagemResponse;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaProximasSugestaoResponse;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaAtualizarRequest;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaCompletaResponse;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaResumidaResponse;
+import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciasProximasRequest;
 
 import jakarta.validation.Valid;
 
@@ -56,21 +59,21 @@ public class OcorrenciaController {
     private final FotoStorageRepository fotoStorageRepository;
     private final BuscarOcorrenciaPorIdUseCase buscarOcorrenciaPorIdUseCase;
     private final AvaliarOcorrenciaUseCase avaliarOcorrenciaUseCase;
-    private final AtualizarStatusOcorrenciaUseCase atualizarStatusOcorrenciaUseCase;
+    private final AtualizarOcorrenciaUseCase atualizarOcorrenciaUseCase;
     public OcorrenciaController(RegistrarOcorrenciaUseCase registrarOcorrenciaUseCase, 
         FotoStorageRepository fotoStorageRepository, 
         BuscarOcorrenciasProximasUseCase buscarOcorrenciasProximasUseCase,
         ListarOcorrenciasUseCase listarOcorrenciasUseCase,
         BuscarOcorrenciaPorIdUseCase buscarOcorrenciaPorIdUseCase,
         AvaliarOcorrenciaUseCase avaliarOcorrenciaUseCase,
-        AtualizarStatusOcorrenciaUseCase atualizarStatusOcorrenciaUseCase){
+        AtualizarOcorrenciaUseCase atualizarOcorrenciaUseCase){
         this.registrarOcorrenciaUseCase = registrarOcorrenciaUseCase;
         this.fotoStorageRepository = fotoStorageRepository;
         this.buscarOcorrenciasProximasUseCase = buscarOcorrenciasProximasUseCase;
         this.listarOcorrenciasUseCase = listarOcorrenciasUseCase;
         this.buscarOcorrenciaPorIdUseCase = buscarOcorrenciaPorIdUseCase;
         this.avaliarOcorrenciaUseCase = avaliarOcorrenciaUseCase;
-        this.atualizarStatusOcorrenciaUseCase = atualizarStatusOcorrenciaUseCase;
+        this.atualizarOcorrenciaUseCase = atualizarOcorrenciaUseCase;
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -124,16 +127,26 @@ public class OcorrenciaController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PutMapping("{id}")
-    public ResponseEntity<Void> atualizarStatus(@PathVariable String id, @RequestParam String novoStatus) {
-        
-        atualizarStatusOcorrenciaUseCase.executar(id, novoStatus);
+    @PutMapping(path="{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<Void> atualizarStatus(@PathVariable String id, @Valid @RequestPart("ocorrenciaAtualizacao") OcorrenciaAtualizarRequest dadosRequest, @RequestPart(value="foto", required = false) MultipartFile foto) {
+    
+   
+        String urlFoto = fotoStorageRepository.salvarArquivo(foto);
+
+        atualizarOcorrenciaUseCase.executar(id, dadosRequest, urlFoto);
         return ResponseEntity.noContent().build();
     }
     
-    @GetMapping("path")
-    public String getMethodName(@RequestParam String param) {
-        return new String();
+    @PostMapping("proximas/sugestao")
+    public ResponseEntity<List<OcorrenciaProximasSugestaoResponse>> buscarProximasSugestao(@RequestBody @Valid OcorrenciasProximasRequest request) {
+        return ResponseEntity.ok(buscarOcorrenciasProximasUseCase.executarSugestao(request));
+    }
+
+    @PutMapping("{id}")
+    public ResponseEntity<Void> atualizarGrauCriticidade(@PathVariable String id, @RequestParam String novoGrau) {
+        
+        atualizarOcorrenciaUseCase.atualizarGrauCriticidade(id, novoGrau);
+        return ResponseEntity.noContent().build();
     }
     
     

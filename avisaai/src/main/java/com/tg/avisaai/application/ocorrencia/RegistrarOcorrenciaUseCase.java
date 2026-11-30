@@ -95,9 +95,9 @@ public class RegistrarOcorrenciaUseCase {
         );
 
         fireBaseSenderImplementation.notificarNovaOcorrencia(
-    c.getAdminResponsavel(),
-    ocorrencia.getId(),
-    "Uma nova ocorrência foi atribuída a você."
-);
+            c.getAdminResponsavel(),
+            ocorrencia.getId(),
+            "Uma nova ocorrência foi atribuída a você."
+        );
     }
 }

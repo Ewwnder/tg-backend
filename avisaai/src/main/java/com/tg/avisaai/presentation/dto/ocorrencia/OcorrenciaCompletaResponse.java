@@ -22,7 +22,7 @@ public record OcorrenciaCompletaResponse(
     StatusOcorrencia statusOcorrencia,
 
     GrauCriticidade grauCriticidade,
-    Instant dataEstimadaSolucao,
+    Instant prazoMaximo,
 
     List<HistoricoAtualizacaoResponse> historicoAtualizacoes,
 

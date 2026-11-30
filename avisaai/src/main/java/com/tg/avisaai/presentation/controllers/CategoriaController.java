@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestClient.ResponseSpec;
 
 import com.tg.avisaai.application.categoria.CadastrarCategoriaUseCase;
-import com.tg.avisaai.application.categoria.InativarCategoriaUseCase;
+import com.tg.avisaai.application.categoria.AtualizarStatusCategoriaUseCase;
 import com.tg.avisaai.application.categoria.ListarCategoriaUseCase;
 import com.tg.avisaai.presentation.dto.categoria.CategoriaCadastroRequest;
 import com.tg.avisaai.presentation.dto.categoria.CategoriaListagemResponse;
@@ -34,9 +34,9 @@ public class CategoriaController {
 
     private final AtualizarCategoriaUseCase atualizarCategoriaUseCase;
     private final CadastrarCategoriaUseCase cadastrarCategoriaUseCase;
-    private final InativarCategoriaUseCase inativarCategoriaUseCase;
+    private final AtualizarStatusCategoriaUseCase inativarCategoriaUseCase;
     private final ListarCategoriaUseCase listarCategoriaUseCase;
-    public CategoriaController(CadastrarCategoriaUseCase cadastrarCategoriaUseCase, InativarCategoriaUseCase inativarCategoriaUseCase, AtualizarCategoriaUseCase atualizarCategoriaUseCase, ListarCategoriaUseCase listarCategoriaUseCase){
+    public CategoriaController(CadastrarCategoriaUseCase cadastrarCategoriaUseCase, AtualizarStatusCategoriaUseCase inativarCategoriaUseCase, AtualizarCategoriaUseCase atualizarCategoriaUseCase, ListarCategoriaUseCase listarCategoriaUseCase){
         this.cadastrarCategoriaUseCase = cadastrarCategoriaUseCase;
         this.inativarCategoriaUseCase = inativarCategoriaUseCase;
         this.atualizarCategoriaUseCase = atualizarCategoriaUseCase;

@@ -1,6 +1,6 @@
 package com.tg.avisaai.application.shared;
 
-import com.tg.avisaai.application.categoria.InativarCategoriaUseCase;
+import com.tg.avisaai.application.categoria.AtualizarStatusCategoriaUseCase;
 import com.tg.avisaai.application.exceptions.BusinessException;
 import com.tg.avisaai.application.exceptions.DomainException;
 import com.tg.avisaai.application.exceptions.ExternalResourceException;
@@ -17,12 +17,12 @@ import org.springframework.web.multipart.MultipartFile;
 @Service
 public class LocalFileStorageService implements FotoStorageRepository{
 
-    private final InativarCategoriaUseCase inativarCategoriaUseCase;
+    private final AtualizarStatusCategoriaUseCase inativarCategoriaUseCase;
     @Value("${file.upload-dir}")
     private String dir;
 
 
-    LocalFileStorageService(InativarCategoriaUseCase inativarCategoriaUseCase) {
+    LocalFileStorageService(AtualizarStatusCategoriaUseCase inativarCategoriaUseCase) {
         this.inativarCategoriaUseCase = inativarCategoriaUseCase;
     }
 

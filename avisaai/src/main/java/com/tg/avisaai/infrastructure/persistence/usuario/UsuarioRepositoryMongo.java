@@ -24,4 +24,8 @@ public interface UsuarioRepositoryMongo extends MongoRepository<Usuario, String>
     @Query(value="{'cpf.value': ?0}")
     Optional<Usuario> findByCpf(String value);
 
+
+    @Query(value="{'emailProvisorio.value': ?0}")
+    Optional<Usuario> findByEmailProvisorio(Email email);
+
 }

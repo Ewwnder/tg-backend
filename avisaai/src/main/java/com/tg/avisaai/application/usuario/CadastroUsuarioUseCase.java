@@ -61,6 +61,7 @@ public class CadastroUsuarioUseCase {
         Usuario usuario = new Usuario(
             usuarioCadastroRequest.nome(), 
             usuarioCadastroRequest.email(),
+            null,
             usuarioCadastroRequest.telefone(),
             usuarioCadastroRequest.cpf(),
             senha);

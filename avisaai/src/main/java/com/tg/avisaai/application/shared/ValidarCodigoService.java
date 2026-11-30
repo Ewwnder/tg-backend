@@ -38,10 +38,24 @@ public class ValidarCodigoService {
 
         String codigoNoBd = code.getCodigo();
         String emailCodigo = code.getEmail();
-   
+        
         if(!codigoNoBd.equals(codigo)) return false;
         Email emailVO = new Email(emailCodigo);
-        Usuario usuario = usuarioRepositoryImplementation.buscarPeloEmail(emailVO);
+
+        Usuario usuario = usuarioRepositoryImplementation
+            .buscarPeloEmailProvisorio(emailVO);
+
+        if (usuario != null) {
+            usuario.setEmail(usuario.getEmailProvisorio());
+            usuario.setEmailProvisorio(null);
+        } else {
+            usuario = usuarioRepositoryImplementation.buscarPeloEmail(emailVO);
+
+            if (usuario == null) {
+                return false;
+            }
+        }
+
         usuario.verificar();
         usuarioRepositoryImplementation.atualizar(usuario);
         return true;

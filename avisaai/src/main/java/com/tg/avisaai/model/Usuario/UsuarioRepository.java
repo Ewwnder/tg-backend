@@ -1,5 +1,6 @@
 package com.tg.avisaai.model.Usuario;
 
+import java.util.List;
 import java.util.Optional;
 
 import com.tg.avisaai.model.valueobjects.CPF;
@@ -14,4 +15,6 @@ public interface UsuarioRepository {
     boolean existePeloCPF(CPF cpf);
     Usuario buscarPeloCpf(CPF cpf);
     Usuario buscarPeloId(String id);
+    Usuario buscarPeloEmailProvisorio(Email email);
+    List<Usuario> buscarPelosIds(List<String> ids);
 }
