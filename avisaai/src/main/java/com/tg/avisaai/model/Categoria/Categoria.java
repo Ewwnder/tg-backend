@@ -17,19 +17,21 @@ public class Categoria {
     String id;
     String nome;
     String descricao;
-    
+    String adminResponsavel;
     boolean ativa;
+
     Instant dataCadastro;
     Instant dataUltimaAtualizacao;
 
     public Categoria(){}
 
-    public Categoria(String nome, String descricao){
+    public Categoria(String nome, String descricao, String adminResponsavel){
         this.nome = nome;
         this.descricao = descricao;
         this.ativa = true;
         this.dataCadastro = Instant.now();
         this.dataUltimaAtualizacao = Instant.now();
+        this.adminResponsavel = adminResponsavel;
     }
 
     public void ativar(){

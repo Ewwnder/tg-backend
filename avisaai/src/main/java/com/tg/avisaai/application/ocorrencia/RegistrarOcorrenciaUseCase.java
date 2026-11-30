@@ -61,7 +61,7 @@ public class RegistrarOcorrenciaUseCase {
 
         HistoricoOcorrencia historicoInicial = new HistoricoOcorrencia(
             userId,
-            request.descricao(),
+            "Ocorrência criada: " + request.descricao(),
             StatusOcorrencia.PENDENTE,
             urlFoto
         );
