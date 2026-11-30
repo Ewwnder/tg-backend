@@ -10,6 +10,8 @@ import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.infrastructure.notifications.FireBaseSenderImplementation;
 import com.tg.avisaai.infrastructure.security.SecurityUtils;
+import com.tg.avisaai.model.Categoria.Categoria;
+import com.tg.avisaai.model.Categoria.CategoriaRepository;
 import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
 import com.tg.avisaai.model.Ocorrencia.HistoricoOcorrencia;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
@@ -23,13 +25,15 @@ public class RegistrarOcorrenciaUseCase {
 
     private final OcorrenciaRepository ocorrenciaRepository;
     private final FireBaseSenderImplementation fireBaseSenderImplementation;
-
+    private final CategoriaRepository categoriaRepository;
     public RegistrarOcorrenciaUseCase(
         OcorrenciaRepository ocorrenciaRepository,
-        FireBaseSenderImplementation fireBaseSenderImplementation
+        FireBaseSenderImplementation fireBaseSenderImplementation,
+        CategoriaRepository categoriaRepository
     ) {
         this.ocorrenciaRepository = ocorrenciaRepository;
         this.fireBaseSenderImplementation = fireBaseSenderImplementation;
+        this.categoriaRepository = categoriaRepository;
     }
 
     public void executar(OcorrenciaCriarRequest request, String urlFoto) {
@@ -74,11 +78,11 @@ public class RegistrarOcorrenciaUseCase {
             localizacao,
             point
         );
-
+        Categoria c = categoriaRepository.buscarPeloId(request.categoriaId());
         ocorrencia.setDataOcorrencia(dataOcorrencia);
         ocorrencia.setGrauCriticidade(grauCriticidade);
         ocorrencia.setDataEstimadaSolucao(dataEstimadaSolucao);
-        ocorrencia.setAdminResponsavelId(null);
+        ocorrencia.setAdminResponsavelId(c.getAdminResponsavel());
         ocorrencia.setHistoricoOcorrencias(
             List.of(historicoInicial)
         );
@@ -89,5 +93,11 @@ public class RegistrarOcorrenciaUseCase {
             userId,
             ocorrencia.getId()
         );
+
+        fireBaseSenderImplementation.notificarNovaOcorrencia(
+    c.getAdminResponsavel(),
+    ocorrencia.getId(),
+    "Uma nova ocorrência foi atribuída a você."
+);
     }
 }

@@ -14,7 +14,6 @@ import com.tg.avisaai.presentation.dto.categoria.CategoriaCadastroRequest;
 public class CadastrarCategoriaUseCase {
 
     private final CategoriaRepository categoriaRepositoryImpl;
-    private SecurityUtils securityUtils;
     public CadastrarCategoriaUseCase(CategoriaRepository categoriaRepositoryImpl){
         this.categoriaRepositoryImpl = categoriaRepositoryImpl;
     }
@@ -23,7 +22,7 @@ public class CadastrarCategoriaUseCase {
         if(categoriaRepositoryImpl.buscarPeloNome(request.nome())){
             throw new BusinessException("Já existe categoria com esse nome, não foi possível cadastrar.");
         }
-        Categoria categoria = new Categoria(request.nome(), request.descricao(), securityUtils.getUsuarioIdLogado());
+        Categoria categoria = new Categoria(request.nome(), request.descricao(), SecurityUtils.getUsuarioIdLogado());
         categoriaRepositoryImpl.cadastrar(categoria);
         
     }
