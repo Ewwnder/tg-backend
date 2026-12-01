@@ -35,18 +35,16 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador{
     private static final DateTimeFormatter FORMATO_DATA_HORA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-  @Override
+ 
+@Override
 public byte[] gerar(DadosRelatorio dados) {
 
     String caminho = "/relatorios/relatorio-manual_novo.jrxml";
 
     System.out.println("========== DIAGNÓSTICO JASPER ==========");
     System.out.println("Versão Jasper: "
-            + net.sf.jasperreports.engine.JasperCompileManager.class
-                    .getPackage().getImplementationVersion());
-
-    System.out.println("Local do template: "
-            + getClass().getResource(caminho));
+            + JasperCompileManager.class.getPackage()
+                    .getImplementationVersion());
 
     try (InputStream arquivo = getClass().getResourceAsStream(caminho)) {
 
@@ -56,52 +54,88 @@ public byte[] gerar(DadosRelatorio dados) {
             );
         }
 
-        System.out.println("Arquivo encontrado. Iniciando leitura...");
-
-        // Primeiro testa somente a leitura do XML.
-        net.sf.jasperreports.engine.design.JasperDesign design =
-                net.sf.jasperreports.engine.xml.JRXmlLoader.load(arquivo);
-
-        System.out.println("XML carregado com sucesso!");
-
-        // Depois testa a compilação.
-        JasperReport relatorio =
-                JasperCompileManager.compileReport(design);
+        // 1. Carregar o JRXML
+        JasperReport relatorio = JasperCompileManager.compileReport(arquivo);
 
         System.out.println("JRXML compilado com sucesso!");
 
-        // O restante do preenchimento e exportação permanece aqui.
-        // Reutilize seu código atual de parâmetros e JasperFillManager.
+        // 2. Preparar os parâmetros
+        Map<String, Object> parametros = new HashMap<>();
 
-        return null; // Remova após recolocar o restante do método.
+        parametros.put("DATA_INICIAL",
+                dados.dataInicial().format(FORMATO_DATA));
 
-    } catch (JRException  e) {
+        parametros.put("DATA_FINAL",
+                dados.dataFinal().format(FORMATO_DATA));
 
-        
+        parametros.put("DATA_GERACAO",
+                dados.dataGeracao()
+                        .atZone(ZONE)
+                        .format(FORMATO_DATA_HORA));
+
+        parametros.put("TOTAL_OCORRENCIAS",
+                dados.resumo().totalOcorrencias());
+
+        List<Map<String, Object>> panorama = dados.panoramaTemporal()
+                .stream()
+                .map(item -> {
+                    Map<String, Object> linha = new HashMap<>();
+                    linha.put("periodo", item.periodo());
+                    linha.put("quantidade", item.quantidade());
+                    return linha;
+                })
+                .toList();
+
+        parametros.put("PANORAMA_TEMPORAL", panorama);
+
+        // 3. Preencher o relatório
+        JasperPrint jasperPrint = JasperFillManager.fillReport(
+                relatorio,
+                parametros,
+                new JREmptyDataSource(1)
+        );
+
+        System.out.println("Relatório preenchido com sucesso!");
+
+        // 4. Exportar para PDF
+        byte[] pdf = JasperExportManager.exportReportToPdf(jasperPrint);
+
+        if (pdf == null || pdf.length == 0) {
+            throw new IllegalStateException(
+                    "O JasperReports não gerou o conteúdo do PDF."
+            );
+        }
+
+        System.out.println("PDF gerado com sucesso. Tamanho: "
+                + pdf.length + " bytes");
+
+        return pdf;
+
+    } catch (JRException e) {
+
         System.err.println("========== ERRO JASPER ==========");
 
         Throwable causa = e;
 
         while (causa != null) {
-                System.err.println(
-                causa.getClass().getName() + ": " + causa.getMessage()
-                );
-
-                causa = causa.getCause();
+            System.err.println(
+                    causa.getClass().getName() + ": " + causa.getMessage()
+            );
+            causa = causa.getCause();
         }
 
-        System.err.println("========== STACK TRACE ==========");
         e.printStackTrace();
 
         throw new RuntimeException(
-                "Erro ao carregar ou compilar o relatório.", e
+                "Erro ao gerar o relatório PDF.", e
         );
 
-        } catch (java.io.IOException e) {
+    } catch (java.io.IOException e) {
 
         throw new RuntimeException(
                 "Erro ao carregar o modelo do relatório.", e
         );
     }
 }
+
 }

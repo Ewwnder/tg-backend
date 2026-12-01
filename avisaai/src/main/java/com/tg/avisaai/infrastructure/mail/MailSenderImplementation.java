@@ -90,6 +90,13 @@ public class MailSenderImplementation {
     public void enviarRelatorioPDFEmail(String destinatario, String assunto, String corpo, byte[] pdf){
         MimeMessage mensagem = emailSender.createMimeMessage();
 
+
+        if (pdf == null || pdf.length == 0) {
+            throw new IllegalArgumentException(
+                    "Não é possível enviar o relatório: PDF vazio ou nulo."
+            );
+        }
+
         try{
             MimeMessageHelper helper = new MimeMessageHelper(mensagem, true, "UTF-8");
 
