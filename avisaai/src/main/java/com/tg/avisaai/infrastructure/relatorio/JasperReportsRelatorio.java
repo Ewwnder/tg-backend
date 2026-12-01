@@ -42,9 +42,17 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador{
                         "Modelo relatorio-manual.jrxml não encontrado."
                 );
             }
+        JasperReport relatorio;
 
-            JasperReport relatorio =
-                    JasperCompileManager.compileReport(arquivo);
+        try {
+                relatorio = JasperCompileManager.compileReport(arquivo);
+        } catch (JRException e) {
+                throw new RuntimeException(
+                        "Falha ao compilar o template relatorio-manual.jrxml. "
+                        + "Verifique a compatibilidade do XML com JasperReports 7.0.3.",
+                        e
+                );
+        }
 
             Map<String, Object> parametros = new HashMap<>();
 
