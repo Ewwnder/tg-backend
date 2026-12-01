@@ -38,7 +38,7 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador{
   @Override
 public byte[] gerar(DadosRelatorio dados) {
 
-    String caminho = "/relatorios/relatorio-manual.jrxml";
+    String caminho = "/relatorios/relatorio-manual_novo.jrxml";
 
     System.out.println("========== DIAGNÓSTICO JASPER ==========");
     System.out.println("Versão Jasper: "

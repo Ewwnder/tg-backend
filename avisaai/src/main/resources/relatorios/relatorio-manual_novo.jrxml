@@ -1,153 +1,150 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft WebStudio  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" pageWidth="595" pageHeight="842" name="relatorio_manual" uuid="68f51a0b-aa22-4b57-896d-35122c4df2ec" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="35" bottomMargin="35">
-  <property name="com.jaspersoft.studio.zoom" value="1"/>
-  <subDataset uuid="a522c3ae-1a4d-471d-8cdc-b4272b015c39" name="PanoramaDataset">
-    <field name="periodo" class="java.lang.String"/>
-    <field name="quantidade" class="java.lang.Long"/>
-  </subDataset>
-  <parameter name="DATA_INICIAL" class="java.lang.String"/>
-  <parameter name="DATA_FINAL" class="java.lang.String"/>
-  <parameter name="DATA_GERACAO" class="java.lang.String"/>
-  <parameter name="TOTAL_OCORRENCIAS" class="java.lang.Long"/>
-  <parameter name="PANORAMA_TEMPORAL" class="java.util.Collection"/>
-  <title>
-    <band height="170">
-      <staticText>
-        <reportElement x="0" y="5" width="515" height="35" uuid="5d138dbd-daad-42cd-b7a7-87344dc8db2a"/>
-        <textElement textAlignment="Center" verticalAlignment="Middle">
-          <font size="23" isBold="true"/>
-        </textElement>
-        <text><![CDATA[AVISA AÍ]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="0" y="42" width="515" height="25" uuid="620b5eca-405b-4349-a825-8019689b904c"/>
-        <textElement textAlignment="Center" verticalAlignment="Middle">
-          <font size="15" isBold="true"/>
-        </textElement>
-        <text><![CDATA[RELATÓRIO DE OCORRÊNCIAS URBANAS]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="0" y="80" width="110" height="20" uuid="1d85abf0-59fa-4824-be00-d9a7c414de6e"/>
-        <textElement verticalAlignment="Middle">
-          <font size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Período analisado:]]></text>
-      </staticText>
-      <textField>
-        <reportElement x="115" y="80" width="400" height="20" uuid="0c2ff5f9-9278-4b5c-a8ab-c66ca6c83894"/>
-        <textElement verticalAlignment="Middle">
-          <font size="10"/>
-        </textElement>
-        <textFieldExpression><![CDATA[
-                    $P{DATA_INICIAL} + " até " + $P{DATA_FINAL}
-                ]]></textFieldExpression>
-      </textField>
-      <staticText>
-        <reportElement x="0" y="105" width="110" height="20" uuid="77d2c9a0-44c0-4df1-91e7-4a289069dd99"/>
-        <textElement verticalAlignment="Middle">
-          <font size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Gerado em:]]></text>
-      </staticText>
-      <textField>
-        <reportElement x="115" y="105" width="400" height="20" uuid="d0d29172-2089-436c-8f67-7e9e9a8d35e3"/>
-        <textElement verticalAlignment="Middle">
-          <font size="10"/>
-        </textElement>
-        <textFieldExpression><![CDATA[$P{DATA_GERACAO}]]></textFieldExpression>
-      </textField>
-      <line>
-        <reportElement x="0" y="145" width="515" height="1" uuid="55d6b249-003c-4217-abd3-27af4f5a086e"/>
-      </line>
-    </band>
-  </title>
-  <detail>
-    <band height="400">
-      <staticText>
-        <reportElement x="0" y="10" width="515" height="30" uuid="dbb3a880-674e-4294-9d66-e494b967c61a"/>
-        <textElement verticalAlignment="Middle">
-          <font size="16" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Resumo geral]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="0" y="55" width="250" height="25" uuid="76f4b111-887a-41db-956c-450c150999a8"/>
-        <textElement verticalAlignment="Middle">
-          <font size="12" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Total de ocorrências encontradas:]]></text>
-      </staticText>
-      <textField>
-        <reportElement x="260" y="55" width="255" height="25" uuid="cc225825-7bbe-4fff-bcad-77d2041ba60a"/>
-        <textElement verticalAlignment="Middle">
-          <font size="14" isBold="true"/>
-        </textElement>
-        <textFieldExpression><![CDATA[$P{TOTAL_OCORRENCIAS}]]></textFieldExpression>
-      </textField>
-      <line>
-        <reportElement x="0" y="95" width="515" height="1" uuid="9e267134-cd38-4353-a8f3-4bbfa24f00dd"/>
-      </line>
-      <staticText>
-        <reportElement x="0" y="110" width="515" height="30" uuid="add8ffb5-bbee-4c8d-bc48-072a42cf7f0f"/>
-        <textElement verticalAlignment="Middle">
-          <font size="16" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Panorama temporal]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="0" y="145" width="515" height="35" uuid="5e2981cb-022c-49d7-b248-5785d5b14ff5"/>
-        <textElement verticalAlignment="Middle">
-          <font size="9"/>
-        </textElement>
-        <text><![CDATA[Distribuição das ocorrências registradas ao longo do período selecionado. O agrupamento pode ser diário, semanal ou mensal, conforme a duração do período analisado.]]></text>
-      </staticText>
-      <lineChart>
-        <chart>
-          <reportElement x="0" y="185" width="515" height="200" uuid="a1014097-4d20-40cc-a666-485e0c594972"/>
-          <chartTitle/>
-          <chartSubtitle/>
-        </chart>
-        <categoryDataset>
-          <dataset>
-            <datasetRun subDataset="PanoramaDataset" uuid="79eefb03-1780-4a6d-a5a0-9fa8f5371f75">
-              <dataSourceExpression><![CDATA[
-                                new net.sf.jasperreports.engine.data.JRMapCollectionDataSource(
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 6.21.5  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="relatorio_manual" pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="35" bottomMargin="35" uuid="68f51a0b-aa22-4b57-896d-35122c4df2ec">
+	<property name="com.jaspersoft.studio.zoom" value="1"/>
+	<subDataset name="PanoramaDataset" uuid="a522c3ae-1a4d-471d-8cdc-b4272b015c39">
+		<field name="periodo" class="java.lang.String"/>
+		<field name="quantidade" class="java.lang.Long"/>
+	</subDataset>
+	<parameter name="DATA_INICIAL" class="java.lang.String"/>
+	<parameter name="DATA_FINAL" class="java.lang.String"/>
+	<parameter name="DATA_GERACAO" class="java.lang.String"/>
+	<parameter name="TOTAL_OCORRENCIAS" class="java.lang.Long"/>
+	<parameter name="PANORAMA_TEMPORAL" class="java.util.Collection"/>
+	<title>
+		<band height="170">
+			<staticText>
+				<reportElement x="0" y="5" width="515" height="35" uuid="5d138dbd-daad-42cd-b7a7-87344dc8db2a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="23" isBold="true"/>
+				</textElement>
+				<text><![CDATA[AVISA AÍ]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="42" width="515" height="25" uuid="620b5eca-405b-4349-a825-8019689b904c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RELATÓRIO DE OCORRÊNCIAS URBANAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="80" width="110" height="20" uuid="1d85abf0-59fa-4824-be00-d9a7c414de6e"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Período analisado:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="115" y="80" width="400" height="20" uuid="0c2ff5f9-9278-4b5c-a8ab-c66ca6c83894"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{DATA_INICIAL} + " até " + $P{DATA_FINAL}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="105" width="110" height="20" uuid="77d2c9a0-44c0-4df1-91e7-4a289069dd99"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Gerado em:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="115" y="105" width="400" height="20" uuid="d0d29172-2089-436c-8f67-7e9e9a8d35e3"/>
+				<textElement verticalAlignment="Middle">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{DATA_GERACAO}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="145" width="515" height="1" uuid="55d6b249-003c-4217-abd3-27af4f5a086e"/>
+			</line>
+		</band>
+	</title>
+	<detail>
+		<band height="400">
+			<staticText>
+				<reportElement x="0" y="10" width="515" height="30" uuid="dbb3a880-674e-4294-9d66-e494b967c61a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Resumo geral]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="55" width="250" height="25" uuid="76f4b111-887a-41db-956c-450c150999a8"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total de ocorrências encontradas:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="260" y="55" width="255" height="25" uuid="cc225825-7bbe-4fff-bcad-77d2041ba60a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TOTAL_OCORRENCIAS}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="95" width="515" height="1" uuid="9e267134-cd38-4353-a8f3-4bbfa24f00dd"/>
+			</line>
+			<staticText>
+				<reportElement x="0" y="110" width="515" height="30" uuid="add8ffb5-bbee-4c8d-bc48-072a42cf7f0f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Panorama temporal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="145" width="515" height="35" uuid="5e2981cb-022c-49d7-b248-5785d5b14ff5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="9"/>
+				</textElement>
+				<text><![CDATA[Distribuição das ocorrências registradas ao longo do período selecionado. O agrupamento pode ser diário, semanal ou mensal, conforme a duração do período analisado.]]></text>
+			</staticText>
+			<lineChart>
+				<chart>
+					<reportElement x="0" y="185" width="515" height="200" uuid="a1014097-4d20-40cc-a666-485e0c594972"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<categoryDataset>
+					<dataset>
+						<datasetRun subDataset="PanoramaDataset" uuid="79eefb03-1780-4a6d-a5a0-9fa8f5371f75">
+							<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRMapCollectionDataSource(
                                     $P{PANORAMA_TEMPORAL}
-                                )
-                            ]]></dataSourceExpression>
-            </datasetRun>
-          </dataset>
-          <categorySeries>
-            <seriesExpression><![CDATA["Ocorrências"]]></seriesExpression>
-            <categoryExpression><![CDATA[$F{periodo}]]></categoryExpression>
-            <valueExpression><![CDATA[$F{quantidade}]]></valueExpression>
-          </categorySeries>
-        </categoryDataset>
-        <linePlot>
-          <plot/>
-          <categoryAxisFormat>
-            <axisFormat/>
-          </categoryAxisFormat>
-          <valueAxisFormat>
-            <axisFormat/>
-          </valueAxisFormat>
-        </linePlot>
-      </lineChart>
-    </band>
-  </detail>
-  <pageFooter>
-    <band height="30">
-      <line>
-        <reportElement x="0" y="0" width="515" height="1" uuid="b26f1582-473d-4c85-bbdf-fa60ef097c5b"/>
-      </line>
-      <staticText>
-        <reportElement x="0" y="7" width="515" height="18" uuid="88a145da-ef03-453a-a636-da3de47912fe"/>
-        <textElement textAlignment="Center" verticalAlignment="Middle">
-          <font size="8"/>
-        </textElement>
-        <text><![CDATA[AvisaAí - Sistema de registro e acompanhamento de ocorrências urbanas]]></text>
-      </staticText>
-    </band>
-  </pageFooter>
+                                )]]></dataSourceExpression>
+						</datasetRun>
+					</dataset>
+					<categorySeries>
+						<seriesExpression><![CDATA["Ocorrências"]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{periodo}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{quantidade}]]></valueExpression>
+					</categorySeries>
+				</categoryDataset>
+				<linePlot>
+					<plot/>
+					<categoryAxisFormat>
+						<axisFormat/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat/>
+					</valueAxisFormat>
+				</linePlot>
+			</lineChart>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="30">
+			<line>
+				<reportElement x="0" y="0" width="515" height="1" uuid="b26f1582-473d-4c85-bbdf-fa60ef097c5b"/>
+			</line>
+			<staticText>
+				<reportElement x="0" y="7" width="515" height="18" uuid="88a145da-ef03-453a-a636-da3de47912fe"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[AvisaAí - Sistema de registro e acompanhamento de ocorrências urbanas]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
 </jasperReport>
