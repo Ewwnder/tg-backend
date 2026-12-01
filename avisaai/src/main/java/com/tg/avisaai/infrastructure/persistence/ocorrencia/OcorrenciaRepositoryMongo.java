@@ -13,15 +13,19 @@ import org.springframework.data.mongodb.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
+import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
 
 
 public interface OcorrenciaRepositoryMongo extends MongoRepository<Ocorrencia, String> {
 
-List<Ocorrencia> findByGeoLocalizacaoWithin(Circle circle);
-Page<Ocorrencia> findAll(Pageable pageable);
-List<Ocorrencia> findByCategoriaIdAndGeoLocalizacaoNear(
-        String categoriaId,
-        Point ponto,
-        Distance distancia
-    );
+    List<Ocorrencia> findByGeoLocalizacaoWithin(Circle circle);
+    Page<Ocorrencia> findAll(Pageable pageable);
+    List<Ocorrencia> findByCategoriaIdAndGeoLocalizacaoNear(
+            String categoriaId,
+            Point ponto,
+            Distance distancia
+        );
+
+    @Query(value = "{ 'categoriaId': ?0, 'statusOcorrencia': { '$in': ?1 } }", exists = true)
+    boolean existsByCategoriaIdAndStatusOcorrenciaIn(String categoriaId, List<StatusOcorrencia> status);
 }   

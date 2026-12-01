@@ -147,7 +147,10 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
         return mongoTemplate.find(query, Ocorrencia.class);
     }
 
-
+    @Override
+    public boolean existePelaCategoriaEStatusOcorrencia(String categoriaId, List<StatusOcorrencia> statusOcorrencias) {
+        return ocorrenciaRepository.existsByCategoriaIdAndStatusOcorrenciaIn(categoriaId, statusOcorrencias);
+    }
 
 
 }

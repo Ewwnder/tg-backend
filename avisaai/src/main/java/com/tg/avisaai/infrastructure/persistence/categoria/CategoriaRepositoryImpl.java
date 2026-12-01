@@ -35,13 +35,9 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
 
     @Override
     public void atualizarStatus(Categoria categoria) {
-        boolean existeImpeditivos = existePelaCategoriaEStatusOcorrencia(categoria.getId(), List.of(StatusOcorrencia.PENDENTE, StatusOcorrencia.EM_ANDAMENTO));
 
 
         if(categoria.isAtiva()){
-            if(existeImpeditivos){
-                throw new BusinessException("Não é possível inativar a categoria, pois ainda existem ocorrências com status PENDENTE ou EM ANDAMENTO");
-            }
             categoria.inativar();
         }else{
             categoria.ativar();
@@ -74,8 +70,5 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
 
 }
 
-    @Override
-    public boolean existePelaCategoriaEStatusOcorrencia(String categoriaId, List<StatusOcorrencia> statusOcorrencias) {
-        return repoMongo.existsByCategoriaIdAndStatusOcorrenciaIn(categoriaId, statusOcorrencias);
-    }
+    
 }

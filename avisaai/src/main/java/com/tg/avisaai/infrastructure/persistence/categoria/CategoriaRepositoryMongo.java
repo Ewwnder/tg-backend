@@ -15,5 +15,4 @@ public interface CategoriaRepositoryMongo extends MongoRepository<Categoria, Str
 
     List<Categoria> findAllByIdIn(List<String> ids);
 
-    boolean existsByCategoriaIdAndStatusOcorrenciaIn(String categoriaId, List<StatusOcorrencia> status);
 }

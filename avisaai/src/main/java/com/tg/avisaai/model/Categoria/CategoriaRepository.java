@@ -13,7 +13,6 @@ public interface CategoriaRepository {
     Categoria buscarPeloId(String id);
     List<Categoria> buscarTodas();
     List<Categoria> buscarPorIds(List<String> ids);
-    boolean existePelaCategoriaEStatusOcorrencia(String categoriaId, List<StatusOcorrencia> statusOcorrencias);
 
     
 
