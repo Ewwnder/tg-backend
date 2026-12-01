@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import com.tg.avisaai.application.exceptions.DomainException;
 import com.tg.avisaai.application.exceptions.EmailSendingException;
 import com.tg.avisaai.application.shared.ValidarCodigoService;
-import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
+import com.tg.avisaai.infrastructure.mail.MailSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.usuario.CodigoRepositoryMongo;
 import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
 import com.tg.avisaai.model.Usuario.CodigoVerificacao;

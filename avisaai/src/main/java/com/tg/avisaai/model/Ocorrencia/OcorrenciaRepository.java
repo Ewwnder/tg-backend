@@ -1,7 +1,7 @@
 package com.tg.avisaai.model.Ocorrencia;
 
+import java.time.Instant;
 import java.util.List;
-
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -13,5 +13,6 @@ public interface OcorrenciaRepository {
     Page<Ocorrencia> buscarTodasOcorrencias(String status, String categoria, Boolean feitosPorMim, Pageable pageable);
     Ocorrencia buscarPorId(String id);
     List<Ocorrencia> buscarPorLocalizacaoProximaSugestao(Double latitude, Double longitude, String categoriaId, double raioMetros);
+    List<Ocorrencia> buscarParaRelatorio(Instant dataInicial, Instant dataFinal, List<String> bairros, List<StatusOcorrencia> status, List<GrauCriticidade> grausCriticidade);
 }
     

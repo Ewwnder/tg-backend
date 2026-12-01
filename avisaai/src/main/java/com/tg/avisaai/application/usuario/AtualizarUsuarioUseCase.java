@@ -7,7 +7,7 @@ import com.tg.avisaai.application.exceptions.BusinessException;
 import com.tg.avisaai.application.exceptions.DomainException;
 import com.tg.avisaai.application.exceptions.NotAuthenticatedException;
 import com.tg.avisaai.application.shared.ValidarCodigoService;
-import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
+import com.tg.avisaai.infrastructure.mail.MailSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
 import com.tg.avisaai.model.Usuario.CodigoVerificacao;
 import com.tg.avisaai.model.Usuario.Usuario;

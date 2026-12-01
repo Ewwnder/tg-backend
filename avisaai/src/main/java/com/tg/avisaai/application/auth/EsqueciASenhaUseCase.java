@@ -1,10 +1,11 @@
 package com.tg.avisaai.application.auth;
 
 import com.tg.avisaai.application.exceptions.NotFoundException;
-import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
+
 import jakarta.mail.MessagingException;
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.infrastructure.mail.MailSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.security_persistence.RedefinirSenhaTokenRepository;
 import com.tg.avisaai.infrastructure.security.security_entities.RedefinirSenhaToken;
 import com.tg.avisaai.model.Usuario.Usuario;

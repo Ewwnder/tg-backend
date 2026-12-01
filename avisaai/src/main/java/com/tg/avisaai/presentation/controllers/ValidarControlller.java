@@ -1,10 +1,10 @@
 package com.tg.avisaai.presentation.controllers;
 
-import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.tg.avisaai.application.shared.ValidarCodigoService;
+import com.tg.avisaai.infrastructure.mail.MailSenderImplementation;
 import com.tg.avisaai.model.Usuario.CodigoVerificacao;
 import com.tg.avisaai.presentation.dto.usuario.ValidarCodigoReenvioRequest;
 import com.tg.avisaai.presentation.dto.usuario.ValidarCodigoRequest;

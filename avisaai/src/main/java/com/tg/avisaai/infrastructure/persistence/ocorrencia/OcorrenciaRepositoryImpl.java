@@ -1,8 +1,8 @@
 package com.tg.avisaai.infrastructure.persistence.ocorrencia;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -18,9 +18,11 @@ import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Repository;
 
 import com.tg.avisaai.infrastructure.security.SecurityUtils;
+import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacao;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
+import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
 
 import software.amazon.awssdk.services.s3.endpoints.internal.Value.Bool;
 
@@ -103,6 +105,48 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
             distancia
         );
     }
+
+    @Override
+    public List<Ocorrencia> buscarParaRelatorio(Instant dataInicial, Instant dataFinal, List<String> bairros, List<StatusOcorrencia> status, List<GrauCriticidade> grausCriticidade) {
+        
+    
+        Query query = new Query();
+
+        List<Criteria> criterios = new ArrayList<>();
+
+        criterios.add(
+            Criteria.where("dataOcorrencia")
+                .gte(dataInicial)
+                .lt(dataFinal)
+        );
+
+        if (bairros != null && !bairros.isEmpty()) {
+            criterios.add(
+                Criteria.where("localizacao.bairro").in(bairros)
+            );
+        }
+
+        if (status != null && !status.isEmpty()) {
+            criterios.add(
+                Criteria.where("statusOcorrencia").in(status)
+            );
+        }
+
+        if (grausCriticidade != null && !grausCriticidade.isEmpty()) {
+            criterios.add(
+                Criteria.where("grauCriticidade").in(grausCriticidade)
+            );
+        }
+
+        query.addCriteria(
+            new Criteria().andOperator(
+                criterios.toArray(new Criteria[0])
+            )
+        );
+
+        return mongoTemplate.find(query, Ocorrencia.class);
+    }
+
 
 
 

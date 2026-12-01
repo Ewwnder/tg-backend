@@ -1,0 +1,103 @@
+package com.tg.avisaai.infrastructure.relatorio;
+
+import java.io.InputStream;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.stereotype.Component;
+
+import com.tg.avisaai.model.Relatorio.DadosRelatorio;
+import com.tg.avisaai.model.Relatorio.RelatorioPDFGerador;
+
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+
+@Component 
+public class JasperReportsRelatorio implements RelatorioPDFGerador{
+
+    private static final ZoneId ZONE =
+            ZoneId.of("America/Sao_Paulo");
+
+    private static final DateTimeFormatter FORMATO_DATA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    private static final DateTimeFormatter FORMATO_DATA_HORA =
+            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+    @Override
+    public byte[] gerar(DadosRelatorio dados) {
+        try (InputStream arquivo = getClass()
+                .getResourceAsStream("/relatorios/relatorio-manual.jrxml")) {
+
+            if (arquivo == null) {
+                throw new IllegalStateException(
+                        "Modelo relatorio-manual.jrxml não encontrado."
+                );
+            }
+
+            JasperReport relatorio =
+                    JasperCompileManager.compileReport(arquivo);
+
+            Map<String, Object> parametros = new HashMap<>();
+
+            parametros.put("DATA_INICIAL",
+                    dados.dataInicial().format(FORMATO_DATA));
+
+            parametros.put("DATA_FINAL",
+                    dados.dataFinal().format(FORMATO_DATA));
+
+            parametros.put("DATA_GERACAO",
+                    FORMATO_DATA_HORA.format(
+                            dados.dataGeracao().atZone(ZONE)
+                    ));
+
+            parametros.put("TOTAL_OCORRENCIAS",
+                    dados.resumo().totalOcorrencias());
+
+            List<Map<String, Object>> panorama = dados.panoramaTemporal()
+                        .stream()
+                        .map(item -> {
+                        Map<String, Object> linha = new HashMap<>();
+
+                        linha.put("periodo", item.periodo());
+                        linha.put("quantidade", item.quantidade());
+
+                        return linha;
+                        })
+                        .toList();
+
+                parametros.put("PANORAMA_TEMPORAL", panorama);        
+
+            JasperPrint resultado = JasperFillManager.fillReport(
+                    relatorio,
+                    parametros,
+                    new JREmptyDataSource(1)
+            );
+
+            return JasperExportManager.exportReportToPdf(resultado);
+
+        } catch (JRException e) {
+
+            throw new RuntimeException(
+                    "Erro ao gerar o PDF do relatório.",
+                    e
+            );
+
+        } catch (java.io.IOException e) {
+
+            throw new RuntimeException(
+                    "Erro ao carregar o modelo do relatório.",
+                    e
+            );
+        }
+    }
+
+}

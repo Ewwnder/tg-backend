@@ -1,4 +1,4 @@
-package com.tg.avisaai.infrastructure.notifications;
+package com.tg.avisaai.infrastructure.mail;
 
 import java.util.Properties;
 

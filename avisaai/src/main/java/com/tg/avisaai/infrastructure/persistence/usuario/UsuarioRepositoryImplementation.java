@@ -1,10 +1,12 @@
 package com.tg.avisaai.infrastructure.persistence.usuario;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
+import com.tg.avisaai.model.Usuario.Role;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.CPF;
@@ -36,7 +38,7 @@ public class UsuarioRepositoryImplementation implements UsuarioRepository{
 
     @Override
     public void atualizar(Usuario usuario) {
-        usuario.setUltimaAtualizacao((LocalDateTime.now()));
+        usuario.setUltimaAtualizacao((Instant.now()));
         repoMongo.save(usuario);
     }
 
@@ -74,6 +76,11 @@ public class UsuarioRepositoryImplementation implements UsuarioRepository{
     @Override
     public List<Usuario> buscarPelosIds(List<String> ids) {
         return repoMongo.findAllById(ids);
+    }
+
+    @Override
+    public List<Usuario> buscarTodosAdministradores() {
+        return repoMongo.findAllByRole(Role.ADMIN);
     }
 
 

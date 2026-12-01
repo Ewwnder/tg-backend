@@ -1,4 +1,4 @@
-package com.tg.avisaai.infrastructure.notifications;
+package com.tg.avisaai.infrastructure.mail;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -6,6 +6,7 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.scheduling.annotation.Async;
@@ -31,19 +32,16 @@ public class MailSenderImplementation {
     public MailSenderImplementation(JavaMailSender emailSender, SpringTemplateEngine templateEngine) {
         this.emailSender = emailSender;
         this.templateEngine = templateEngine;
-    } // Injeta o motor de templates do Thymeleaf
+    } 
 
    @Async
    public void enviarCodigoVerificacao(String destinatario, String nomeUsuario, String codigo) {
-        // 1. Passa as variáveis para o contexto do Thymeleaf
         Context context = new Context();
         context.setVariable("nome", nomeUsuario);
         context.setVariable("codigo", codigo);
 
-        // 2. Renderiza o HTML "email-verificacao.html"
         String htmlContent = templateEngine.process("email-verificacao", context);
 
-        // 3. Monta e envia a mensagem em HTML
         MimeMessage message = emailSender.createMimeMessage();
         try{
 
@@ -87,4 +85,28 @@ public class MailSenderImplementation {
             throw new EmailSendingException("Não foi possível enviar o e-mail de redefinição de senha, tente novamente. Caso o erro persista contate algum administrador do sistem. Erro informado: " + e.getMessage());
         }
     }
+
+    @Async
+    public void enviarRelatorioPDFEmail(String destinatario, String assunto, String corpo, byte[] pdf){
+        MimeMessage mensagem = emailSender.createMimeMessage();
+
+        try{
+            MimeMessageHelper helper = new MimeMessageHelper(mensagem, true, "UTF-8");
+
+            helper.setFrom(username);
+            helper.setTo(destinatario);
+            helper.setSubject("Relatório de Ocorrências - " + assunto);
+            helper.setText(corpo);
+
+            helper.addAttachment(
+                    "relatorio-avisaai.pdf",
+                    new ByteArrayResource(pdf)
+            );
+            emailSender.send(mensagem);
+
+
+    } catch(MessagingException e){
+        System.out.println("Não foi possível enviar o e-mail com o relatório, tente novamente. Caso o erro persista contate algum administrador do sistem. Erro informado: " + e.getMessage());
+    }
+}
 }

@@ -3,6 +3,9 @@ package com.tg.avisaai.presentation.dto.relatorio;
 import java.time.LocalDate;
 import java.util.List;
 
+import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
+import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
+
 import jakarta.validation.constraints.NotNull;
 
 public record RelatorioManualRequest(
@@ -14,8 +17,8 @@ public record RelatorioManualRequest(
 
     List<String> bairros,
 
-    List<String> status,
+    List<StatusOcorrencia> status,
 
-    List<String> grausCriticidade) {
+    List<GrauCriticidade> grausCriticidade) {
 
 }

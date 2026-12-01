@@ -7,7 +7,7 @@ import java.util.Random;
 
 import org.springframework.stereotype.Service;
 
-import com.tg.avisaai.infrastructure.notifications.MailSenderImplementation;
+import com.tg.avisaai.infrastructure.mail.MailSenderImplementation;
 import com.tg.avisaai.infrastructure.persistence.usuario.CodigoRepositoryMongo;
 import com.tg.avisaai.infrastructure.persistence.usuario.UsuarioRepositoryImplementation;
 import com.tg.avisaai.model.Usuario.CodigoVerificacao;

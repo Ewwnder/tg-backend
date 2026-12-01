@@ -1,5 +1,6 @@
 package com.tg.avisaai.model.Usuario;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
 
 
@@ -37,8 +38,8 @@ public class Usuario {
     private Senha senha;
     private CPF cpf;
     private Telefone telefone;
-    private LocalDateTime criadoEm;
-    private LocalDateTime ultimaAtualizacao;
+    private Instant criadoEm;
+    private Instant ultimaAtualizacao;
     private boolean verificado;
     private Role role;
 
@@ -52,8 +53,8 @@ public class Usuario {
         this.emailProvisorio = null;
         this.telefone = new Telefone(telefone);
         this.cpf = new CPF(cpf);
-        this.criadoEm = LocalDateTime.now();
-        this.ultimaAtualizacao = LocalDateTime.now();
+        this.criadoEm = Instant.now();
+        this.ultimaAtualizacao = Instant.now();
         this.verificado=false;
         this.senha = senha;
         this.role = Role.USER;

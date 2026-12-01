@@ -17,4 +17,5 @@ public interface UsuarioRepository {
     Usuario buscarPeloId(String id);
     Usuario buscarPeloEmailProvisorio(Email email);
     List<Usuario> buscarPelosIds(List<String> ids);
+    List<Usuario> buscarTodosAdministradores();
 }
