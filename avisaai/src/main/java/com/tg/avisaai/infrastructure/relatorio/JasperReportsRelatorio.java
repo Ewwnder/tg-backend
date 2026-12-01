@@ -75,25 +75,33 @@ public byte[] gerar(DadosRelatorio dados) {
 
         return null; // Remova após recolocar o restante do método.
 
-    } catch (Exception e) {
+    } catch (JRException  e) {
 
+        
         System.err.println("========== ERRO JASPER ==========");
 
         Throwable causa = e;
 
         while (causa != null) {
-            System.err.println(
-                    causa.getClass().getName()
-                    + " : "
-                    + causa.getMessage()
-            );
+                System.err.println(
+                causa.getClass().getName() + ": " + causa.getMessage()
+                );
 
-            causa = causa.getCause();
+                causa = causa.getCause();
         }
 
+        System.err.println("========== STACK TRACE ==========");
         e.printStackTrace();
 
-        throw new RuntimeException("Falha no diagnóstico Jasper.", e);
+        throw new RuntimeException(
+                "Erro ao carregar ou compilar o relatório.", e
+        );
+
+        } catch (java.io.IOException e) {
+
+        throw new RuntimeException(
+                "Erro ao carregar o modelo do relatório.", e
+        );
     }
 }
 }
