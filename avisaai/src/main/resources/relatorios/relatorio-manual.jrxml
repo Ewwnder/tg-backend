@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft WebStudio  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" pageWidth="595" pageHeight="842" name="relatorio_manual" uuid="68f51a0b-aa22-4b57-896d-35122c4df2ec" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="35" bottomMargin="35">
+<jasperReport  <jasperReport
+    pageWidth="595"
+    pageHeight="842"
+    name="relatorio_manual"
+    uuid="68f51a0b-aa22-4b57-896d-35122c4df2ec"
+    columnWidth="515"
+    leftMargin="40"
+    rightMargin="40"
+    topMargin="35"
+    bottomMargin="35"> 
   <property name="com.jaspersoft.studio.zoom" value="1"/>
   <subDataset uuid="a522c3ae-1a4d-471d-8cdc-b4272b015c39" name="PanoramaDataset">
     <field name="periodo" class="java.lang.String"/>
