@@ -35,84 +35,65 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador{
     private static final DateTimeFormatter FORMATO_DATA_HORA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
-    @Override
-    public byte[] gerar(DadosRelatorio dados) {
-        try (InputStream arquivo = getClass()
-                .getResourceAsStream("/relatorios/relatorio-manual_novo.jrxml")) {
+  @Override
+public byte[] gerar(DadosRelatorio dados) {
 
-            if (arquivo == null) {
-                throw new IllegalStateException(
-                        "Modelo relatorio-manual.jrxml não encontrado."
-                );
-            }
-        JasperReport relatorio;
+    String caminho = "/relatorios/relatorio-manual.jrxml";
 
-        try {
-                relatorio = JasperCompileManager.compileReport(arquivo);
-                JRSaver.saveObject(relatorio, "relatorio_manual.jasper");
-        } catch (JRException e) {
-                e.printStackTrace();
-                throw new RuntimeException(
-                        "Falha ao compilar o template relatorio-manual.jrxml. "
-                        + "Verifique a compatibilidade do XML com JasperReports 7.0.3.",
-                        e
-                );
+    System.out.println("========== DIAGNÓSTICO JASPER ==========");
+    System.out.println("Versão Jasper: "
+            + net.sf.jasperreports.engine.JasperCompileManager.class
+                    .getPackage().getImplementationVersion());
+
+    System.out.println("Local do template: "
+            + getClass().getResource(caminho));
+
+    try (InputStream arquivo = getClass().getResourceAsStream(caminho)) {
+
+        if (arquivo == null) {
+            throw new IllegalStateException(
+                    "Template não encontrado: " + caminho
+            );
         }
 
-            Map<String, Object> parametros = new HashMap<>();
+        System.out.println("Arquivo encontrado. Iniciando leitura...");
 
-            parametros.put("DATA_INICIAL",
-                    dados.dataInicial().format(FORMATO_DATA));
+        // Primeiro testa somente a leitura do XML.
+        net.sf.jasperreports.engine.design.JasperDesign design =
+                net.sf.jasperreports.engine.xml.JRXmlLoader.load(arquivo);
 
-            parametros.put("DATA_FINAL",
-                    dados.dataFinal().format(FORMATO_DATA));
+        System.out.println("XML carregado com sucesso!");
 
-            parametros.put("DATA_GERACAO",
-                    FORMATO_DATA_HORA.format(
-                            dados.dataGeracao().atZone(ZONE)
-                    ));
+        // Depois testa a compilação.
+        JasperReport relatorio =
+                JasperCompileManager.compileReport(design);
 
-            parametros.put("TOTAL_OCORRENCIAS",
-                    dados.resumo().totalOcorrencias());
+        System.out.println("JRXML compilado com sucesso!");
 
-            List<Map<String, Object>> panorama = dados.panoramaTemporal()
-                        .stream()
-                        .map(item -> {
-                        Map<String, Object> linha = new HashMap<>();
+        // O restante do preenchimento e exportação permanece aqui.
+        // Reutilize seu código atual de parâmetros e JasperFillManager.
 
-                        linha.put("periodo", item.periodo());
-                        linha.put("quantidade", item.quantidade());
+        return null; // Remova após recolocar o restante do método.
 
-                        return linha;
-                        })
-                        .toList();
+    } catch (Exception e) {
 
-                parametros.put("PANORAMA_TEMPORAL", panorama);        
+        System.err.println("========== ERRO JASPER ==========");
 
-            JasperPrint resultado = JasperFillManager.fillReport(
-                    relatorio,
-                    parametros,
-                    new JREmptyDataSource(1)
+        Throwable causa = e;
+
+        while (causa != null) {
+            System.err.println(
+                    causa.getClass().getName()
+                    + " : "
+                    + causa.getMessage()
             );
 
-         
-            return JasperExportManager.exportReportToPdf(resultado);
+            causa = causa.getCause();
+        }
 
-        } catch (JRException e) {
         e.printStackTrace();
 
-            throw new RuntimeException(
-                    "Erro ao gerar o PDF do relatório: " + e.getMessage(),
-                    e
-            );
-
-        } catch (java.io.IOException e) {
-
-            throw new RuntimeException(
-                    "Erro ao carregar o modelo do relatório.",
-                    e
-            );
-        }
+        throw new RuntimeException("Falha no diagnóstico Jasper.", e);
     }
-
+}
 }
