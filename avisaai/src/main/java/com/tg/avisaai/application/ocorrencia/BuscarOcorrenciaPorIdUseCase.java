@@ -8,11 +8,11 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
-import com.tg.avisaai.model.Ocorrencia.HistoricoOcorrencia;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
-import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacao;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
-import com.tg.avisaai.model.Ocorrencia.TipoAvaliacao;
+import com.tg.avisaai.model.Ocorrencia.avaliacao.OcorrenciaAvaliacao;
+import com.tg.avisaai.model.Ocorrencia.avaliacao.TipoAvaliacao;
+import com.tg.avisaai.model.Ocorrencia.historico.HistoricoOcorrencia;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.Categoria.CategoriaRepository;

@@ -1,4 +1,4 @@
-package com.tg.avisaai.model.Ocorrencia;
+package com.tg.avisaai.model.Ocorrencia.historico;
 
 
 import java.time.Instant;
@@ -6,6 +6,8 @@ import java.time.LocalDateTime;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+
+import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
 
 import lombok.Getter;
 import lombok.Setter;

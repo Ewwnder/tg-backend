@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import com.tg.avisaai.model.Categoria.Categoria;
 import com.tg.avisaai.model.Categoria.CategoriaRepository;
 import com.tg.avisaai.model.Ocorrencia.*;
+import com.tg.avisaai.model.Ocorrencia.historico.HistoricoOcorrencia;
 import com.tg.avisaai.model.Relatorio.automatico.DadosRelatorioAutomatico;
 import com.tg.avisaai.model.Relatorio.automatico.DadosRelatorioAutomatico.Linha;
 

@@ -7,6 +7,11 @@ import java.util.List;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter 
+@Setter 
 @Document(collection = "historico_estatistico")
 public class HistoricoEstatistico {
 
@@ -55,19 +60,4 @@ public class HistoricoEstatistico {
         dataUltimaConsolidacao = Instant.now();
     }
 
-    public String getPeriodo() {
-        return periodo;
-    }
-
-    public long getTotalOcorrencias() {
-        return totalOcorrencias;
-    }
-
-    public List<AgrupamentoHistorico> getAgrupamentos() {
-        return List.copyOf(agrupamentos);
-    }
-
-    public Instant getDataUltimaConsolidacao() {
-        return dataUltimaConsolidacao;
-    }
 }

@@ -4,7 +4,8 @@ import java.util.Optional;
 
 import org.springframework.data.mongodb.repository.MongoRepository;
 
-import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacao;
+import com.tg.avisaai.model.Ocorrencia.avaliacao.OcorrenciaAvaliacao;
+
 import java.util.List;
 
 

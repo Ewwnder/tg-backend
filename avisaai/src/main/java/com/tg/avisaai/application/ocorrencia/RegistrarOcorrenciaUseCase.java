@@ -14,10 +14,10 @@ import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Categoria.Categoria;
 import com.tg.avisaai.model.Categoria.CategoriaRepository;
 import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
-import com.tg.avisaai.model.Ocorrencia.HistoricoOcorrencia;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
+import com.tg.avisaai.model.Ocorrencia.historico.HistoricoOcorrencia;
 import com.tg.avisaai.model.valueobjects.Localizacao;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaCriarRequest;
 

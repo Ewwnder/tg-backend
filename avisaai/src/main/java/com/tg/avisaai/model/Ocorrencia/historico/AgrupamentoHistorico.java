@@ -1,5 +1,7 @@
 package com.tg.avisaai.model.Ocorrencia.historico;
 
+import java.util.Objects;
+
 public record AgrupamentoHistorico(
     String categoriaId,
     String bairro,
@@ -7,8 +9,7 @@ public record AgrupamentoHistorico(
     String criticidade,
     long quantidade) {
 
-           public boolean mesmoAgrupamento(AgrupamentoHistorico outro) {
-
+    public boolean mesmoAgrupamento(AgrupamentoHistorico outro) {
         return Objects.equals(categoriaId, outro.categoriaId())
             && Objects.equals(bairro, outro.bairro())
             && Objects.equals(status, outro.status())

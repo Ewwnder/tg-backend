@@ -22,9 +22,9 @@ import org.springframework.stereotype.Repository;
 import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
-import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacao;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
+import com.tg.avisaai.model.Ocorrencia.avaliacao.OcorrenciaAvaliacao;
 
 import software.amazon.awssdk.services.s3.endpoints.internal.Value.Bool;
 

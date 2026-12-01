@@ -1,4 +1,4 @@
-package com.tg.avisaai.model.Ocorrencia;
+package com.tg.avisaai.model.Ocorrencia.avaliacao;
 
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.index.CompoundIndex;

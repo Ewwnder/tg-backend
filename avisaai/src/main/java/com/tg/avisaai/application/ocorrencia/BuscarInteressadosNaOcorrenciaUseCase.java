@@ -5,8 +5,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacaoRepository;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
+import com.tg.avisaai.model.Ocorrencia.avaliacao.OcorrenciaAvaliacaoRepository;
 
 @Service 
 public class BuscarInteressadosNaOcorrenciaUseCase {
