@@ -85,6 +85,7 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador{
             return JasperExportManager.exportReportToPdf(resultado);
 
         } catch (JRException e) {
+        e.printStackTrace();
 
             throw new RuntimeException(
                     "Erro ao gerar o PDF do relatório: " + e.getMessage(),
