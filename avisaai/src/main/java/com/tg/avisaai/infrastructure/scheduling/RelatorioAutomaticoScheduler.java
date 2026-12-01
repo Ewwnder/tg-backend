@@ -16,7 +16,7 @@ public class RelatorioAutomaticoScheduler {
         this.gerarRelatorioUseCase = gerarRelatorioUseCase;
     }
 
-    @Scheduled(cron = "${avisaai.relatorio.automatico.cron:0 3 13 * * *}", zone = "America/Sao_Paulo")
+    @Scheduled(cron = "${avisaai.relatorio.automatico.cron:0 12 13 * * *}", zone = "America/Sao_Paulo")
     public void executar() {
         try { gerarRelatorioUseCase.gerarAutomatico(); }
         catch (RuntimeException e) { LOG.error("Falha na rotina diária do relatório automático", e); }
