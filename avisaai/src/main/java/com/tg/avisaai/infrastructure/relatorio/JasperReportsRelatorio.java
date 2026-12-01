@@ -38,7 +38,7 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador{
     @Override
     public byte[] gerar(DadosRelatorio dados) {
         try (InputStream arquivo = getClass()
-                .getResourceAsStream("/relatorios/relatorio-manual.jrxml")) {
+                .getResourceAsStream("/relatorios/relatorio-manual_novo.jrxml")) {
 
             if (arquivo == null) {
                 throw new IllegalStateException(
