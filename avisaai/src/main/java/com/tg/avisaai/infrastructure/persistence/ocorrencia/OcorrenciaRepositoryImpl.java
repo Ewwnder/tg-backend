@@ -1,12 +1,14 @@
 package com.tg.avisaai.infrastructure.persistence.ocorrencia;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.geo.Circle;
 import org.springframework.data.geo.Distance;
 import org.springframework.data.geo.Metrics;
@@ -150,6 +152,88 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
     @Override
     public boolean existePelaCategoriaEStatusOcorrencia(String categoriaId, List<StatusOcorrencia> statusOcorrencias) {
         return ocorrenciaRepository.existsByCategoriaIdAndStatusOcorrenciaIn(categoriaId, statusOcorrencias);
+    }
+
+    @Override
+    public List<Ocorrencia> buscarOcorrenciasRegistradasNoPeriodo(Instant dataInicial, Instant dataFinal) {
+            Query query = new Query();
+
+            query.addCriteria(
+                Criteria.where("dataOcorrencia")
+                    .gte(dataInicial)
+                    .lt(dataFinal)
+            );
+
+            query.with(
+                Sort.by(Sort.Direction.DESC, "dataOcorrencia")
+            );
+
+         return mongoTemplate.find(query, Ocorrencia.class);
+    }
+
+    @Override
+    public List<Ocorrencia> buscarOcorrenciasCriticas(Instant dataAtual, Instant limite) {
+         Query query = new Query();
+
+        query.addCriteria(
+            Criteria.where("statusOcorrencia")
+                .in(
+                    StatusOcorrencia.PENDENTE,
+                    StatusOcorrencia.EM_ANDAMENTO
+                )
+        );
+
+        query.addCriteria(
+            Criteria.where("dataEstimadaSolucao")
+                .lte(limite)
+        );
+
+        query.with(
+            Sort.by(Sort.Direction.ASC, "dataEstimadaSolucao")
+        );
+
+        return mongoTemplate.find(query, Ocorrencia.class);
+    }
+
+    @Override
+    public List<Ocorrencia> buscarOcorrenciasFinalizadasNoPeriodo(StatusOcorrencia status, Instant dataInicial,
+            Instant dataFinal) {
+        if (status != StatusOcorrencia.CONCLUIDO && status != StatusOcorrencia.ARQUIVADO) {
+                throw new IllegalArgumentException("Status informado não é um status final.");
+        }
+
+        Query query = new Query();
+
+        query.addCriteria(
+            Criteria.where("statusOcorrencia").is(status)
+        );
+
+        query.addCriteria(
+            Criteria.where("historicoOcorrencias")
+                .elemMatch(
+                    Criteria.where("status").is(status)
+                        .and("dataEnvio")
+                        .gte(dataInicial)
+                        .lt(dataFinal)
+                )
+        );
+
+        return mongoTemplate.find(query, Ocorrencia.class);
+    }
+
+    @Override
+    public List<Ocorrencia> buscarOcorrenciasParaExcluirNoDia(Instant limiteRetencao) {
+            Criteria criterio = new Criteria().andOperator(
+            Criteria.where("statusOcorrencia").in(
+                    StatusOcorrencia.CONCLUIDO,
+                    StatusOcorrencia.ARQUIVADO
+            ),
+            Criteria.where("dataUltimaAtualizacao").lte(limiteRetencao)
+        );
+
+        Query query = new Query(criterio);
+
+        return mongoTemplate.find(query, Ocorrencia.class);
     }
 
 

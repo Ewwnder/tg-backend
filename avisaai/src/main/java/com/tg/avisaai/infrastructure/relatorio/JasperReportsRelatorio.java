@@ -3,14 +3,17 @@ package com.tg.avisaai.infrastructure.relatorio;
 import java.io.InputStream;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.springframework.stereotype.Component;
 
-import com.tg.avisaai.model.Relatorio.DadosRelatorio;
-import com.tg.avisaai.model.Relatorio.RelatorioPDFGerador;
+import com.tg.avisaai.model.Relatorio.automatico.DadosRelatorioAutomatico;
+import com.tg.avisaai.model.Relatorio.automatico.RelatorioAutomaticoPDFGerador;
+import com.tg.avisaai.model.Relatorio.manual.DadosRelatorio;
+import com.tg.avisaai.model.Relatorio.manual.RelatorioPDFGerador;
 
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -19,12 +22,13 @@ import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.data.JRMapCollectionDataSource;
 import net.sf.jasperreports.engine.util.JRSaver;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 
 @Component 
-public class JasperReportsRelatorio implements RelatorioPDFGerador{
+public class JasperReportsRelatorio implements RelatorioPDFGerador, RelatorioAutomaticoPDFGerador{
 
     private static final ZoneId ZONE =
             ZoneId.of("America/Sao_Paulo");
@@ -32,8 +36,9 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador{
     private static final DateTimeFormatter FORMATO_DATA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    private static final DateTimeFormatter FORMATO_DATA_HORA =
-            DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
+
+    private static final DateTimeFormatter FORMATO_DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss").withZone(ZoneId.of("America/Sao_Paulo"));
 
  
 @Override
@@ -138,4 +143,40 @@ public byte[] gerar(DadosRelatorio dados) {
     }
 }
 
+    private JasperReport compilado;
+
+    private synchronized JasperReport template() throws Exception {
+        if (compilado == null) {
+            try (InputStream in = getClass().getResourceAsStream("/relatorios/relatorio-automatico.jrxml")) {
+                if (in == null) throw new IllegalStateException("Template relatorio-automatico.jrxml não encontrado");
+                compilado = JasperCompileManager.compileReport(in);
+            }
+        }
+        return compilado;
+    }
+
+    @Override
+    public byte[] gerar(DadosRelatorioAutomatico d) {
+        try {
+            Map<String,Object> p = new HashMap<>();
+            p.put("REFERENCIA", d.dataReferencia().format(FORMATO_DATA));
+            p.put("GERACAO", FORMATO_DATA_HORA.format(d.dataGeracao()));
+            p.put("EXCLUSAO", d.dataExclusao().format(FORMATO_DATA));
+            p.put("NOVAS", d.novas()); p.put("ABERTAS", d.abertas());
+            p.put("CRITICAS", d.criticas()); p.put("VENCIDAS", d.vencidas());
+            p.put("CONCLUIDAS", d.concluidas()); p.put("NO_PRAZO", d.noPrazo());
+            p.put("ATRASADAS", d.atrasadas()); p.put("SEM_PRAZO", d.semPrazo());
+            p.put("ARQUIVADAS", d.arquivadas()); p.put("EXCLUSOES", d.exclusoes());
+            List<Map<String,?>> linhas = new ArrayList<>();
+            for (var linha : d.linhas()) linhas.add(Map.of("secao", linha.secao(), "grupo", linha.grupo(), "titulo", linha.titulo(), "texto", linha.texto()));
+            JasperPrint print = JasperFillManager.fillReport(template(), p, new JRMapCollectionDataSource(linhas));
+            byte[] pdf = JasperExportManager.exportReportToPdf(print);
+            if (pdf == null || pdf.length == 0) throw new IllegalStateException("PDF vazio");
+            return pdf;
+        } catch (Exception e) {
+            throw new IllegalStateException("Falha ao gerar relatório automático do AvisaAí", e);
+        }
+    }
+
+   
 }

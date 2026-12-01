@@ -116,4 +116,25 @@ public class MailSenderImplementation {
         System.out.println("Não foi possível enviar o e-mail com o relatório, tente novamente. Caso o erro persista contate algum administrador do sistem. Erro informado: " + e.getMessage());
     }
 }
+
+
+public void enviarRelatorioPDFAutomaticoEmail(String destinatario, String assunto,
+        String corpo, byte[] pdf, String nomeArquivo) {
+    if (pdf == null || pdf.length == 0) {
+        throw new IllegalArgumentException("PDF vazio ou nulo.");
+    }
+    MimeMessage mensagem = emailSender.createMimeMessage();
+    try {
+        MimeMessageHelper helper = new MimeMessageHelper(mensagem, true, "UTF-8");
+        helper.setFrom(username);
+        helper.setTo(destinatario);
+        helper.setSubject("Relatório de Ocorrências - " + assunto);
+        helper.setText(corpo);
+        helper.addAttachment(nomeArquivo, new ByteArrayResource(pdf), "application/pdf");
+        emailSender.send(mensagem);
+    } catch (MessagingException e) {
+        throw new EmailSendingException("Falha no envio do relatório automático: " + e.getMessage());
+    }
+}
+
 }

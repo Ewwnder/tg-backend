@@ -34,6 +34,7 @@ public class Ocorrencia {
     private String categoriaId;
     private String descricao;
     private Instant dataOcorrencia;
+    
     private String urlFoto;
     private Localizacao localizacao;
     private Long avaliacoesPositivas;

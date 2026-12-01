@@ -8,6 +8,7 @@ import java.util.List;
 import org.springframework.data.mongodb.core.geo.GeoJsonPoint;
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.application.exceptions.BusinessException;
 import com.tg.avisaai.infrastructure.notifications.FireBaseSenderImplementation;
 import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Categoria.Categoria;
@@ -79,6 +80,9 @@ public class RegistrarOcorrenciaUseCase {
             point
         );
         Categoria c = categoriaRepository.buscarPeloId(request.categoriaId());
+        if(!c.isAtiva()){
+            throw new BusinessException("Não é possível usar uma categoria inativa para registrar uma ocorrência.");
+        }
         ocorrencia.setDataOcorrencia(dataOcorrencia);
         ocorrencia.setGrauCriticidade(grauCriticidade);
         ocorrencia.setDataEstimadaSolucao(dataEstimadaSolucao);

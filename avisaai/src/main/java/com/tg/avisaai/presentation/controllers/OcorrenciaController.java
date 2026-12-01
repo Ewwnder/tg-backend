@@ -142,6 +142,7 @@ public class OcorrenciaController {
         return ResponseEntity.ok(buscarOcorrenciasProximasUseCase.executarSugestao(request));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("{id}")
     public ResponseEntity<Void> atualizarGrauCriticidade(@PathVariable String id, @RequestParam String novoGrau) {
         

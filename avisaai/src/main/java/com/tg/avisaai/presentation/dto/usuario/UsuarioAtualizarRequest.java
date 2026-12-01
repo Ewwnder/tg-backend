@@ -8,7 +8,6 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public record UsuarioAtualizarRequest(
-    @NotBlank(message = "O nome não pode ser vazio")
     String nome,
 
     @Email(message = "E-mail inválido")
