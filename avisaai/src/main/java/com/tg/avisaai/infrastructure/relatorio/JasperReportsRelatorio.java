@@ -19,6 +19,9 @@ import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.util.JRSaver;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 
 @Component 
 public class JasperReportsRelatorio implements RelatorioPDFGerador{
@@ -46,6 +49,7 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador{
 
         try {
                 relatorio = JasperCompileManager.compileReport(arquivo);
+                JRSaver.saveObject(relatorio, "relatorio_manual.jasper");
         } catch (JRException e) {
                 throw new RuntimeException(
                         "Falha ao compilar o template relatorio-manual.jrxml. "
@@ -90,6 +94,7 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador{
                     new JREmptyDataSource(1)
             );
 
+         
             return JasperExportManager.exportReportToPdf(resultado);
 
         } catch (JRException e) {
