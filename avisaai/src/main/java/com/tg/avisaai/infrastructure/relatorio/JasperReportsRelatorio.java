@@ -51,6 +51,7 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador{
                 relatorio = JasperCompileManager.compileReport(arquivo);
                 JRSaver.saveObject(relatorio, "relatorio_manual.jasper");
         } catch (JRException e) {
+                e.printStackTrace();
                 throw new RuntimeException(
                         "Falha ao compilar o template relatorio-manual.jrxml. "
                         + "Verifique a compatibilidade do XML com JasperReports 7.0.3.",
