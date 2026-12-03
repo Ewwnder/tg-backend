@@ -67,7 +67,7 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
         }
 
         if(categoria !=null && !categoria.isBlank()){
-            criterios.add(Criteria.where("categoriaNome").is(categoria));
+            criterios.add(Criteria.where("categoriaId").is(categoria));
         }
         if(Boolean.TRUE.equals(feitosPorMim)){
             criterios.add(Criteria.where("usuarioId").is(SecurityUtils.getUsuarioIdLogado()));
