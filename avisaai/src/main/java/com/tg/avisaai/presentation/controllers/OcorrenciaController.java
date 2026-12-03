@@ -146,7 +146,7 @@ public class OcorrenciaController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PutMapping(path="{id}", params="novoGrau")
+    @PutMapping(path="{id}/criticidade", params="novoGrau")
     public ResponseEntity<Void> atualizarGrauCriticidade(@PathVariable String id, @RequestParam String novoGrau) {
         
         atualizarOcorrenciaUseCase.atualizarGrauCriticidade(id, novoGrau);
