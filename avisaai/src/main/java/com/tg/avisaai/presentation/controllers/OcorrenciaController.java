@@ -79,10 +79,10 @@ public class OcorrenciaController {
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> registrarOcorrencia(@Valid @RequestPart("ocorrencia") OcorrenciaCriarRequest dadosRequest, @RequestPart(value="foto", required = false) MultipartFile foto) {
        
-
-   
-        String urlFoto = fotoStorageRepository.salvarArquivo(foto);
-
+        String urlFoto = "";
+        if(!foto.equals(null) && foto != null && !foto.isEmpty()){
+            urlFoto = fotoStorageRepository.salvarArquivo(foto);
+        }
 
         registrarOcorrenciaUseCase.executar(dadosRequest, urlFoto);
 
