@@ -41,7 +41,7 @@ public class UsuarioRepositoryImplementation implements UsuarioRepository{
         usuario.setUltimaAtualizacao((Instant.now()));
         repoMongo.save(usuario);
     }
-
+    
 
     @Override
     public boolean existePeloEmail(Email email) {
