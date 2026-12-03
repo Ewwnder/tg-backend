@@ -80,7 +80,7 @@ public class OcorrenciaController {
     public ResponseEntity<?> registrarOcorrencia(@Valid @RequestPart("ocorrencia") OcorrenciaCriarRequest dadosRequest, @RequestPart(value="foto", required = false) MultipartFile foto) {
        
         String urlFoto = "";
-        if(!foto.equals(null) && foto != null && !foto.isEmpty()){
+        if(foto != null && !foto.isEmpty() && foto.getOriginalFilename() != null && !foto.getOriginalFilename().isBlank()){
             urlFoto = fotoStorageRepository.salvarArquivo(foto);
         }
 
