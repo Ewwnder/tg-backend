@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/enderecos")
-@PreAuthorize("isAuthenticated()")
 public class EnderecoController {
     private final GooglePlacesEnderecoService service;
     public EnderecoController(GooglePlacesEnderecoService service) { this.service = service; }
