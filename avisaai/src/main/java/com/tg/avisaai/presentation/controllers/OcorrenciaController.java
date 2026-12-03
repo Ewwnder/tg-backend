@@ -129,9 +129,12 @@ public class OcorrenciaController {
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping(path="{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Void> atualizarStatus(@PathVariable String id, @Valid @RequestPart("ocorrenciaAtualizacao") OcorrenciaAtualizarRequest dadosRequest, @RequestPart(value="foto", required = false) MultipartFile foto) {
-    
+        String urlFoto = "";
+        if(foto != null && !foto.isEmpty() && foto.getOriginalFilename() != null && !foto.getOriginalFilename().isBlank()){
+            urlFoto = fotoStorageRepository.salvarArquivo(foto);
+        }
    
-        String urlFoto = fotoStorageRepository.salvarArquivo(foto);
+    
 
         atualizarOcorrenciaUseCase.executar(id, dadosRequest, urlFoto);
         return ResponseEntity.noContent().build();
@@ -143,7 +146,7 @@ public class OcorrenciaController {
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @PutMapping("{id}")
+    @PutMapping(path="{id}", params="novoGrau")
     public ResponseEntity<Void> atualizarGrauCriticidade(@PathVariable String id, @RequestParam String novoGrau) {
         
         atualizarOcorrenciaUseCase.atualizarGrauCriticidade(id, novoGrau);
