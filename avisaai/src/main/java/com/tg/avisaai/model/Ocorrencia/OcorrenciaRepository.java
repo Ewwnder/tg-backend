@@ -1,6 +1,7 @@
 package com.tg.avisaai.model.Ocorrencia;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -15,6 +16,9 @@ public interface OcorrenciaRepository {
     List<Ocorrencia> buscarPorLocalizacaoProximaSugestao(Double latitude, Double longitude, String categoriaId, double raioMetros);
     List<Ocorrencia> buscarParaRelatorio(Instant dataInicial, Instant dataFinal, List<String> bairros, List<StatusOcorrencia> status, List<GrauCriticidade> grausCriticidade);
     boolean existePelaCategoriaEStatusOcorrencia(String categoriaId, List<StatusOcorrencia> statusOcorrencias);
-
+    List<Ocorrencia> buscarOcorrenciasRegistradasNoPeriodo(Instant dataInicial,Instant dataFinal);
+    List<Ocorrencia> buscarOcorrenciasCriticas(Instant dataAtual,Instant limite);
+    List<Ocorrencia> buscarOcorrenciasFinalizadasNoPeriodo(StatusOcorrencia status,Instant dataInicial,Instant dataFinal);
+    List<Ocorrencia> buscarOcorrenciasParaExcluirNoDia(Instant limiteRetencao);
 }
     

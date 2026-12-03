@@ -1,4 +1,4 @@
-package com.tg.avisaai.model.Relatorio;
+package com.tg.avisaai.model.Relatorio.manual;
 
 import java.time.Instant;
 import java.time.LocalDate;

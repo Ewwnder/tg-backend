@@ -4,8 +4,8 @@ import java.util.List;
 
 import org.springframework.stereotype.Repository;
 
-import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacao;
-import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacaoRepository;
+import com.tg.avisaai.model.Ocorrencia.avaliacao.OcorrenciaAvaliacao;
+import com.tg.avisaai.model.Ocorrencia.avaliacao.OcorrenciaAvaliacaoRepository;
 
 @Repository 
 public class OcorrenciaAvaliacaoImpl implements OcorrenciaAvaliacaoRepository {

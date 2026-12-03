@@ -12,10 +12,10 @@ import com.tg.avisaai.application.exceptions.BusinessException;
 import com.tg.avisaai.application.exceptions.DomainException;
 import com.tg.avisaai.infrastructure.notifications.FireBaseSenderImplementation;
 import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
-import com.tg.avisaai.model.Ocorrencia.HistoricoOcorrencia;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
+import com.tg.avisaai.model.Ocorrencia.historico.HistoricoOcorrencia;
 import com.tg.avisaai.presentation.dto.ocorrencia.OcorrenciaAtualizarRequest;
 
 @Service 

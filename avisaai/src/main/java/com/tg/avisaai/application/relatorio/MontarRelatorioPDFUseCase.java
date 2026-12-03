@@ -2,16 +2,19 @@ package com.tg.avisaai.application.relatorio;
 
 import org.springframework.stereotype.Service;
 
-import com.tg.avisaai.model.Relatorio.DadosRelatorio;
-import com.tg.avisaai.model.Relatorio.RelatorioPDFGerador;
+import com.tg.avisaai.model.Relatorio.automatico.DadosRelatorioAutomatico;
+import com.tg.avisaai.model.Relatorio.automatico.RelatorioAutomaticoPDFGerador;
+import com.tg.avisaai.model.Relatorio.manual.DadosRelatorio;
+import com.tg.avisaai.model.Relatorio.manual.RelatorioPDFGerador;
 
 @Service 
 public class MontarRelatorioPDFUseCase {
 
     private final RelatorioPDFGerador relatorioPdfGenerator;
+    private final RelatorioAutomaticoPDFGerador relatorioAutomaticoPDFGerador;
 
-    public MontarRelatorioPDFUseCase(RelatorioPDFGerador relatorioPdfGenerator) {
-
+    public MontarRelatorioPDFUseCase(RelatorioPDFGerador relatorioPdfGenerator, RelatorioAutomaticoPDFGerador relatorioAutomaticoPDFGerador) {
+        this.relatorioAutomaticoPDFGerador = relatorioAutomaticoPDFGerador;
         this.relatorioPdfGenerator = relatorioPdfGenerator;
     }
 
@@ -24,4 +27,15 @@ public class MontarRelatorioPDFUseCase {
 
         return relatorioPdfGenerator.gerar(dados);
     }
+
+    public byte[] executar(DadosRelatorioAutomatico dados){
+            if (dados == null) {
+                throw new IllegalArgumentException(
+                        "Os dados do relatório são obrigatórios."
+                );
+            }
+
+            return relatorioAutomaticoPDFGerador.gerar(dados);
+        }
+
 }

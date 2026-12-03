@@ -12,10 +12,10 @@ import java.util.function.Function;
 import org.springframework.stereotype.Service;
 
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
-import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacao;
-import com.tg.avisaai.model.Ocorrencia.OcorrenciaAvaliacaoRepository;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
-import com.tg.avisaai.model.Ocorrencia.TipoAvaliacao;
+import com.tg.avisaai.model.Ocorrencia.avaliacao.OcorrenciaAvaliacao;
+import com.tg.avisaai.model.Ocorrencia.avaliacao.OcorrenciaAvaliacaoRepository;
+import com.tg.avisaai.model.Ocorrencia.avaliacao.TipoAvaliacao;
 
 @Service 
 public class AvaliarOcorrenciaUseCase {

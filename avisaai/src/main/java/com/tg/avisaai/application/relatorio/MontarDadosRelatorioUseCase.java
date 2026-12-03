@@ -20,17 +20,17 @@ import org.springframework.stereotype.Service;
 import com.tg.avisaai.model.Categoria.Categoria;
 import com.tg.avisaai.model.Categoria.CategoriaRepository;
 import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
-import com.tg.avisaai.model.Ocorrencia.HistoricoOcorrencia;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
 import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
-import com.tg.avisaai.model.Relatorio.DadosPorBairro;
-import com.tg.avisaai.model.Relatorio.DadosPorCriticidade;
-import com.tg.avisaai.model.Relatorio.DadosRelatorio;
-import com.tg.avisaai.model.Relatorio.ListagemOcorrenciasCriticas;
-import com.tg.avisaai.model.Relatorio.OcorrenciaRelatorio;
-import com.tg.avisaai.model.Relatorio.PanoramaTemporal;
-import com.tg.avisaai.model.Relatorio.ResumoRelatorio;
+import com.tg.avisaai.model.Ocorrencia.historico.HistoricoOcorrencia;
+import com.tg.avisaai.model.Relatorio.manual.DadosPorBairro;
+import com.tg.avisaai.model.Relatorio.manual.DadosPorCriticidade;
+import com.tg.avisaai.model.Relatorio.manual.DadosRelatorio;
+import com.tg.avisaai.model.Relatorio.manual.ListagemOcorrenciasCriticas;
+import com.tg.avisaai.model.Relatorio.manual.OcorrenciaRelatorio;
+import com.tg.avisaai.model.Relatorio.manual.PanoramaTemporal;
+import com.tg.avisaai.model.Relatorio.manual.ResumoRelatorio;
 
 @Service
 public class MontarDadosRelatorioUseCase {

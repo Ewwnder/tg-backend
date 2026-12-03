@@ -17,6 +17,7 @@ import org.springframework.data.mongodb.core.index.Indexed;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import com.mongodb.client.model.geojson.Point;
+import com.tg.avisaai.model.Ocorrencia.historico.HistoricoOcorrencia;
 import com.tg.avisaai.model.valueobjects.Localizacao;
 
 import lombok.Getter;
@@ -34,6 +35,7 @@ public class Ocorrencia {
     private String categoriaId;
     private String descricao;
     private Instant dataOcorrencia;
+    
     private String urlFoto;
     private Localizacao localizacao;
     private Long avaliacoesPositivas;
@@ -47,6 +49,7 @@ public class Ocorrencia {
 
     @GeoSpatialIndexed(type = GeoSpatialIndexType.GEO_2DSPHERE)     
     private GeoJsonPoint geoLocalizacao;
+    private boolean historicoConsolidado = false;
     
 public Ocorrencia() {}
 
@@ -69,7 +72,7 @@ public Ocorrencia(
     this.statusOcorrencia = StatusOcorrencia.PENDENTE;
 
     this.localizacao = localizacao;
-
+    this.historicoConsolidado = false;
     this.avaliacoesNegativas = 0L;
     this.avaliacoesPositivas = 0L;
 

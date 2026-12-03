@@ -32,7 +32,7 @@ public class AmazonS3FileStorageService implements FotoStorageRepository {
 
     @Override
     public String salvarArquivo(MultipartFile arqFile) {
-
+        
         try(var file = arqFile.getInputStream()){
             String key = UUID.randomUUID().toString(); 
             String nomeOriginal = arqFile.getOriginalFilename();

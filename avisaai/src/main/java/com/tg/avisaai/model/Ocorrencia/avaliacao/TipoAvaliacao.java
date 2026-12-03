@@ -1,4 +1,4 @@
-package com.tg.avisaai.model.Ocorrencia;
+package com.tg.avisaai.model.Ocorrencia.avaliacao;
 
 public enum TipoAvaliacao {
 

@@ -1,4 +1,4 @@
-package com.tg.avisaai.model.Relatorio;
+package com.tg.avisaai.model.Relatorio.manual;
 
 import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
 
