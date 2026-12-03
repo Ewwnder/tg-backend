@@ -42,8 +42,10 @@ public class AtualizarUsuarioUseCase {
         if(!usuario.getSenha().matches(request.senhaAtual(), passwordEncoder)){
             throw new NotAuthenticatedException("Senha atual está incorreta");
         }   
-
-        if(request.email()!=null && usuarioRepository.existePeloEmail(new Email(request.email()))){
+        Email emailCheck = new Email(request.email());
+        boolean usuarioAtualizandoComEmailAtual = emailCheck.equals(usuario.getEmail());
+        boolean jaExisteEmailCadastrado = usuarioRepository.existePeloEmail(emailCheck);
+        if(request.email()!=null && (!usuarioAtualizandoComEmailAtual && jaExisteEmailCadastrado)){
             throw new BusinessException("Já existe usuario com esse e-mail");
         }
         if(request.nome()!=null) usuario.setNome(request.nome());
