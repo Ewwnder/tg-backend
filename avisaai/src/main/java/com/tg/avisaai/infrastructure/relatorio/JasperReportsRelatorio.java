@@ -13,6 +13,7 @@ import org.springframework.stereotype.Component;
 import com.tg.avisaai.application.exceptions.ExternalResourceException;
 import com.tg.avisaai.model.Relatorio.automatico.DadosRelatorioAutomatico;
 import com.tg.avisaai.model.Relatorio.automatico.RelatorioAutomaticoPDFGerador;
+import com.tg.avisaai.model.Relatorio.manual.ContextoRelatorioManual;
 import com.tg.avisaai.model.Relatorio.manual.DadosRelatorio;
 import com.tg.avisaai.model.Relatorio.manual.RelatorioPDFGerador;
 
@@ -43,7 +44,7 @@ public class JasperReportsRelatorio implements RelatorioPDFGerador, RelatorioAut
 
  
 @Override
-public byte[] gerar(DadosRelatorio dados) {
+public byte[] gerar(ContextoRelatorioManual dados) {
 
     String caminho = "/relatorios/relatorio-manual_novo.jrxml";
 
