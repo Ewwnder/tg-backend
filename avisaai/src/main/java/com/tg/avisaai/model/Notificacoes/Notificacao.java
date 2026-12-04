@@ -16,10 +16,10 @@ import lombok.Setter;
 @Document 
 @Getter 
 @Setter 
-@CompoundIndexes({
-    @CompoundIndex(name = "usuario_lida_data", def = "{'usuarioId': 1, 'lida': 1, 'dataNotificacao': -1}"),
-    @CompoundIndex(name = "notificacao_unica_evento", def = "{'usuarioId': 1, 'ocorrenciaId': 1, 'tipoAlteracao': 1}", unique = true)
-})
+@CompoundIndex(
+    name = "usuario_lida_data",
+    def = "{'usuarioId': 1, 'lida': 1, 'dataNotificacao': -1}"
+)
 public class Notificacao {
 
 
