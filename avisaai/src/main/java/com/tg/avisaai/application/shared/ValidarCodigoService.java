@@ -50,6 +50,7 @@ public class ValidarCodigoService {
 
         if (email == null || email.isBlank() ||
             codigo == null || codigo.isBlank()) {
+
             return false;
         }
 
@@ -73,7 +74,7 @@ public class ValidarCodigoService {
 
         if (code.getDataCriacao() == null ||
             !code.getDataCriacao()
-                .plusSeconds(EXPIRACAO_MINUTOS*60)
+                .plusSeconds(EXPIRACAO_MINUTOS * 60L)
                 .isAfter(Instant.now())) {
 
             return false;
@@ -81,36 +82,43 @@ public class ValidarCodigoService {
 
         Email emailVO = new Email(emailNormalizado);
 
-        // VERIFICAR SE É UMA ALTERAÇÃO DE E-MAIL
+        // BUSCAR PELO E-MAIL PROVISÓRIO
 
-        Usuario usuario = usuarioRepository
+        Usuario usuarioProvisorio = usuarioRepository
             .buscarPeloEmailProvisorio(emailVO);
 
         boolean confirmado;
 
-        if (usuario != null) {
+        if (usuarioProvisorio != null) {
+
+            // CONFIRMAÇÃO DE ALTERAÇÃO DE E-MAIL
 
             confirmado = confirmarAlteracaoEmail(
-                usuario,
+                usuarioProvisorio,
                 emailVO
             );
 
         } else {
 
-            // VERIFICAÇÃO INICIAL DE CADASTRO
+            // VERIFICAR SE O E-MAIL DEFINITIVO EXISTE
+            // ANTES DE REALIZAR A BUSCA
 
-            usuario = usuarioRepository.buscarPeloEmail(emailVO);
-
-            if (usuario == null) {
+            if (!usuarioRepository.existePeloEmail(emailVO)) {
                 return false;
             }
 
-            confirmado = confirmarCadastro(usuario);
+            Usuario usuarioDefinitivo = usuarioRepository
+                .buscarPeloEmail(emailVO);
+
+            // CONFIRMAÇÃO INICIAL DE CADASTRO
+
+            confirmado = confirmarCadastro(usuarioDefinitivo);
         }
 
         // INVALIDAR OS CÓDIGOS APÓS A CONFIRMAÇÃO
 
         if (confirmado) {
+
             codigoRepositoryMongo.deleteAllByEmail(
                 emailNormalizado
             );
@@ -118,12 +126,15 @@ public class ValidarCodigoService {
 
         return confirmado;
     }
-
     // =====================================================
     // CONFIRMAR CADASTRO
     // =====================================================
 
-    private boolean confirmarCadastro(Usuario usuario) {
+  private boolean confirmarCadastro(Usuario usuario) {
+
+        if (usuario.ehVerificado()) {
+            return false;
+        }
 
         usuario.verificar();
 
@@ -131,11 +142,9 @@ public class ValidarCodigoService {
 
         return true;
     }
-
     // =====================================================
     // CONFIRMAR ALTERAÇÃO DE E-MAIL
     // =====================================================
-
     private boolean confirmarAlteracaoEmail(
         Usuario usuario,
         Email novoEmail
@@ -145,27 +154,34 @@ public class ValidarCodigoService {
             return false;
         }
 
-        // VERIFICAR NOVAMENTE SE O E-MAIL ESTÁ DISPONÍVEL
-
-        Usuario usuarioComEmail =
-            usuarioRepository.buscarPeloEmail(novoEmail);
-
-        if (usuarioComEmail != null &&
-            !usuarioComEmail.getId().equals(usuario.getId())) {
-
-            throw new BusinessException(
-                "Já existe usuário com esse e-mail."
-            );
+        if (!novoEmail.equals(usuario.getEmailProvisorio())) {
+            return false;
         }
 
-        // EFETIVAR A ALTERAÇÃO
+        // VERIFICAR SE O NOVO E-MAIL CONTINUA DISPONÍVEL
+
+        if (usuarioRepository.existePeloEmail(novoEmail)) {
+
+            Usuario usuarioComEmail = usuarioRepository
+                .buscarPeloEmail(novoEmail);
+
+            if (!usuarioComEmail.getId().equals(usuario.getId())) {
+
+                throw new BusinessException(
+                    "Já existe usuário com esse e-mail."
+                );
+            }
+        }
+
+        // TRANSFORMAR E-MAIL PROVISÓRIO EM DEFINITIVO
 
         usuario.setEmail(usuario.getEmailProvisorio());
 
+        // LIMPAR E-MAIL PROVISÓRIO
+
         usuario.setEmailProvisorio(null);
 
-        // A conta já estava verificada.
-        // Não modificar o atributo verificado.
+        // PERSISTIR ALTERAÇÃO
 
         usuarioRepository.atualizar(usuario);
 
