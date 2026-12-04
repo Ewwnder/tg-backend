@@ -24,7 +24,7 @@ public enum GrauCriticidade {
         try {
             return GrauCriticidade.valueOf(texto.toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new DomainException("Status ocorrencia inválido, os válidos são: PENDENTE, EM_ANDAMENTO, ARQUIVADO, CONCLUIDO");
+            throw new DomainException("Grau de criticidade inválido, os válidos são: BAIXA, MEDIA, ALTA, URGENTE");
         }
     }
 }
