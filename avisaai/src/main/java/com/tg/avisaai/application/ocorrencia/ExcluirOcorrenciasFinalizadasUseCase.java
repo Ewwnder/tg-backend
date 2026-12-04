@@ -10,13 +10,13 @@ import java.util.Set;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.application.shared.ExcluirFotoS3Service;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
-import com.tg.avisaai.model.Ocorrencia.OcorrenciaRepository;
 import com.tg.avisaai.model.Ocorrencia.historico.AgrupamentoHistorico;
 import com.tg.avisaai.model.Ocorrencia.historico.HistoricoEstatisticoRepository;
-import com.tg.avisaai.infrastructure..ExcluirFotoS3Service;
 
 @Service
 public class ExcluirOcorrenciasFinalizadasUseCase {
@@ -29,31 +29,43 @@ public class ExcluirOcorrenciasFinalizadasUseCase {
     private static final ZoneId ZONA =
         ZoneId.of("America/Sao_Paulo");
 
-    private static final long TEMPO_RETENCAO_MINUTOS = 10;
-
-    private final OcorrenciaRepository ocorrenciaRepository;
-
     private final HistoricoEstatisticoRepository
-        historicoRepository;
+        exclusaoRepository;
 
-    private final AmazonS3FileStorage excluirFotoS3Service;
+    private final ExcluirFotoS3Service
+        excluirFotoS3Service;
+
+    @Value("${avisaai.exclusao.retencao-minutos}")
+    private long retencaoMinutos;
 
     public ExcluirOcorrenciasFinalizadasUseCase(
-        OcorrenciaRepository ocorrenciaRepository,
-        HistoricoEstatisticoRepository historicoRepository,
+
+        HistoricoEstatisticoRepository exclusaoRepository,
+
         ExcluirFotoS3Service excluirFotoS3Service
+
     ) {
-        this.ocorrenciaRepository = ocorrenciaRepository;
-        this.historicoRepository = historicoRepository;
+
+        this.exclusaoRepository = exclusaoRepository;
+
         this.excluirFotoS3Service = excluirFotoS3Service;
     }
 
+    // EXECUTAR ROTINA DE EXCLUSÃO
+
     public void executar() {
+
+        if (retencaoMinutos <= 0) {
+
+            throw new IllegalStateException(
+                "O tempo de retenção deve ser positivo."
+            );
+        }
 
         Instant agora = Instant.now();
 
         Instant limite = agora.minus(
-            TEMPO_RETENCAO_MINUTOS,
+            retencaoMinutos,
             ChronoUnit.MINUTES
         );
 
@@ -61,67 +73,51 @@ public class ExcluirOcorrenciasFinalizadasUseCase {
             agora.atZone(ZONA)
         ).toString();
 
-        List<Ocorrencia> ocorrencias =
-            ocorrenciaRepository.buscarFinalizadasAntesDe(
-                limite
-            );
-
-        long excluidas = 0;
-        long falhas = 0;
-        long ignoradas = 0;
+        log.info(
+            "========================================"
+        );
 
         log.info(
-            "Iniciando exclusão de ocorrências. Limite: {}",
+            "INICIANDO EXCLUSÃO DE OCORRÊNCIAS"
+        );
+
+        log.info(
+            "Data de execução: {}",
+            agora.atZone(ZONA)
+        );
+
+        log.info(
+            "Limite de retenção: {}",
             limite.atZone(ZONA)
         );
+
+        // BUSCAR OCORRÊNCIAS ELEGÍVEIS
+
+        List<Ocorrencia> ocorrencias =
+            exclusaoRepository.buscarFinalizadasAntesDe(
+                limite
+            );
 
         log.info(
             "Ocorrências encontradas: {}",
             ocorrencias.size()
         );
 
+        long excluidas = 0;
+        long ignoradas = 0;
+        long falhas = 0;
+
+        // PROCESSAR CADA OCORRÊNCIA
+
         for (Ocorrencia ocorrencia : ocorrencias) {
 
             try {
 
-                // CONSOLIDAR HISTÓRICO
-
-                if (!ocorrencia.isHistoricoConsolidado()) {
-
-                    AgrupamentoHistorico agrupamento =
-                        montarAgrupamento(ocorrencia);
-
-                    boolean consolidado =
-                        historicoRepository.consolidar(
-                            ocorrencia.getId(),
-                            periodo,
-                            agrupamento
-                        );
-
-                    if (!consolidado) {
-
-                        ignoradas++;
-                        continue;
-                    }
-
-                    log.info(
-                        "Histórico consolidado: {}",
-                        ocorrencia.getId()
-                    );
-                }
-
-                // EXCLUIR TODAS AS FOTOS DO S3
-
-                excluirFotos(ocorrencia);
-
-                // EXCLUIR OCORRÊNCIA DO MONGODB
-
-                boolean excluida =
-                    ocorrenciaRepository
-                        .excluirFinalizadaConsolidada(
-                            ocorrencia.getId(),
-                            limite
-                        );
+                boolean excluida = processarOcorrencia(
+                    ocorrencia,
+                    limite,
+                    periodo
+                );
 
                 if (excluida) {
 
@@ -135,11 +131,6 @@ public class ExcluirOcorrenciasFinalizadasUseCase {
                 } else {
 
                     ignoradas++;
-
-                    log.warn(
-                        "Ocorrência não excluída: {}",
-                        ocorrencia.getId()
-                    );
                 }
 
             } catch (Exception e) {
@@ -147,61 +138,149 @@ public class ExcluirOcorrenciasFinalizadasUseCase {
                 falhas++;
 
                 log.error(
-                    "Erro ao processar ocorrência {}",
+                    "Erro ao excluir ocorrência {}",
                     ocorrencia.getId(),
                     e
                 );
             }
         }
 
+        // RESUMO DA EXECUÇÃO
+
         log.info(
-            """
-            ========================================
-            EXCLUSÃO DE OCORRÊNCIAS FINALIZADA
-            ========================================
-            Encontradas: {}
-            Excluídas: {}
-            Ignoradas: {}
-            Falhas: {}
-            Período histórico: {}
-            ========================================
-            """,
-            ocorrencias.size(),
-            excluidas,
-            ignoradas,
-            falhas,
+            "========================================"
+        );
+
+        log.info(
+            "EXCLUSÃO FINALIZADA"
+        );
+
+        log.info(
+            "Encontradas: {}",
+            ocorrencias.size()
+        );
+
+        log.info(
+            "Excluídas: {}",
+            excluidas
+        );
+
+        log.info(
+            "Ignoradas: {}",
+            ignoradas
+        );
+
+        log.info(
+            "Falhas: {}",
+            falhas
+        );
+
+        log.info(
+            "Período histórico: {}",
             periodo
         );
+
+        log.info(
+            "========================================"
+        );
     }
+
+    // PROCESSAR UMA OCORRÊNCIA
+
+    private boolean processarOcorrencia(
+
+        Ocorrencia ocorrencia,
+
+        Instant limite,
+
+        String periodo
+
+    ) {
+
+        // 1. MONTAR AGRUPAMENTO ESTATÍSTICO
+
+        AgrupamentoHistorico agrupamento =
+            montarAgrupamento(ocorrencia);
+
+        // 2. CONSOLIDAR HISTÓRICO
+
+        boolean consolidado =
+            exclusaoRepository.consolidarHistorico(
+
+                ocorrencia.getId(),
+
+                limite,
+
+                periodo,
+
+                agrupamento
+            );
+
+        if (!consolidado) {
+
+            log.warn(
+                "Ocorrência não está elegível para exclusão: {}",
+                ocorrencia.getId()
+            );
+
+            return false;
+        }
+
+        // 3. EXCLUIR FOTOS DO S3
+
+        excluirFotos(ocorrencia);
+
+        // 4. EXCLUIR OCORRÊNCIA DO MONGODB
+
+        return exclusaoRepository.excluirOcorrencia(
+            ocorrencia.getId(),
+            limite
+        );
+    }
+
+    // MONTAR AGRUPAMENTO ESTATÍSTICO
 
     private AgrupamentoHistorico montarAgrupamento(
         Ocorrencia ocorrencia
     ) {
 
-        String bairro =
-            ocorrencia.getLocalizacao() != null
-                ? ocorrencia.getLocalizacao().getBairro()
-                : null;
+        String bairro = "Não informado";
 
-        if (bairro == null || bairro.isBlank()) {
-            bairro = "Não informado";
+        if (ocorrencia.getLocalizacao() != null &&
+            ocorrencia.getLocalizacao().getBairro() != null &&
+            !ocorrencia.getLocalizacao().getBairro().isBlank()) {
+
+            bairro = ocorrencia
+                .getLocalizacao()
+                .getBairro();
         }
 
         String criticidade =
             ocorrencia.getGrauCriticidade() != null
+
                 ? ocorrencia.getGrauCriticidade().name()
+
                 : "NAO_INFORMADA";
 
         return new AgrupamentoHistorico(
+
             ocorrencia.getCategoriaId(),
+
             bairro,
+
             ocorrencia.getStatusOcorrencia().name(),
+
             criticidade,
+
             1L
         );
     }
 
-    private void excluirFotos(Ocorrencia ocorrencia) {
+    // EXCLUIR TODAS AS FOTOS DA OCORRÊNCIA
+
+    private void excluirFotos(
+        Ocorrencia ocorrencia
+    ) {
 
         Set<String> fotos = new HashSet<>();
 
@@ -210,10 +289,12 @@ public class ExcluirOcorrenciasFinalizadasUseCase {
         if (ocorrencia.getUrlFoto() != null &&
             !ocorrencia.getUrlFoto().isBlank()) {
 
-            fotos.add(ocorrencia.getUrlFoto());
+            fotos.add(
+                ocorrencia.getUrlFoto()
+            );
         }
 
-        // FOTOS DO HISTÓRICO DA OCORRÊNCIA
+        // FOTOS PRESENTES NO HISTÓRICO
 
         if (ocorrencia.getHistoricoOcorrencias() != null) {
 
@@ -224,16 +305,20 @@ public class ExcluirOcorrenciasFinalizadasUseCase {
                         historico.getUrlFoto() != null &&
                         !historico.getUrlFoto().isBlank()) {
 
-                        fotos.add(historico.getUrlFoto());
+                        fotos.add(
+                            historico.getUrlFoto()
+                        );
                     }
                 });
         }
 
-        // EXCLUIR CADA FOTO
+        // EXCLUIR TODAS AS FOTOS IDENTIFICADAS
 
         for (String urlFoto : fotos) {
 
-            excluirFotoS3Service.excluir(urlFoto);
+            excluirFotoS3Service.excluir(
+                urlFoto
+            );
         }
     }
 }

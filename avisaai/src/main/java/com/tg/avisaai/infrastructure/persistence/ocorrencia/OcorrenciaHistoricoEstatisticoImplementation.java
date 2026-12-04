@@ -1,7 +1,12 @@
 package com.tg.avisaai.infrastructure.persistence.ocorrencia;
 
+import java.time.Instant;
+import java.util.List;
+
+import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.data.mongodb.core.query.Update;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
@@ -12,25 +17,23 @@ import com.tg.avisaai.model.Ocorrencia.historico.HistoricoEstatisticoRepository;
 
 public class OcorrenciaHistoricoEstatisticoImplementation implements HistoricoEstatisticoRepository {
 
+        private final MongoTemplate mongoTemplate;
+
+          public OcorrenciaHistoricoEstatisticoImplementation(MongoTemplate mongoTemplate) {this.mongoTemplate = mongoTemplate;}
     
-    @Transactional(transactionManager = "mongoTransactionManager")
-  
-    @Override
-    public List<Ocorrencia> buscarFinalizadasAntesDe(
-        Instant limite
-    ) {
+        @Transactional(transactionManager = "mongoTransactionManager")
+        @Override
+        public List<Ocorrencia> buscarFinalizadasAntesDe(Instant limite) {
 
-        Query query = new Query(
-            criteriosFinalizadas(limite)
-        );
+            Query query = new Query(
+                criteriosFinalizadas(limite)
+            );
 
-        return mongoTemplate.find(
-            query,
-            Ocorrencia.class
-        );
-    }
-
-    // CONSOLIDAR HISTÓRICO ESTATÍSTICO
+            return mongoTemplate.find(
+                query,
+                Ocorrencia.class
+            );
+        }
 
     @Override
     @Transactional(transactionManager = "mongoTransactionManager")
@@ -113,8 +116,6 @@ public class OcorrenciaHistoricoEstatisticoImplementation implements HistoricoEs
         return true;
     }
 
-    // EXCLUIR OCORRÊNCIA DEFINITIVAMENTE
-
     @Override
     public boolean excluirOcorrencia(
         String ocorrenciaId,
@@ -133,8 +134,6 @@ public class OcorrenciaHistoricoEstatisticoImplementation implements HistoricoEs
         ).getDeletedCount() == 1;
     }
 
-    // CRITÉRIOS COMPARTILHADOS
-
     private Criteria criteriosFinalizadas(
         Instant limite
     ) {
@@ -144,5 +143,8 @@ public class OcorrenciaHistoricoEstatisticoImplementation implements HistoricoEs
             .and("dataUltimaAtualizacao")
             .lt(limite);
     }
-    }
+
+
+
+ }
 
