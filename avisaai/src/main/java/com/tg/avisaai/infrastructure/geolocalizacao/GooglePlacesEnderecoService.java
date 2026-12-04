@@ -20,16 +20,32 @@ import org.springframework.web.server.ResponseStatusException;
 public class GooglePlacesEnderecoService {
     private final RestClient client;
 
-    public GooglePlacesEnderecoService(@Value("${google.places.api-key}") String apiKey) {
-        var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder()
-            .connectTimeout(Duration.ofSeconds(5)).build());
-        factory.setReadTimeout(Duration.ofSeconds(10));
-        this.client = RestClient.builder()
-            .baseUrl("https://places.googleapis.com/v1")
-            .requestFactory(factory)
-            .defaultHeader("X-Goog-Api-Key", apiKey)
-            .build();
-    }
+public GooglePlacesEnderecoService(
+        @Value("${google.places.api-key}") String apiKey) {
+
+    System.out.println("========== GOOGLE PLACES ==========");
+    System.out.println("Chave presente: " + !apiKey.isBlank());
+    System.out.println("Tamanho da chave: " + apiKey.length());
+    System.out.println("Últimos caracteres: " +
+        (apiKey.length() >= 6
+            ? apiKey.substring(apiKey.length() - 6)
+            : "Chave inválida"));
+    System.out.println("===================================");
+
+    var factory = new JdkClientHttpRequestFactory(
+        HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(5))
+            .build()
+    );
+
+    factory.setReadTimeout(Duration.ofSeconds(10));
+
+    this.client = RestClient.builder()
+        .baseUrl("https://places.googleapis.com/v1")
+        .requestFactory(factory)
+        .defaultHeader("X-Goog-Api-Key", apiKey)
+        .build();
+}
 
     public record Sugestao(String placeId, String texto, String principal, String secundario) {}
     public record AutocompleteResponse(String sessao, List<Sugestao> sugestoes) {}

@@ -42,9 +42,7 @@ public class SecurityConfig {
                 .requestMatchers("/auth/login", "/auth/esqueci-a-senha", "/auth/redefinir-senha", "/auth/refresh", "/usuario/cadastrar", "/usuario/reenviar-codigo", "/codigo/validar", "/codigo/").permitAll()
                 .requestMatchers("/v3/api-docs/**",
                 "/swagger-ui/**",
-                "/swagger-ui.html",
-                "/notificacoes/**").permitAll()
-                .requestMatchers("/redefinir-senha").permitAll()
+                "/swagger-ui.html").permitAll()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
