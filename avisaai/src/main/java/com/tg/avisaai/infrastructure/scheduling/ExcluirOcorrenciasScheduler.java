@@ -36,22 +36,15 @@ public class ExcluirOcorrenciasScheduler {
         cron = "${avisaai.exclusao.cron:-}",
         zone = "America/Sao_Paulo"
     )
+    @Scheduled(
+        cron = "${avisaai.exclusao.cron-adicional:-}",
+        zone = "America/Sao_Paulo"
+    )
+    @Scheduled(
+        cron = "${avisaai.exclusao.cron-noturno:-}",
+        zone = "America/Sao_Paulo"
+    )
     public void executar() {
-
-        // LIMITAR A EXECUÇÃO À DATA DE TESTE,
-        // QUANDO CONFIGURADA
-
-        if (!dataTeste.isBlank()) {
-
-            LocalDate dataConfigurada =
-                LocalDate.parse(dataTeste);
-
-            if (!LocalDate.now(ZONA)
-                .equals(dataConfigurada)) {
-
-                return;
-            }
-        }
 
         excluirOcorrenciasUseCase.executar();
     }
