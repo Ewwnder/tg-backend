@@ -67,7 +67,7 @@ public class AtualizarUsuarioUseCase {
             novoEmail = new Email(emailParaVerificar);
 
             emailAlterado = !novoEmail.equals(usuario.getEmail());
-
+                
             if (emailAlterado) {
 
                 if (usuarioRepository.existePeloEmail(novoEmail)) {

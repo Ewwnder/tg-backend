@@ -175,65 +175,71 @@ public class ValidarCodigoService {
     // =====================================================
     // GERAR CÓDIGO DE VERIFICAÇÃO
     // =====================================================
+public void gerarCodigoVerificacao(String email) {
 
-    public void gerarCodigoVerificacao(String email) {
+    String emailNormalizado = normalizarEmail(email);
 
-        String emailNormalizado = normalizarEmail(email);
+    Email emailVO = new Email(emailNormalizado);
 
-        Email emailVO = new Email(emailNormalizado);
+    // BUSCAR PELO E-MAIL PROVISÓRIO
+    Usuario usuarioProvisorio = usuarioRepository
+        .buscarPeloEmailProvisorio(emailVO);
 
-        Usuario usuarioProvisorio = usuarioRepository
-            .buscarPeloEmailProvisorio(emailVO);
+    Usuario usuarioDefinitivo = null;
 
-        Usuario usuarioDefinitivo = usuarioRepository
+    // SOMENTE BUSCAR PELO E-MAIL DEFINITIVO SE EXISTIR
+    if (usuarioRepository.existePeloEmail(emailVO)) {
+
+        usuarioDefinitivo = usuarioRepository
             .buscarPeloEmail(emailVO);
+    }
 
-        if (usuarioProvisorio != null &&
-            usuarioDefinitivo != null &&
-            !usuarioProvisorio.getId()
-                .equals(usuarioDefinitivo.getId())) {
+    // VERIFICAR CONFLITO ENTRE USUÁRIOS
+    if (usuarioProvisorio != null &&
+        usuarioDefinitivo != null &&
+        !usuarioProvisorio.getId()
+            .equals(usuarioDefinitivo.getId())) {
 
-            throw new BusinessException(
-                "Já existe usuário com esse e-mail."
-            );
-        }
-
-        Usuario usuario = usuarioProvisorio != null
-            ? usuarioProvisorio
-            : usuarioDefinitivo;
-
-        if (usuario == null) {
-            throw new NotFoundException(
-                "Usuário não encontrado."
-            );
-        }
-
-        String codigo = gerarCodigo();
-
-        // INVALIDAR CÓDIGOS ANTERIORES
-
-        codigoRepositoryMongo.deleteAllByEmail(
-            emailNormalizado
-        );
-
-        // SALVAR NOVO CÓDIGO
-
-        CodigoVerificacao codigoVerificacao =
-            new CodigoVerificacao(
-                emailNormalizado,
-                codigo
-            );
-
-        codigoRepositoryMongo.save(codigoVerificacao);
-
-        // ENVIAR E-MAIL
-
-        mailSenderImplementation.enviarCodigoVerificacao(
-            emailNormalizado,
-            usuario.getNome(),
-            codigo
+        throw new BusinessException(
+            "Já existe usuário com esse e-mail."
         );
     }
+
+    // IDENTIFICAR O USUÁRIO
+    Usuario usuario = usuarioProvisorio != null
+        ? usuarioProvisorio
+        : usuarioDefinitivo;
+
+    if (usuario == null) {
+        throw new NotFoundException(
+            "Usuário não encontrado."
+        );
+    }
+
+    // GERAR CÓDIGO
+    String codigo = gerarCodigo();
+
+    // INVALIDAR CÓDIGOS ANTERIORES
+    codigoRepositoryMongo.deleteAllByEmail(
+        emailNormalizado
+    );
+
+    // SALVAR NOVO CÓDIGO
+    CodigoVerificacao codigoVerificacao =
+        new CodigoVerificacao(
+            emailNormalizado,
+            codigo
+        );
+
+    codigoRepositoryMongo.save(codigoVerificacao);
+
+    // ENVIAR E-MAIL
+    mailSenderImplementation.enviarCodigoVerificacao(
+        emailNormalizado,
+        usuario.getNome(),
+        codigo
+    );
+}
 
     // =====================================================
     // GERAR CÓDIGO ALEATÓRIO
