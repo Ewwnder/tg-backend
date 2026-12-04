@@ -151,14 +151,35 @@ public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatistico
 
     // CRITÉRIOS COMPARTILHADOS
 
-    private Criteria criteriosFinalizadas(
-        Instant limite
-    ) {
+    private Criteria criteriosFinalizadas(Instant limite) {
 
-        return Criteria.where("statusOcorrencia")
-            .in("CONCLUIDO", "ARQUIVADO")
-            .and("dataUltimaAtualizacao")
-            .lt(limite);
-    }
+    return Criteria.where("statusOcorrencia")
+        .in(
+            StatusOcorrencia.CONCLUIDO,
+            StatusOcorrencia.ARQUIVADO
+        )
+        .and("historicoOcorrencias")
+        .elemMatch(
+            Criteria.where("status")
+                .in(
+                    StatusOcorrencia.CONCLUIDO,
+                    StatusOcorrencia.ARQUIVADO
+                )
+                .and("dataEnvio")
+                .lte(limite)
+        )
+        .norOperator(
+            Criteria.where("historicoOcorrencias")
+                .elemMatch(
+                    Criteria.where("status")
+                        .in(
+                            StatusOcorrencia.CONCLUIDO,
+                            StatusOcorrencia.ARQUIVADO
+                        )
+                        .and("dataEnvio")
+                        .gt(limite)
+                )
+        );
+}
   
 }
