@@ -28,7 +28,7 @@ public interface UsuarioRepositoryMongo extends MongoRepository<Usuario, String>
 
 
     @Query(value="{'emailProvisorio.value': ?0}")
-    Optional<Usuario> findByEmailProvisorio(Email email);
+    Optional<Usuario> findByEmailProvisorio(String email);
 
     @Query (value="{'role': ?0}")
     public List<Usuario> findAllByRole(Role admin);

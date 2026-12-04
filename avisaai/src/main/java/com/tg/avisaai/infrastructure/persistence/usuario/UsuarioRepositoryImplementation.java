@@ -69,7 +69,7 @@ public class UsuarioRepositoryImplementation implements UsuarioRepository{
 
     @Override
     public Usuario buscarPeloEmailProvisorio(Email email) {
-      return repoMongo.findByEmailProvisorio(email).orElse(null);
+      return repoMongo.findByEmailProvisorio(email.getValue()).orElse(null);
     }
 
 
