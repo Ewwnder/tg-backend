@@ -10,6 +10,7 @@ import java.util.Map;
 
 import org.springframework.stereotype.Component;
 
+import com.tg.avisaai.application.exceptions.ExternalResourceException;
 import com.tg.avisaai.model.Relatorio.automatico.DadosRelatorioAutomatico;
 import com.tg.avisaai.model.Relatorio.automatico.RelatorioAutomaticoPDFGerador;
 import com.tg.avisaai.model.Relatorio.manual.DadosRelatorio;
@@ -54,7 +55,7 @@ public byte[] gerar(DadosRelatorio dados) {
     try (InputStream arquivo = getClass().getResourceAsStream(caminho)) {
 
         if (arquivo == null) {
-            throw new IllegalStateException(
+            throw new ExternalResourceException(
                     "Template não encontrado: " + caminho
             );
         }
@@ -106,7 +107,7 @@ public byte[] gerar(DadosRelatorio dados) {
         byte[] pdf = JasperExportManager.exportReportToPdf(jasperPrint);
 
         if (pdf == null || pdf.length == 0) {
-            throw new IllegalStateException(
+            throw new ExternalResourceException(
                     "O JasperReports não gerou o conteúdo do PDF."
             );
         }
@@ -131,14 +132,14 @@ public byte[] gerar(DadosRelatorio dados) {
 
         e.printStackTrace();
 
-        throw new RuntimeException(
-                "Erro ao gerar o relatório PDF.", e
+        throw new ExternalResourceException(
+                "Erro ao gerar o relatório PDF."
         );
 
     } catch (java.io.IOException e) {
 
-        throw new RuntimeException(
-                "Erro ao carregar o modelo do relatório.", e
+        throw new ExternalResourceException(
+                "Erro ao carregar o modelo do relatório."
         );
     }
 }
@@ -148,7 +149,7 @@ public byte[] gerar(DadosRelatorio dados) {
     private synchronized JasperReport template() throws Exception {
         if (compilado == null) {
             try (InputStream in = getClass().getResourceAsStream("/relatorios/relatorio-automatico.jrxml")) {
-                if (in == null) throw new IllegalStateException("Template relatorio-automatico.jrxml não encontrado");
+                if (in == null) throw new ExternalResourceException("Template relatorio-automatico.jrxml não encontrado");
                 compilado = JasperCompileManager.compileReport(in);
             }
         }
@@ -171,10 +172,10 @@ public byte[] gerar(DadosRelatorio dados) {
             for (var linha : d.linhas()) linhas.add(Map.of("secao", linha.secao(), "grupo", linha.grupo(), "titulo", linha.titulo(), "texto", linha.texto()));
             JasperPrint print = JasperFillManager.fillReport(template(), p, new JRMapCollectionDataSource(linhas));
             byte[] pdf = JasperExportManager.exportReportToPdf(print);
-            if (pdf == null || pdf.length == 0) throw new IllegalStateException("PDF vazio");
+            if (pdf == null || pdf.length == 0) throw new ExternalResourceException("PDF vazio");
             return pdf;
         } catch (Exception e) {
-            throw new IllegalStateException("Falha ao gerar relatório automático do AvisaAí", e);
+            throw new ExternalResourceException("Falha ao gerar relatório automático do AvisaAí");
         }
     }
 

@@ -19,6 +19,9 @@ import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Repository;
 
+import com.tg.avisaai.application.exceptions.NotFoundException;
+import com.tg.avisaai.application.exceptions.RequisicaoInvalidaException;
+
 import com.tg.avisaai.infrastructure.security.SecurityUtils;
 import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
 import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
@@ -87,7 +90,7 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
 
     @Override
     public Ocorrencia buscarPorId(String id) {
-        return ocorrenciaRepository.findById(id).orElseThrow(() -> new RuntimeException("Nao achou"));
+        return ocorrenciaRepository.findById(id).orElseThrow(() -> new NotFoundException("Ocorrência com id informado não existe"));
     }
 
     @Override
@@ -199,7 +202,7 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
     public List<Ocorrencia> buscarOcorrenciasFinalizadasNoPeriodo(StatusOcorrencia status, Instant dataInicial,
             Instant dataFinal) {
         if (status != StatusOcorrencia.CONCLUIDO && status != StatusOcorrencia.ARQUIVADO) {
-                throw new IllegalArgumentException("Status informado não é um status final.");
+                throw new RequisicaoInvalidaException("Status informado não é um status final.");
         }
 
         Query query = new Query();

@@ -12,7 +12,7 @@ import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
 import com.tg.avisaai.model.Ocorrencia.historico.AgrupamentoHistorico;
 import com.tg.avisaai.model.Ocorrencia.historico.HistoricoEstatistico;
 import com.tg.avisaai.model.Ocorrencia.historico.HistoricoEstatisticoRepository;
-
+import com.tg.avisaai.application.exceptions.*;
 public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatisticoRepository {
 
      private final MongoTemplate mongoTemplate;
@@ -41,7 +41,7 @@ public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatistico
     ) {
 
         if (agrupamento.quantidade() != 1) {
-            throw new IllegalArgumentException(
+            throw new ExternalResourceException(
                 "A consolidação deve ocorrer individualmente."
             );
         }
@@ -52,7 +52,7 @@ public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatistico
         if (statusFinal != StatusOcorrencia.CONCLUIDO
                 && statusFinal != StatusOcorrencia.ARQUIVADO) {
 
-            throw new IllegalArgumentException(
+            throw new BusinessException(
                 "A ocorrência precisa estar finalizada."
             );
         }
@@ -84,7 +84,7 @@ public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatistico
             );
 
             if (ocorrencia == null) {
-                throw new IllegalStateException(
+                throw new NotFoundException(
                     "Ocorrência não encontrada: " + ocorrenciaId
                 );
             }
@@ -93,7 +93,7 @@ public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatistico
                 return false;
             }
 
-            throw new IllegalStateException(
+            throw new ExternalResourceException(
                 "Não foi possível consolidar a ocorrência: "
                     + ocorrenciaId
             );

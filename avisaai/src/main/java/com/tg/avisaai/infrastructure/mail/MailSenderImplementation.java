@@ -92,7 +92,7 @@ public class MailSenderImplementation {
 
 
         if (pdf == null || pdf.length == 0) {
-            throw new IllegalArgumentException(
+            throw new EmailSendingException(
                     "Não é possível enviar o relatório: PDF vazio ou nulo."
             );
         }

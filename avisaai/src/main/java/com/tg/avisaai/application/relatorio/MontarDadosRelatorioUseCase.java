@@ -17,6 +17,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.application.exceptions.RequisicaoInvalidaException;
 import com.tg.avisaai.model.Categoria.Categoria;
 import com.tg.avisaai.model.Categoria.CategoriaRepository;
 import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
@@ -31,6 +32,7 @@ import com.tg.avisaai.model.Relatorio.manual.ListagemOcorrenciasCriticas;
 import com.tg.avisaai.model.Relatorio.manual.OcorrenciaRelatorio;
 import com.tg.avisaai.model.Relatorio.manual.PanoramaTemporal;
 import com.tg.avisaai.model.Relatorio.manual.ResumoRelatorio;
+import com.tg.avisaai.application.exceptions.RequisicaoInvalidaException;
 
 @Service
 public class MontarDadosRelatorioUseCase {
@@ -162,13 +164,13 @@ public class MontarDadosRelatorioUseCase {
         LocalDate dataFinal
     ) {
         if (dataInicial == null || dataFinal == null) {
-            throw new IllegalArgumentException(
+            throw new RequisicaoInvalidaException(
                 "As datas inicial e final são obrigatórias."
             );
         }
 
         if (dataFinal.isBefore(dataInicial)) {
-            throw new IllegalArgumentException(
+            throw new RequisicaoInvalidaException(
                 "A data final não pode ser anterior à data inicial."
             );
         }

@@ -60,6 +60,8 @@ public class BuscarCategoriasAdminUseCase {
             categoria.getId(),
             categoria.getNome(),
             categoria.getDescricao(),
+            categoria.getDataCadastro(),
+            categoria.getDataUltimaAtualizacao(),
             categoria.isAtiva()
         );
     }

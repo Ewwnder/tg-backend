@@ -16,7 +16,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.server.ResponseStatusException;
-
+import com.tg.avisaai.application.exceptions.ExternalResourceException;
 @Service
 public class GeoapifyEnderecoService {
     private static final Logger logger = LoggerFactory.getLogger(GeoapifyEnderecoService.class);
@@ -24,7 +24,7 @@ public class GeoapifyEnderecoService {
     private final String apiKey;
 
     public GeoapifyEnderecoService(@Value("${geoapify.api-key}") String apiKey) {
-        if (apiKey == null || apiKey.isBlank()) throw new IllegalArgumentException("GEOAPIFY_API_KEY ausente");
+        if (apiKey == null || apiKey.isBlank()) throw new ExternalResourceException("GEOAPIFY_API_KEY ausente");
         this.apiKey = apiKey.trim();
         var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(5)).build());

@@ -2,11 +2,12 @@ package com.tg.avisaai.application.relatorio;
 
 import org.springframework.stereotype.Service;
 
+import com.tg.avisaai.application.exceptions.RequisicaoInvalidaException;
 import com.tg.avisaai.model.Relatorio.automatico.DadosRelatorioAutomatico;
 import com.tg.avisaai.model.Relatorio.automatico.RelatorioAutomaticoPDFGerador;
 import com.tg.avisaai.model.Relatorio.manual.DadosRelatorio;
 import com.tg.avisaai.model.Relatorio.manual.RelatorioPDFGerador;
-
+import com.tg.avisaai.application.exceptions.RequisicaoInvalidaException;
 @Service 
 public class MontarRelatorioPDFUseCase {
 
@@ -20,7 +21,7 @@ public class MontarRelatorioPDFUseCase {
 
     public byte[] executar(DadosRelatorio dados){
         if (dados == null) {
-            throw new IllegalArgumentException(
+            throw new RequisicaoInvalidaException(
                     "Os dados do relatório são obrigatórios."
             );
         }
@@ -30,7 +31,7 @@ public class MontarRelatorioPDFUseCase {
 
     public byte[] executar(DadosRelatorioAutomatico dados){
             if (dados == null) {
-                throw new IllegalArgumentException(
+                throw new RequisicaoInvalidaException(
                         "Os dados do relatório são obrigatórios."
                 );
             }
