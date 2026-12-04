@@ -1,547 +1,530 @@
-<?xml version='1.0' encoding='UTF-8'?>
 <?xml version="1.0" encoding="UTF-8"?>
-
-<jasperReport
-    xmlns="http://jasperreports.sourceforge.net/jasperreports"
-    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-    xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components"
-    xsi:schemaLocation="
-        http://jasperreports.sourceforge.net/jasperreports
-        http://jasperreports.sourceforge.net/xsd/jasperreport.xsd
-        http://jasperreports.sourceforge.net/jasperreports/components
-        http://jasperreports.sourceforge.net/xsd/components.xsd"
-    name="relatorio_manual"
-    pageWidth="595"
-    pageHeight="842"
-    columnWidth="515"
-    leftMargin="40"
-    rightMargin="40"
-    topMargin="35"
-    bottomMargin="35">
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 6.21.5  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="relatorio_manual" pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="35" bottomMargin="35" uuid="32370b82-be6c-40a7-8768-0cd5f5b07b2b">
 	<property name="com.jaspersoft.studio.zoom" value="1.0"/>
-  <subDataset name="PanoramaDataset">
-    <field name="periodo" class="java.lang.String"/>
-    <field name="quantidade" class="java.lang.Long"/>
-  </subDataset>
-  <subDataset name="DistribuicaoDataset">
-    <field name="rotulo" class="java.lang.String"/>
-    <field name="quantidade" class="java.lang.Long"/>
-  </subDataset>
-  <parameter name="DATA_INICIAL" class="java.lang.String"/>
-  <parameter name="DATA_FINAL" class="java.lang.String"/>
-  <parameter name="DATA_GERACAO" class="java.lang.String"/>
-  <parameter name="TOTAL_OCORRENCIAS" class="java.lang.Long"/>
-  <parameter name="PANORAMA_TEMPORAL" class="java.util.Collection"/>
-  <parameter name="FILTRO_BAIRROS" class="java.lang.String">
-    <defaultValueExpression><![CDATA["Não informado ao relatório"]]></defaultValueExpression>
-  </parameter>
-  <parameter name="FILTRO_STATUS" class="java.lang.String">
-    <defaultValueExpression><![CDATA["Não informado ao relatório"]]></defaultValueExpression>
-  </parameter>
-  <parameter name="FILTRO_CRITICIDADES" class="java.lang.String">
-    <defaultValueExpression><![CDATA["Não informado ao relatório"]]></defaultValueExpression>
-  </parameter>
-  <parameter name="SOLICITANTE" class="java.lang.String">
-    <defaultValueExpression><![CDATA["Não informado ao relatório"]]></defaultValueExpression>
-  </parameter>
-  <parameter name="DADOS_POR_STATUS" class="java.util.Collection"/>
-  <parameter name="DADOS_POR_BAIRRO" class="java.util.Collection"/>
-  <parameter name="DADOS_POR_CRITICIDADE" class="java.util.Collection"/>
-  <title>
-    <band height="105" splitType="Prevent">
-      <rectangle radius="8">
-        <reportElement x="0" y="0" width="515" height="91" mode="Opaque" backcolor="#00634F" forecolor="#00634F"/>
-        <graphicElement>
-          <pen lineWidth="0.0"/>
-        </graphicElement>
-      </rectangle>
-      <staticText>
-        <reportElement x="18" y="8" width="479" height="17" forecolor="#D5EDE4"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[AVISA AÍ  |  GESTÃO URBANA]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="18" y="26" width="479" height="30" forecolor="#FFFFFF"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="24" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Relatório de ocorrências]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="18" y="59" width="479" height="19" forecolor="#FFFFFF"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="11" isBold="false"/>
-        </textElement>
-        <text><![CDATA[Relatório manual  •  Município de Itu]]></text>
-      </staticText>
-    </band>
-  </title>
-  <pageHeader>
-    <band height="28" splitType="Stretch">
-      <staticText>
-        <reportElement x="0" y="0" width="330" height="18" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="9" isBold="true"/>
-        </textElement>
-        <text><![CDATA[ANÁLISE DE OCORRÊNCIAS  /  RELATÓRIO MANUAL]]></text>
-      </staticText>
-      <textField isBlankWhenNull="true">
-        <reportElement x="330" y="0" width="185" height="18" forecolor="#526760"/>
-        <textElement textAlignment="Right" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="9" isBold="false"/>
-        </textElement>
-        <textFieldExpression><![CDATA[$P{DATA_GERACAO}]]></textFieldExpression>
-      </textField>
-      <line>
-        <reportElement x="0" y="22" width="515" height="1" forecolor="#D9E5DF"/>
-      </line>
-    </band>
-  </pageHeader>
-  <detail>
-    <band height="88" splitType="Prevent">
-      <rectangle radius="8">
-        <reportElement x="0" y="0" width="515" height="76" mode="Opaque" backcolor="#E7F2EE" forecolor="#D9E5DF"/>
-        <graphicElement>
-          <pen lineWidth="0.7"/>
-        </graphicElement>
-      </rectangle>
-      <staticText>
-        <reportElement x="15" y="8" width="310" height="19" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[01  |  RESUMO DO RECORTE]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="15" y="30" width="300" height="30" forecolor="#16352F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="14" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Total de ocorrências encontradas]]></text>
-      </staticText>
-      <textField isBlankWhenNull="true">
-        <reportElement x="330" y="12" width="165" height="48" forecolor="#00634F"/>
-        <textElement textAlignment="Right" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="35" isBold="true"/>
-        </textElement>
-        <textFieldExpression><![CDATA[$P{TOTAL_OCORRENCIAS}]]></textFieldExpression>
-      </textField>
-    </band>
-    <band height="30" splitType="Stretch">
-      <staticText>
-        <reportElement x="0" y="0" width="515" height="25" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="15" isBold="true"/>
-        </textElement>
-        <text><![CDATA[02  |  Parâmetros da consulta]]></text>
-      </staticText>
-    </band>
-    <band height="25" splitType="Stretch">
-      <staticText>
-        <reportElement x="0" y="0" width="110" height="20" forecolor="#16352F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Período analisado]]></text>
-      </staticText>
-      <textField textAdjust="StretchHeight" isBlankWhenNull="true">
-        <reportElement x="115" y="0" width="400" height="20" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="false"/>
-        </textElement>
-        <textFieldExpression><![CDATA[$P{DATA_INICIAL} + " até " + $P{DATA_FINAL}]]></textFieldExpression>
-      </textField>
-    </band>
-    <band height="25" splitType="Stretch">
-      <staticText>
-        <reportElement x="0" y="0" width="110" height="20" forecolor="#16352F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Bairros]]></text>
-      </staticText>
-      <textField textAdjust="StretchHeight" isBlankWhenNull="true">
-        <reportElement x="115" y="0" width="400" height="20" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="false"/>
-        </textElement>
-        <textFieldExpression><![CDATA[$P{FILTRO_BAIRROS}]]></textFieldExpression>
-      </textField>
-    </band>
-    <band height="25" splitType="Stretch">
-      <staticText>
-        <reportElement x="0" y="0" width="110" height="20" forecolor="#16352F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Status]]></text>
-      </staticText>
-      <textField textAdjust="StretchHeight" isBlankWhenNull="true">
-        <reportElement x="115" y="0" width="400" height="20" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="false"/>
-        </textElement>
-        <textFieldExpression><![CDATA[$P{FILTRO_STATUS}]]></textFieldExpression>
-      </textField>
-    </band>
-    <band height="25" splitType="Stretch">
-      <staticText>
-        <reportElement x="0" y="0" width="110" height="20" forecolor="#16352F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Criticidades]]></text>
-      </staticText>
-      <textField textAdjust="StretchHeight" isBlankWhenNull="true">
-        <reportElement x="115" y="0" width="400" height="20" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="false"/>
-        </textElement>
-        <textFieldExpression><![CDATA[$P{FILTRO_CRITICIDADES}]]></textFieldExpression>
-      </textField>
-    </band>
-    <band height="25" splitType="Stretch">
-      <staticText>
-        <reportElement x="0" y="0" width="110" height="20" forecolor="#16352F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Solicitante]]></text>
-      </staticText>
-      <textField textAdjust="StretchHeight" isBlankWhenNull="true">
-        <reportElement x="115" y="0" width="400" height="20" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="false"/>
-        </textElement>
-        <textFieldExpression><![CDATA[$P{SOLICITANTE}]]></textFieldExpression>
-      </textField>
-    </band>
-    <band height="250" splitType="Prevent">
-      <printWhenExpression><![CDATA[$P{PANORAMA_TEMPORAL} != null && !$P{PANORAMA_TEMPORAL}.isEmpty()]]></printWhenExpression>
-      <staticText>
-        <reportElement x="0" y="0" width="515" height="26" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="15" isBold="true"/>
-        </textElement>
-        <text><![CDATA[03  |  Evolução temporal]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="0" y="28" width="515" height="25" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="false"/>
-        </textElement>
-        <text><![CDATA[Registros por período, conforme o agrupamento definido pelo sistema.]]></text>
-      </staticText>
-      <lineChart>
-        <chart isShowLegend="false">
-          <reportElement x="0" y="58" width="515" height="180" backcolor="#FFFFFF"/>
-          <chartTitle/>
-          <chartSubtitle/>
-          <chartLegend/>
-        </chart>
-        <categoryDataset>
-          <dataset>
-            <datasetRun subDataset="PanoramaDataset">
-              <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRMapCollectionDataSource($P{PANORAMA_TEMPORAL})]]></dataSourceExpression>
-            </datasetRun>
-          </dataset>
-          <categorySeries>
-            <seriesExpression><![CDATA["Ocorrências"]]></seriesExpression>
-            <categoryExpression><![CDATA[$F{periodo}]]></categoryExpression>
-            <valueExpression><![CDATA[$F{quantidade}]]></valueExpression>
-          </categorySeries>
-        </categoryDataset>
-        <linePlot isShowShapes="true">
-          <plot backcolor="#FFFFFF">
-            <seriesColor seriesOrder="0" color="#00634F"/>
-          </plot>
-          <categoryAxisFormat>
-            <axisFormat/>
-          </categoryAxisFormat>
-          <valueAxisFormat>
-            <axisFormat/>
-          </valueAxisFormat>
-        </linePlot>
-      </lineChart>
-    </band>
-    <band height="62" splitType="Stretch">
-      <printWhenExpression><![CDATA[$P{PANORAMA_TEMPORAL} == null || $P{PANORAMA_TEMPORAL}.isEmpty()]]></printWhenExpression>
-      <staticText>
-        <reportElement x="0" y="0" width="515" height="26" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="15" isBold="true"/>
-        </textElement>
-        <text><![CDATA[03  |  Evolução temporal]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="0" y="28" width="515" height="25" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="false"/>
-        </textElement>
-        <text><![CDATA[Sem dados temporais disponíveis para exibição.]]></text>
-      </staticText>
-    </band>
-    <band height="82" splitType="Stretch">
-      <printWhenExpression><![CDATA[$P{DADOS_POR_STATUS} != null && !$P{DADOS_POR_STATUS}.isEmpty()]]></printWhenExpression>
-      <staticText>
-        <reportElement x="0" y="0" width="515" height="26" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="15" isBold="true"/>
-        </textElement>
-        <text><![CDATA[04  |  Distribuição por status]]></text>
-      </staticText>
-      <rectangle radius="8">
-        <reportElement x="0" y="30" width="515" height="23" mode="Opaque" backcolor="#00634F" forecolor="#00634F"/>
-        <graphicElement>
-          <pen lineWidth="0.0"/>
-        </graphicElement>
-      </rectangle>
-      <staticText>
-        <reportElement x="10" y="30" width="320" height="23" forecolor="#FFFFFF"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Classificação]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="340" y="30" width="165" height="23" forecolor="#FFFFFF"/>
-        <textElement textAlignment="Right" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Ocorrências]]></text>
-      </staticText>
-      <componentElement>
-        <reportElement x="0" y="54" width="515" height="26"/>
-        <jr:list printOrder="Vertical">
-          <datasetRun subDataset="DistribuicaoDataset">
-            <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRMapCollectionDataSource($P{DADOS_POR_STATUS})]]></dataSourceExpression>
-          </datasetRun>
-          <jr:listContents height="26" width="515">
-            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
-              <reportElement x="10" y="0" width="350" height="24" forecolor="#16352F"/>
-              <textElement textAlignment="Left" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="10" isBold="false"/>
-              </textElement>
-              <textFieldExpression><![CDATA[$F{rotulo}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-              <reportElement x="365" y="0" width="140" height="24" forecolor="#00634F"/>
-              <textElement textAlignment="Right" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="11" isBold="true"/>
-              </textElement>
-              <textFieldExpression><![CDATA[$F{quantidade}]]></textFieldExpression>
-            </textField>
-            <line>
-              <reportElement x="0" y="25" width="515" height="1" forecolor="#D9E5DF"/>
-            </line>
-          </jr:listContents>
-        </jr:list>
-      </componentElement>
-    </band>
-    <band height="53" splitType="Stretch">
-      <printWhenExpression><![CDATA[$P{DADOS_POR_STATUS} != null && $P{DADOS_POR_STATUS}.isEmpty()]]></printWhenExpression>
-      <staticText>
-        <reportElement x="0" y="0" width="515" height="25" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="15" isBold="true"/>
-        </textElement>
-        <text><![CDATA[04  |  Distribuição por status]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="0" y="26" width="515" height="24" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="false"/>
-        </textElement>
-        <text><![CDATA[Nenhum registro neste agrupamento.]]></text>
-      </staticText>
-    </band>
-    <band height="82" splitType="Stretch">
-      <printWhenExpression><![CDATA[$P{DADOS_POR_BAIRRO} != null && !$P{DADOS_POR_BAIRRO}.isEmpty()]]></printWhenExpression>
-      <staticText>
-        <reportElement x="0" y="0" width="515" height="26" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="15" isBold="true"/>
-        </textElement>
-        <text><![CDATA[05  |  Distribuição por bairro]]></text>
-      </staticText>
-      <rectangle radius="8">
-        <reportElement x="0" y="30" width="515" height="23" mode="Opaque" backcolor="#00634F" forecolor="#00634F"/>
-        <graphicElement>
-          <pen lineWidth="0.0"/>
-        </graphicElement>
-      </rectangle>
-      <staticText>
-        <reportElement x="10" y="30" width="320" height="23" forecolor="#FFFFFF"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Classificação]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="340" y="30" width="165" height="23" forecolor="#FFFFFF"/>
-        <textElement textAlignment="Right" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Ocorrências]]></text>
-      </staticText>
-      <componentElement>
-        <reportElement x="0" y="54" width="515" height="26"/>
-        <jr:list printOrder="Vertical">
-          <datasetRun subDataset="DistribuicaoDataset">
-            <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRMapCollectionDataSource($P{DADOS_POR_BAIRRO})]]></dataSourceExpression>
-          </datasetRun>
-          <jr:listContents height="26" width="515">
-            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
-              <reportElement x="10" y="0" width="350" height="24" forecolor="#16352F"/>
-              <textElement textAlignment="Left" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="10" isBold="false"/>
-              </textElement>
-              <textFieldExpression><![CDATA[$F{rotulo}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-              <reportElement x="365" y="0" width="140" height="24" forecolor="#00634F"/>
-              <textElement textAlignment="Right" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="11" isBold="true"/>
-              </textElement>
-              <textFieldExpression><![CDATA[$F{quantidade}]]></textFieldExpression>
-            </textField>
-            <line>
-              <reportElement x="0" y="25" width="515" height="1" forecolor="#D9E5DF"/>
-            </line>
-          </jr:listContents>
-        </jr:list>
-      </componentElement>
-    </band>
-    <band height="53" splitType="Stretch">
-      <printWhenExpression><![CDATA[$P{DADOS_POR_BAIRRO} != null && $P{DADOS_POR_BAIRRO}.isEmpty()]]></printWhenExpression>
-      <staticText>
-        <reportElement x="0" y="0" width="515" height="25" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="15" isBold="true"/>
-        </textElement>
-        <text><![CDATA[05  |  Distribuição por bairro]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="0" y="26" width="515" height="24" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="false"/>
-        </textElement>
-        <text><![CDATA[Nenhum registro neste agrupamento.]]></text>
-      </staticText>
-    </band>
-    <band height="82" splitType="Stretch">
-      <printWhenExpression><![CDATA[$P{DADOS_POR_CRITICIDADE} != null && !$P{DADOS_POR_CRITICIDADE}.isEmpty()]]></printWhenExpression>
-      <staticText>
-        <reportElement x="0" y="0" width="515" height="26" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="15" isBold="true"/>
-        </textElement>
-        <text><![CDATA[06  |  Distribuição por criticidade]]></text>
-      </staticText>
-      <rectangle radius="8">
-        <reportElement x="0" y="30" width="515" height="23" mode="Opaque" backcolor="#00634F" forecolor="#00634F"/>
-        <graphicElement>
-          <pen lineWidth="0.0"/>
-        </graphicElement>
-      </rectangle>
-      <staticText>
-        <reportElement x="10" y="30" width="320" height="23" forecolor="#FFFFFF"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Classificação]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="340" y="30" width="165" height="23" forecolor="#FFFFFF"/>
-        <textElement textAlignment="Right" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="true"/>
-        </textElement>
-        <text><![CDATA[Ocorrências]]></text>
-      </staticText>
-      <componentElement>
-        <reportElement x="0" y="54" width="515" height="26"/>
-        <jr:list printOrder="Vertical">
-          <datasetRun subDataset="DistribuicaoDataset">
-            <dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRMapCollectionDataSource($P{DADOS_POR_CRITICIDADE})]]></dataSourceExpression>
-          </datasetRun>
-          <jr:listContents height="26" width="515">
-            <textField textAdjust="StretchHeight" isBlankWhenNull="true">
-              <reportElement x="10" y="0" width="350" height="24" forecolor="#16352F"/>
-              <textElement textAlignment="Left" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="10" isBold="false"/>
-              </textElement>
-              <textFieldExpression><![CDATA[$F{rotulo}]]></textFieldExpression>
-            </textField>
-            <textField isBlankWhenNull="true">
-              <reportElement x="365" y="0" width="140" height="24" forecolor="#00634F"/>
-              <textElement textAlignment="Right" verticalAlignment="Middle">
-                <font fontName="SansSerif" size="11" isBold="true"/>
-              </textElement>
-              <textFieldExpression><![CDATA[$F{quantidade}]]></textFieldExpression>
-            </textField>
-            <line>
-              <reportElement x="0" y="25" width="515" height="1" forecolor="#D9E5DF"/>
-            </line>
-          </jr:listContents>
-        </jr:list>
-      </componentElement>
-    </band>
-    <band height="53" splitType="Stretch">
-      <printWhenExpression><![CDATA[$P{DADOS_POR_CRITICIDADE} != null && $P{DADOS_POR_CRITICIDADE}.isEmpty()]]></printWhenExpression>
-      <staticText>
-        <reportElement x="0" y="0" width="515" height="25" forecolor="#00634F"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="15" isBold="true"/>
-        </textElement>
-        <text><![CDATA[06  |  Distribuição por criticidade]]></text>
-      </staticText>
-      <staticText>
-        <reportElement x="0" y="26" width="515" height="24" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="10" isBold="false"/>
-        </textElement>
-        <text><![CDATA[Nenhum registro neste agrupamento.]]></text>
-      </staticText>
-    </band>
-    <band height="48" splitType="Stretch">
-      <printWhenExpression><![CDATA[$P{DADOS_POR_STATUS} == null || $P{DADOS_POR_BAIRRO} == null || $P{DADOS_POR_CRITICIDADE} == null]]></printWhenExpression>
-      <staticText>
-        <reportElement x="0" y="0" width="515" height="44" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="9" isBold="false"/>
-        </textElement>
-        <text><![CDATA[Nota: agrupamentos não enviados pelo sistema não são exibidos. Os filtros não representam, por si só, uma contagem por bairro, status ou criticidade.]]></text>
-      </staticText>
-    </band>
-  </detail>
-  <pageFooter>
-    <band height="31" splitType="Stretch">
-      <line>
-        <reportElement x="0" y="0" width="515" height="1" forecolor="#D9E5DF"/>
-      </line>
-      <staticText>
-        <reportElement x="0" y="6" width="380" height="18" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="8" isBold="false"/>
-        </textElement>
-        <text><![CDATA[AvisaAí  •  Sistema de acompanhamento de ocorrências urbanas]]></text>
-      </staticText>
-      <textField isBlankWhenNull="true">
-        <reportElement x="380" y="6" width="100" height="18" forecolor="#526760"/>
-        <textElement textAlignment="Right" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="8" isBold="false"/>
-        </textElement>
-        <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " /"]]></textFieldExpression>
-      </textField>
-      <textField isBlankWhenNull="true" evaluationTime="Report">
-        <reportElement x="482" y="6" width="33" height="18" forecolor="#526760"/>
-        <textElement textAlignment="Left" verticalAlignment="Middle">
-          <font fontName="SansSerif" size="8" isBold="false"/>
-        </textElement>
-        <textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
-      </textField>
-    </band>
-  </pageFooter>
+	<subDataset name="PanoramaDataset" uuid="11e64047-e9d1-49e5-a158-d6bfada7fa73">
+		<field name="periodo" class="java.lang.String"/>
+		<field name="quantidade" class="java.lang.Long"/>
+	</subDataset>
+	<subDataset name="DistribuicaoDataset" uuid="1555ad41-26f3-4eca-9079-5ce0e69848f5">
+		<field name="rotulo" class="java.lang.String"/>
+		<field name="quantidade" class="java.lang.Long"/>
+	</subDataset>
+	<parameter name="DATA_INICIAL" class="java.lang.String"/>
+	<parameter name="DATA_FINAL" class="java.lang.String"/>
+	<parameter name="DATA_GERACAO" class="java.lang.String"/>
+	<parameter name="TOTAL_OCORRENCIAS" class="java.lang.Long"/>
+	<parameter name="PANORAMA_TEMPORAL" class="java.util.Collection"/>
+	<parameter name="FILTRO_BAIRROS" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Não informado ao relatório"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FILTRO_STATUS" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Não informado ao relatório"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="FILTRO_CRITICIDADES" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Não informado ao relatório"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="SOLICITANTE" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Não informado ao relatório"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="DADOS_POR_STATUS" class="java.util.Collection"/>
+	<parameter name="DADOS_POR_BAIRRO" class="java.util.Collection"/>
+	<parameter name="DADOS_POR_CRITICIDADE" class="java.util.Collection"/>
+	<title>
+		<band height="105" splitType="Prevent">
+			<rectangle radius="8">
+				<reportElement mode="Opaque" x="0" y="0" width="515" height="91" forecolor="#00634F" backcolor="#00634F" uuid="9aa55eeb-1908-48bf-9569-11ef8c2ddfa2"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="18" y="8" width="479" height="17" forecolor="#D5EDE4" uuid="50e66933-4f14-4277-ac05-780dd6e3143c"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[AVISA AÍ  |  GESTÃO URBANA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="18" y="26" width="479" height="30" forecolor="#FFFFFF" uuid="064e4ec7-9f9e-4dec-9083-af7710490e4c"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="24" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Relatório de ocorrências]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="18" y="59" width="479" height="19" forecolor="#FFFFFF" uuid="bad6c62d-5dac-48e5-899b-2fb82b053e5c"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="11" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Relatório manual  •  Município de Itu]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="28" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="330" height="18" forecolor="#00634F" uuid="ec00a438-6c18-43ca-819f-ad699a6c4a93"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ANÁLISE DE OCORRÊNCIAS  /  RELATÓRIO MANUAL]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="330" y="0" width="185" height="18" forecolor="#526760" uuid="e9397d47-765c-4a45-9525-9b674b56976f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{DATA_GERACAO}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="22" width="515" height="1" forecolor="#D9E5DF" uuid="91e93b6a-b414-4114-a03f-d67eb575569f"/>
+			</line>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="88" splitType="Prevent">
+			<rectangle radius="8">
+				<reportElement mode="Opaque" x="0" y="0" width="515" height="76" forecolor="#D9E5DF" backcolor="#E7F2EE" uuid="690d7106-b3d3-4791-8fbc-de37022c340e"/>
+				<graphicElement>
+					<pen lineWidth="0.7"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="15" y="8" width="310" height="19" forecolor="#00634F" uuid="d28cad4c-6583-4cf0-a792-22fa7d9d23d2"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[01  |  RESUMO DO RECORTE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="15" y="30" width="300" height="30" forecolor="#16352F" uuid="40c579fa-cecf-4996-939b-78a795267e80"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total de ocorrências encontradas]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="330" y="12" width="165" height="48" forecolor="#00634F" uuid="3be9b449-142e-4a7b-b746-b2a7e6edff12"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="35" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{TOTAL_OCORRENCIAS}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="30" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="25" forecolor="#00634F" uuid="d7beb1d0-d2c4-4658-afe2-1a1ce16b6af2"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[02  |  Parâmetros da consulta]]></text>
+			</staticText>
+		</band>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="110" height="20" forecolor="#16352F" uuid="33ef3110-75e1-47f4-a809-e174e21a0d29"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Período analisado]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="115" y="0" width="400" height="20" forecolor="#526760" uuid="2757ea69-5fae-4535-8796-86b4d4a448e5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{DATA_INICIAL} + " até " + $P{DATA_FINAL}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="110" height="20" forecolor="#16352F" uuid="b8adcfa8-30df-4a5a-9485-8925c8b63fd7"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Bairros]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="115" y="0" width="400" height="20" forecolor="#526760" uuid="47bc3069-439d-40c4-8f21-0e1b4819fb4e"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{FILTRO_BAIRROS}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="110" height="20" forecolor="#16352F" uuid="7764d2bd-48d0-42fc-9b91-94b644df67d3"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="115" y="0" width="400" height="20" forecolor="#526760" uuid="f4f03117-789f-4e24-a0b9-5718856ba10b"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{FILTRO_STATUS}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="110" height="20" forecolor="#16352F" uuid="64327206-127c-4991-8476-136612689add"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Criticidades]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="115" y="0" width="400" height="20" forecolor="#526760" uuid="deebd949-3585-4997-9379-023d32faa72a"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{FILTRO_CRITICIDADES}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="25" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="110" height="20" forecolor="#16352F" uuid="df20e5c7-7ad5-429e-a514-4f388a1e0a05"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Solicitante]]></text>
+			</staticText>
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+				<reportElement x="115" y="0" width="400" height="20" forecolor="#526760" uuid="2f5ea2ec-a4e5-434e-9238-9acf7f89f107"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{SOLICITANTE}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="250" splitType="Prevent">
+			<printWhenExpression><![CDATA[$P{PANORAMA_TEMPORAL} != null && !$P{PANORAMA_TEMPORAL}.isEmpty()]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="26" forecolor="#00634F" uuid="5f2cdb52-e09f-4a0d-aec4-4c06d6a243e1"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[03  |  Evolução temporal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="28" width="515" height="25" forecolor="#526760" uuid="8f611dfb-c047-4a62-9059-730172ba5328"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Registros por período, conforme o agrupamento definido pelo sistema.]]></text>
+			</staticText>
+			<lineChart>
+				<chart isShowLegend="false">
+					<reportElement x="0" y="58" width="515" height="180" backcolor="#FFFFFF" uuid="4d1a08a6-ff43-40e6-9c03-310b79ff2108"/>
+					<chartTitle/>
+					<chartSubtitle/>
+					<chartLegend/>
+				</chart>
+				<categoryDataset>
+					<dataset>
+						<datasetRun subDataset="PanoramaDataset" uuid="2ad964f2-c2b9-496c-9ed2-d6e91bbecac0">
+							<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRMapCollectionDataSource($P{PANORAMA_TEMPORAL})]]></dataSourceExpression>
+						</datasetRun>
+					</dataset>
+					<categorySeries>
+						<seriesExpression><![CDATA["Ocorrências"]]></seriesExpression>
+						<categoryExpression><![CDATA[$F{periodo}]]></categoryExpression>
+						<valueExpression><![CDATA[$F{quantidade}]]></valueExpression>
+					</categorySeries>
+				</categoryDataset>
+				<linePlot isShowShapes="true">
+					<plot backcolor="#FFFFFF">
+						<seriesColor seriesOrder="0" color="#00634F"/>
+					</plot>
+					<categoryAxisFormat>
+						<axisFormat/>
+					</categoryAxisFormat>
+					<valueAxisFormat>
+						<axisFormat/>
+					</valueAxisFormat>
+				</linePlot>
+			</lineChart>
+		</band>
+		<band height="62" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{PANORAMA_TEMPORAL} == null || $P{PANORAMA_TEMPORAL}.isEmpty()]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="26" forecolor="#00634F" uuid="d2c292c2-1a0c-4295-a9bd-9b6626894875"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[03  |  Evolução temporal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="28" width="515" height="25" forecolor="#526760" uuid="91532ad2-7fe2-4efc-bbf7-cd3809ea7bac"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Sem dados temporais disponíveis para exibição.]]></text>
+			</staticText>
+		</band>
+		<band height="82" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{DADOS_POR_STATUS} != null && !$P{DADOS_POR_STATUS}.isEmpty()]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="26" forecolor="#00634F" uuid="a0d5e635-088a-4a82-8ca2-e53a34a470f0"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[04  |  Distribuição por status]]></text>
+			</staticText>
+			<rectangle radius="8">
+				<reportElement mode="Opaque" x="0" y="30" width="515" height="23" forecolor="#00634F" backcolor="#00634F" uuid="98304789-cc7c-4866-bd2b-5dc820d817a4"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="10" y="30" width="320" height="23" forecolor="#FFFFFF" uuid="05e7e783-af86-421e-8893-0d7b72fccae1"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Classificação]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="340" y="30" width="165" height="23" forecolor="#FFFFFF" uuid="941e996c-e06e-4353-80be-df0c23465836"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ocorrências]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement x="0" y="54" width="515" height="26" uuid="f4757d1b-04f2-4b6d-88f0-a4e5cbc9a3b7"/>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="DistribuicaoDataset" uuid="155135b5-7f4a-4166-846c-23312d5a316d">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRMapCollectionDataSource($P{DADOS_POR_STATUS})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="26" width="515">
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement x="10" y="0" width="350" height="24" forecolor="#16352F" uuid="85dc1cae-a724-465b-b6c7-cc14eb0f73e2"/>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="SansSerif" size="10" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{rotulo}]]></textFieldExpression>
+						</textField>
+						<textField isBlankWhenNull="true">
+							<reportElement x="365" y="0" width="140" height="24" forecolor="#00634F" uuid="a271a12f-5a91-435a-9248-f7a85ebca6ba"/>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="SansSerif" size="11" isBold="true"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{quantidade}]]></textFieldExpression>
+						</textField>
+						<line>
+							<reportElement x="0" y="25" width="515" height="1" forecolor="#D9E5DF" uuid="2f08b9b8-92d3-4b1c-a9b7-732f000c6d17"/>
+						</line>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+		</band>
+		<band height="53" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{DADOS_POR_STATUS} != null && $P{DADOS_POR_STATUS}.isEmpty()]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="25" forecolor="#00634F" uuid="770d72ec-aadd-4226-9bf5-f79bbc1a65a6"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[04  |  Distribuição por status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="26" width="515" height="24" forecolor="#526760" uuid="4125ef4e-a47e-4f6d-a8aa-c3d1d9a8ae9f"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nenhum registro neste agrupamento.]]></text>
+			</staticText>
+		</band>
+		<band height="82" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{DADOS_POR_BAIRRO} != null && !$P{DADOS_POR_BAIRRO}.isEmpty()]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="26" forecolor="#00634F" uuid="3b69853c-c53f-4821-90cb-9bf0e6376317"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[05  |  Distribuição por bairro]]></text>
+			</staticText>
+			<rectangle radius="8">
+				<reportElement mode="Opaque" x="0" y="30" width="515" height="23" forecolor="#00634F" backcolor="#00634F" uuid="e19451dd-ef26-4527-924f-1915b4be039c"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="10" y="30" width="320" height="23" forecolor="#FFFFFF" uuid="28bbbaf3-8e0a-41fe-bc81-2bd5cefa1876"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Classificação]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="340" y="30" width="165" height="23" forecolor="#FFFFFF" uuid="23565acd-9fe8-4727-aa44-876adafc3b6a"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ocorrências]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement x="0" y="54" width="515" height="26" uuid="d15aa59e-3c7a-4b9c-9413-0941a0d17b37"/>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="DistribuicaoDataset" uuid="38accefb-c5fa-4b38-8e43-424e2721d0a9">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRMapCollectionDataSource($P{DADOS_POR_BAIRRO})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="26" width="515">
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement x="10" y="0" width="350" height="24" forecolor="#16352F" uuid="78e5fe52-906c-42d2-8727-49e4f8e0c531"/>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="SansSerif" size="10" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{rotulo}]]></textFieldExpression>
+						</textField>
+						<textField isBlankWhenNull="true">
+							<reportElement x="365" y="0" width="140" height="24" forecolor="#00634F" uuid="e7abf30d-5a7c-4de6-92a3-6be4a4396722"/>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="SansSerif" size="11" isBold="true"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{quantidade}]]></textFieldExpression>
+						</textField>
+						<line>
+							<reportElement x="0" y="25" width="515" height="1" forecolor="#D9E5DF" uuid="aa5eca76-c130-4d59-ab52-a277dd194348"/>
+						</line>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+		</band>
+		<band height="53" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{DADOS_POR_BAIRRO} != null && $P{DADOS_POR_BAIRRO}.isEmpty()]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="25" forecolor="#00634F" uuid="147fef85-1b1d-4347-a038-5b8998cbec1b"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[05  |  Distribuição por bairro]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="26" width="515" height="24" forecolor="#526760" uuid="91c7c247-612f-426c-9905-98f48a0e667f"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nenhum registro neste agrupamento.]]></text>
+			</staticText>
+		</band>
+		<band height="82" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{DADOS_POR_CRITICIDADE} != null && !$P{DADOS_POR_CRITICIDADE}.isEmpty()]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="26" forecolor="#00634F" uuid="8eaac961-a5ff-4218-844d-9fe00d032d4e"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[06  |  Distribuição por criticidade]]></text>
+			</staticText>
+			<rectangle radius="8">
+				<reportElement mode="Opaque" x="0" y="30" width="515" height="23" forecolor="#00634F" backcolor="#00634F" uuid="a87b9fd0-b1f6-4098-b7df-af7045ee92b9"/>
+				<graphicElement>
+					<pen lineWidth="0.0"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="10" y="30" width="320" height="23" forecolor="#FFFFFF" uuid="88f8333a-5519-44fb-8695-458546ba573e"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Classificação]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="340" y="30" width="165" height="23" forecolor="#FFFFFF" uuid="77f7fb0a-19af-41fb-aaa6-900d5de0adef"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Ocorrências]]></text>
+			</staticText>
+			<componentElement>
+				<reportElement x="0" y="54" width="515" height="26" uuid="37f66617-44a0-4818-bb2a-ac3797612ea8"/>
+				<jr:list xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" printOrder="Vertical">
+					<datasetRun subDataset="DistribuicaoDataset" uuid="a7cfe7f1-df76-42e8-9a26-819c9e84883e">
+						<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRMapCollectionDataSource($P{DADOS_POR_CRITICIDADE})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:listContents height="26" width="515">
+						<textField textAdjust="StretchHeight" isBlankWhenNull="true">
+							<reportElement x="10" y="0" width="350" height="24" forecolor="#16352F" uuid="3ebbd395-c2ba-43eb-ba25-9f9c054aa5b4"/>
+							<textElement textAlignment="Left" verticalAlignment="Middle">
+								<font fontName="SansSerif" size="10" isBold="false"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{rotulo}]]></textFieldExpression>
+						</textField>
+						<textField isBlankWhenNull="true">
+							<reportElement x="365" y="0" width="140" height="24" forecolor="#00634F" uuid="e387f644-3100-4e94-8f4f-94855e2bdbc9"/>
+							<textElement textAlignment="Right" verticalAlignment="Middle">
+								<font fontName="SansSerif" size="11" isBold="true"/>
+							</textElement>
+							<textFieldExpression><![CDATA[$F{quantidade}]]></textFieldExpression>
+						</textField>
+						<line>
+							<reportElement x="0" y="25" width="515" height="1" forecolor="#D9E5DF" uuid="b9aa1407-ac6f-41fc-8c74-46584039cc89"/>
+						</line>
+					</jr:listContents>
+				</jr:list>
+			</componentElement>
+		</band>
+		<band height="53" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{DADOS_POR_CRITICIDADE} != null && $P{DADOS_POR_CRITICIDADE}.isEmpty()]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="25" forecolor="#00634F" uuid="a79ac96a-511a-4226-9cf5-a9b561383174"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[06  |  Distribuição por criticidade]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="26" width="515" height="24" forecolor="#526760" uuid="14a5f3c3-220b-4b68-8b46-cb42d3d8a032"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nenhum registro neste agrupamento.]]></text>
+			</staticText>
+		</band>
+		<band height="48" splitType="Stretch">
+			<printWhenExpression><![CDATA[$P{DADOS_POR_STATUS} == null || $P{DADOS_POR_BAIRRO} == null || $P{DADOS_POR_CRITICIDADE} == null]]></printWhenExpression>
+			<staticText>
+				<reportElement x="0" y="0" width="515" height="44" forecolor="#526760" uuid="5336658b-1065-4bea-8ced-2ce15c58b168"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nota: agrupamentos não enviados pelo sistema não são exibidos. Os filtros não representam, por si só, uma contagem por bairro, status ou criticidade.]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="31" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="0" width="515" height="1" forecolor="#D9E5DF" uuid="a804ea2d-c066-46e2-85d0-eadec5fcb171"/>
+			</line>
+			<staticText>
+				<reportElement x="0" y="6" width="380" height="18" forecolor="#526760" uuid="8de203d1-92f5-44cc-8680-787e121896df"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="false"/>
+				</textElement>
+				<text><![CDATA[AvisaAí  •  Sistema de acompanhamento de ocorrências urbanas]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="380" y="6" width="100" height="18" forecolor="#526760" uuid="af458771-8794-4c07-ab6f-1eaf210bed46"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " /"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report" isBlankWhenNull="true">
+				<reportElement x="482" y="6" width="33" height="18" forecolor="#526760" uuid="3a80e113-8499-463b-a69e-ea898767fa85"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
 </jasperReport>
