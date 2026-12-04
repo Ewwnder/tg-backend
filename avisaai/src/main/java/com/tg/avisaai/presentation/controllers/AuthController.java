@@ -20,6 +20,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.MediaType;
 
 import jakarta.validation.Valid;
+import software.amazon.awssdk.http.HttpStatusCode;
 
 import java.lang.annotation.Repeatable;
 import java.util.Map;
@@ -99,7 +100,7 @@ public class AuthController {
         String refreshToken = request.get("refreshToken");
         boolean expirado = jwtRefreshService.verificarExpiracao(refreshToken);
         if(expirado){
-            return ResponseEntity.badRequest().body("Refresh token expirado! Faça o login novamente.");
+            return ResponseEntity.status(HttpStatusCode.UNAUTHORIZED).body("Refresh token expirado! Faça o login novamente.");
         }
         String newJwt = jwtService.renovarAccessToken(refreshToken);
         return ResponseEntity.ok(Map.of("accessToken", newJwt));
