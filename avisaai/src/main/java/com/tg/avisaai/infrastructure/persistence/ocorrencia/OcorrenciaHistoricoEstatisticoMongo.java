@@ -129,26 +129,6 @@ public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatistico
         return true;
     }
 
-    // EXCLUIR OCORRÊNCIA DEFINITIVAMENTE
-
-    @Override
-    public boolean excluirOcorrencia(
-        String ocorrenciaId,
-        Instant limite
-    ) {
-
-        Query query = new Query(
-            criteriosFinalizadas(limite)
-                .and("_id").is(ocorrenciaId)
-                .and("historicoConsolidado").is(true)
-        );
-
-        return mongoTemplate.remove(
-            query,
-            Ocorrencia.class
-        ).getDeletedCount() == 1;
-    }
-
     // CRITÉRIOS COMPARTILHADOS
 
     private Criteria criteriosFinalizadas(Instant limite) {
@@ -181,5 +161,50 @@ public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatistico
                 )
         );
 }
-  
+
+    // EXCLUIR OCORRÊNCIA DEFINITIVAMENTE
+
+   @Override
+    @Transactional(transactionManager = "mongoTransactionManager")
+    public boolean excluirOcorrencia(
+        String ocorrenciaId,
+        Instant limite
+    ) {
+
+        // BUSCAR OCORRÊNCIA ELEGÍVEL PARA EXCLUSÃO
+
+        Query queryOcorrencia = new Query(
+            criteriosFinalizadas(limite)
+                .and("_id").is(ocorrenciaId)
+                .and("historicoConsolidado").is(true)
+        );
+
+        // EXCLUIR OCORRÊNCIA
+
+        long ocorrenciasExcluidas = mongoTemplate.remove(
+            queryOcorrencia,
+            Ocorrencia.class
+        ).getDeletedCount();
+
+        if (ocorrenciasExcluidas == 0) {
+            return false;
+        }
+
+        // EXCLUIR TODAS AS AVALIAÇÕES ASSOCIADAS
+
+        Query queryAvaliacoes = new Query(
+            Criteria.where("ocorrenciaId").is(ocorrenciaId)
+        );
+
+        long avaliacoesExcluidas = mongoTemplate.remove(
+            queryAvaliacoes,
+            "ocorrencias_avaliacao"
+        ).getDeletedCount();
+
+        System.out.println(
+            "Ocorrência excluída: " + ocorrenciaId
+            + " | Avaliações excluídas: " + avaliacoesExcluidas);
+
+        return true;
+    }
 }
