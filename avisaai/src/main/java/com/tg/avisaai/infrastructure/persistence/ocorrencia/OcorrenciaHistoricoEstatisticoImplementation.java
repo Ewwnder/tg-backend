@@ -1,0 +1,148 @@
+package com.tg.avisaai.infrastructure.persistence.ocorrencia;
+
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+import org.springframework.transaction.annotation.Transactional;
+
+import com.tg.avisaai.model.Ocorrencia.Ocorrencia;
+import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
+import com.tg.avisaai.model.Ocorrencia.historico.AgrupamentoHistorico;
+import com.tg.avisaai.model.Ocorrencia.historico.HistoricoEstatistico;
+import com.tg.avisaai.model.Ocorrencia.historico.HistoricoEstatisticoRepository;
+
+public class OcorrenciaHistoricoEstatisticoImplementation implements HistoricoEstatisticoRepository {
+
+    
+    @Transactional(transactionManager = "mongoTransactionManager")
+  
+    @Override
+    public List<Ocorrencia> buscarFinalizadasAntesDe(
+        Instant limite
+    ) {
+
+        Query query = new Query(
+            criteriosFinalizadas(limite)
+        );
+
+        return mongoTemplate.find(
+            query,
+            Ocorrencia.class
+        );
+    }
+
+    // CONSOLIDAR HISTÓRICO ESTATÍSTICO
+
+    @Override
+    @Transactional(transactionManager = "mongoTransactionManager")
+    public boolean consolidarHistorico(
+        String ocorrenciaId,
+        Instant limite,
+        String periodo,
+        AgrupamentoHistorico agrupamento
+    ) {
+
+        Query queryOcorrencia = new Query(
+            criteriosFinalizadas(limite)
+                .and("_id").is(ocorrenciaId)
+        );
+
+        Ocorrencia ocorrencia = mongoTemplate.findOne(
+            queryOcorrencia,
+            Ocorrencia.class
+        );
+
+        if (ocorrencia == null) {
+            return false;
+        }
+
+        // Se já foi contabilizada anteriormente,
+        // permite continuar para a exclusão das fotos.
+
+        if (ocorrencia.isHistoricoConsolidado()) {
+            return true;
+        }
+
+        // MARCAR A OCORRÊNCIA COMO CONSOLIDADA
+
+        Query queryConsolidacao = new Query(
+            criteriosFinalizadas(limite)
+                .and("_id").is(ocorrenciaId)
+                .and("historicoConsolidado").ne(true)
+        );
+
+        Update update = new Update()
+            .set("historicoConsolidado", true);
+
+        long modificados = mongoTemplate.updateFirst(
+            queryConsolidacao,
+            update,
+            Ocorrencia.class
+        ).getModifiedCount();
+
+        if (modificados == 0) {
+            return false;
+        }
+
+        // BUSCAR HISTÓRICO DO MÊS
+
+        HistoricoEstatistico historico =
+            mongoTemplate.findById(
+                periodo,
+                HistoricoEstatistico.class
+            );
+
+        // CASO NÃO EXISTA, CRIAR
+
+        if (historico == null) {
+
+            historico = new HistoricoEstatistico(
+                periodo
+            );
+        }
+
+        // ADICIONAR OS DADOS DA OCORRÊNCIA
+
+        historico.adicionarAgrupamento(
+            agrupamento
+        );
+
+        // PERSISTIR HISTÓRICO
+
+        mongoTemplate.save(historico);
+
+        return true;
+    }
+
+    // EXCLUIR OCORRÊNCIA DEFINITIVAMENTE
+
+    @Override
+    public boolean excluirOcorrencia(
+        String ocorrenciaId,
+        Instant limite
+    ) {
+
+        Query query = new Query(
+            criteriosFinalizadas(limite)
+                .and("_id").is(ocorrenciaId)
+                .and("historicoConsolidado").is(true)
+        );
+
+        return mongoTemplate.remove(
+            query,
+            Ocorrencia.class
+        ).getDeletedCount() == 1;
+    }
+
+    // CRITÉRIOS COMPARTILHADOS
+
+    private Criteria criteriosFinalizadas(
+        Instant limite
+    ) {
+
+        return Criteria.where("statusOcorrencia")
+            .in("CONCLUIDO", "ARQUIVADO")
+            .and("dataUltimaAtualizacao")
+            .lt(limite);
+    }
+    }
+

@@ -239,5 +239,48 @@ public class OcorrenciaRepositoryImpl implements OcorrenciaRepository{
         return mongoTemplate.find(query, Ocorrencia.class);
     }
 
+   @Override
+    public List<Ocorrencia> buscarFinalizadasAntesDe(
+        Instant limite) {
+
+        Query query = new Query(
+            Criteria.where("statusOcorrencia")
+                .in(
+                    StatusOcorrencia.CONCLUIDO,
+                    StatusOcorrencia.ARQUIVADO
+                )
+                .and("dataUltimaAtualizacao")
+                .lt(limite)
+        );
+
+        return mongoTemplate.find(
+            query,
+            Ocorrencia.class
+        );
+    }
+
+    @Override
+    public boolean excluirFinalizadaConsolidada(
+        String id,
+        Instant limite
+    ) {
+
+        Query query = new Query(
+            Criteria.where("_id").is(id)
+                .and("statusOcorrencia")
+                .in(
+                    StatusOcorrencia.CONCLUIDO,
+                    StatusOcorrencia.ARQUIVADO
+                )
+                .and("dataUltimaAtualizacao").lt(limite)
+                .and("historicoConsolidado").is(true)
+        );
+
+        return mongoTemplate.remove(
+            query,
+            Ocorrencia.class
+        ).getDeletedCount() == 1;
+    }
+
 
 }

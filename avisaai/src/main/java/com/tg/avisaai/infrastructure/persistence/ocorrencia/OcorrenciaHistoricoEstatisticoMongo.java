@@ -1,5 +1,8 @@
 package com.tg.avisaai.infrastructure.persistence.ocorrencia;
 
+import java.time.Instant;
+import java.util.List;
+
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
@@ -23,101 +26,136 @@ public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatistico
         this.mongoTemplate = mongoTemplate;
     }
 
-    @Override
-    public HistoricoEstatistico buscarPorPeriodo(String periodo) {
+    //BUSCAR OCORRÊNCIAS FINALIZADAS ANTES DO LIMITE
 
-        return mongoTemplate.findById(
-            periodo,
-            HistoricoEstatistico.class
+    @Override
+    public List<Ocorrencia> buscarFinalizadasAntesDe(
+        Instant limite
+    ) {
+
+        Query query = new Query(
+            criteriosFinalizadas(limite)
+        );
+
+        return mongoTemplate.find(
+            query,
+            Ocorrencia.class
         );
     }
 
+    // CONSOLIDAR HISTÓRICO ESTATÍSTICO
+
     @Override
     @Transactional(transactionManager = "mongoTransactionManager")
-    public boolean consolidar(
+    public boolean consolidarHistorico(
         String ocorrenciaId,
+        Instant limite,
         String periodo,
         AgrupamentoHistorico agrupamento
     ) {
 
-        if (agrupamento.quantidade() != 1) {
-            throw new ExternalResourceException(
-                "A consolidação deve ocorrer individualmente.");
+        Query queryOcorrencia = new Query(
+            criteriosFinalizadas(limite)
+                .and("_id").is(ocorrenciaId)
+        );
+
+        Ocorrencia ocorrencia = mongoTemplate.findOne(
+            queryOcorrencia,
+            Ocorrencia.class
+        );
+
+        if (ocorrencia == null) {
+            return false;
         }
 
-        StatusOcorrencia statusFinal =
-            StatusOcorrencia.valueOf(agrupamento.status());
+        // Se já foi contabilizada anteriormente,
+        // permite continuar para a exclusão das fotos.
 
-        if (statusFinal != StatusOcorrencia.CONCLUIDO
-                && statusFinal != StatusOcorrencia.ARQUIVADO) {
-
-            throw new BusinessException(
-                "A ocorrência precisa estar finalizada."
-            );
+        if (ocorrencia.isHistoricoConsolidado()) {
+            return true;
         }
 
-        // 1. Verifica e marca a ocorrência como consolidada.
+        // MARCAR A OCORRÊNCIA COMO CONSOLIDADA
 
-        Query query = new Query(
-            Criteria.where("id").is(ocorrenciaId)
+        Query queryConsolidacao = new Query(
+            criteriosFinalizadas(limite)
+                .and("_id").is(ocorrenciaId)
                 .and("historicoConsolidado").ne(true)
-                .and("statusOcorrencia").is(statusFinal)
         );
 
         Update update = new Update()
             .set("historicoConsolidado", true);
 
-        UpdateResult resultado = mongoTemplate.updateFirst(
-            query,
+        long modificados = mongoTemplate.updateFirst(
+            queryConsolidacao,
             update,
             Ocorrencia.class
-        );
+        ).getModifiedCount();
 
-        // 2. Verifica se a ocorrência pôde ser marcada.
-
-        if (resultado.getModifiedCount() == 0) {
-
-            Ocorrencia ocorrencia = mongoTemplate.findById(
-                ocorrenciaId,
-                Ocorrencia.class
-            );
-
-            if (ocorrencia == null) {
-                throw new NotFoundException(
-                    "Ocorrência não encontrada: " + ocorrenciaId
-                );
-            }
-
-            if (ocorrencia.isHistoricoConsolidado()) {
-                return false;
-            }
-
-            throw new ExternalResourceException(
-                "Não foi possível consolidar a ocorrência: "
-                    + ocorrenciaId
-            );
+        if (modificados == 0) {
+            return false;
         }
 
-        // 3. Busca o histórico do mês de referência.
+        // BUSCAR HISTÓRICO DO MÊS
 
         HistoricoEstatistico historico =
-            buscarPorPeriodo(periodo);
+            mongoTemplate.findById(
+                periodo,
+                HistoricoEstatistico.class
+            );
 
-        // 4. Cria o histórico caso o mês ainda não exista.
+        // CASO NÃO EXISTA, CRIAR
 
         if (historico == null) {
-            historico = new HistoricoEstatistico(periodo);
+
+            historico = new HistoricoEstatistico(
+                periodo
+            );
         }
 
-        // 5. Adiciona a ocorrência ao agrupamento correspondente.
+        // ADICIONAR OS DADOS DA OCORRÊNCIA
 
-        historico.adicionarAgrupamento(agrupamento);
+        historico.adicionarAgrupamento(
+            agrupamento
+        );
 
-        // 6. Persiste o histórico atualizado.
+        // PERSISTIR HISTÓRICO
 
         mongoTemplate.save(historico);
 
         return true;
     }
 
+    // EXCLUIR OCORRÊNCIA DEFINITIVAMENTE
+
+    @Override
+    public boolean excluirOcorrencia(
+        String ocorrenciaId,
+        Instant limite
+    ) {
+
+        Query query = new Query(
+            criteriosFinalizadas(limite)
+                .and("_id").is(ocorrenciaId)
+                .and("historicoConsolidado").is(true)
+        );
+
+        return mongoTemplate.remove(
+            query,
+            Ocorrencia.class
+        ).getDeletedCount() == 1;
+    }
+
+    // CRITÉRIOS COMPARTILHADOS
+
+    private Criteria criteriosFinalizadas(
+        Instant limite
+    ) {
+
+        return Criteria.where("statusOcorrencia")
+            .in("CONCLUIDO", "ARQUIVADO")
+            .and("dataUltimaAtualizacao")
+            .lt(limite);
+    }
+  
 }

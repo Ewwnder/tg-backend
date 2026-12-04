@@ -20,5 +20,7 @@ public interface OcorrenciaRepository {
     List<Ocorrencia> buscarOcorrenciasCriticas(Instant dataAtual,Instant limite);
     List<Ocorrencia> buscarOcorrenciasFinalizadasNoPeriodo(StatusOcorrencia status,Instant dataInicial,Instant dataFinal);
     List<Ocorrencia> buscarOcorrenciasParaExcluirNoDia(Instant limiteRetencao);
+    List<Ocorrencia> buscarFinalizadasAntesDe(Instant limite);
+    boolean excluirFinalizadaConsolidada(String id,Instant limite);
 }
     
