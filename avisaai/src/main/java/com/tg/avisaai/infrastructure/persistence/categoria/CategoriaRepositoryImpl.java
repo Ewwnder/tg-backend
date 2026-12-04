@@ -2,9 +2,14 @@ package com.tg.avisaai.infrastructure.persistence.categoria;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
-
+import org.springframework.data.domain.Sort;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.stereotype.Repository;
 
 import com.tg.avisaai.application.exceptions.BusinessException;
@@ -17,9 +22,10 @@ import com.tg.avisaai.model.Ocorrencia.StatusOcorrencia;
 public class CategoriaRepositoryImpl implements CategoriaRepository {
 
     private final CategoriaRepositoryMongo repoMongo;
-
-    public CategoriaRepositoryImpl(CategoriaRepositoryMongo categoriaRepositoryMongo){
+    private final MongoTemplate mongoTemplate;
+    public CategoriaRepositoryImpl(CategoriaRepositoryMongo categoriaRepositoryMongo, MongoTemplate mongoTemplate){
         this.repoMongo = categoriaRepositoryMongo; 
+        this.mongoTemplate = mongoTemplate;
     }
 
     @Override
@@ -48,7 +54,7 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
     }
 
     @Override
-    public boolean buscarPeloNome(String nome) {
+    public boolean existePeloNome(String nome) {
         return repoMongo.exitsByNome(nome);
     }
 
@@ -68,7 +74,61 @@ public class CategoriaRepositoryImpl implements CategoriaRepository {
             .stream()
             .toList();
 
+}   
+
+@Override
+public List<Categoria> buscarComFiltros(
+        String busca,
+        String adminResponsavel) {
+
+    List<Criteria> filtros = new ArrayList<>();
+
+    // Pesquisa por ID exato OU nome parcial.
+    if (busca != null && !busca.isBlank()) {
+
+        String termo = busca.trim();
+
+        filtros.add(
+            new Criteria().orOperator(
+
+                Criteria.where("id").is(termo),
+
+                Criteria.where("nome")
+                    .regex(Pattern.quote(termo), "i")
+            )
+        );
+    }
+
+    // Filtra pelo administrador que cadastrou.
+    if (adminResponsavel != null && !adminResponsavel.isBlank()) {
+
+        filtros.add(
+            Criteria.where("adminResponsavel")
+                .is(adminResponsavel)
+        );
+    }
+
+    Query query = new Query();
+
+    if (!filtros.isEmpty()) {
+
+        query.addCriteria(
+            new Criteria().andOperator(
+                filtros.toArray(new Criteria[0])
+            )
+        );
+    }
+
+    query.with(
+        Sort.by(Sort.Direction.ASC, "nome")
+    );
+
+    return mongoTemplate.find(
+        query,
+        Categoria.class
+    );
 }
 
+   
     
 }

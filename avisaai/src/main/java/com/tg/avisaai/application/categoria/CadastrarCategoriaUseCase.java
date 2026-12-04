@@ -19,7 +19,7 @@ public class CadastrarCategoriaUseCase {
     }
 
     public void executar(CategoriaCadastroRequest request){
-        if(categoriaRepositoryImpl.buscarPeloNome(request.nome())){
+        if(categoriaRepositoryImpl.existePeloNome(request.nome())){
             throw new BusinessException("Já existe categoria com esse nome, não foi possível cadastrar.");
         }
         Categoria categoria = new Categoria(request.nome(), request.descricao(), SecurityUtils.getUsuarioIdLogado());

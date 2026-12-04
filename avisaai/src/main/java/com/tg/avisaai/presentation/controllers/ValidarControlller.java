@@ -33,8 +33,8 @@ public class ValidarControlller {
     public ResponseEntity<String> validarCodigo(@Valid @RequestBody ValidarCodigoRequest validarCodigoRequest) { 
         Boolean estaValidado = validarCodigoService.validarCodigo(validarCodigoRequest.email(), validarCodigoRequest.codigo());
         return estaValidado? 
-            ResponseEntity.ok("[OK] Código validado") : 
-            ResponseEntity.badRequest().body("[ERRO] Não foi possível validar o código, tente novamente");
+            ResponseEntity.ok("Código validado com sucesso") : 
+            ResponseEntity.badRequest().body("Não foi possível validar o código, solicite um novo código.");
     }
    
     

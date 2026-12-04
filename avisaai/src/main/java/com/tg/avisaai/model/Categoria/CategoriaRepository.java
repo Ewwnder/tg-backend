@@ -9,10 +9,11 @@ public interface CategoriaRepository {
     void cadastrar(Categoria categoria);
     void atualizar(Categoria categoria);
     void atualizarStatus(Categoria categoria);
-    boolean buscarPeloNome(String nome);
+    boolean existePeloNome(String nome);
     Categoria buscarPeloId(String id);
     List<Categoria> buscarTodas();
     List<Categoria> buscarPorIds(List<String> ids);
+    List<Categoria> buscarComFiltros(String busca,String adminResponsavel);
 
     
 

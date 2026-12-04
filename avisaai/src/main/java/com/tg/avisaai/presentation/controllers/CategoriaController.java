@@ -1,6 +1,7 @@
 package com.tg.avisaai.presentation.controllers;
 
 import com.tg.avisaai.application.categoria.AtualizarCategoriaUseCase;
+
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.client.RestClient.ResponseSpec;
@@ -17,6 +18,8 @@ import jakarta.validation.Valid;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,6 +27,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import com.tg.avisaai.application.categoria.BuscarCategoriasAdminUseCase;
 
 
 
@@ -36,13 +41,16 @@ public class CategoriaController {
     private final CadastrarCategoriaUseCase cadastrarCategoriaUseCase;
     private final AtualizarStatusCategoriaUseCase inativarCategoriaUseCase;
     private final ListarCategoriaUseCase listarCategoriaUseCase;
-    public CategoriaController(CadastrarCategoriaUseCase cadastrarCategoriaUseCase, AtualizarStatusCategoriaUseCase inativarCategoriaUseCase, AtualizarCategoriaUseCase atualizarCategoriaUseCase, ListarCategoriaUseCase listarCategoriaUseCase){
+    private final BuscarCategoriasAdminUseCase buscarCategoriasAdminUseCase;
+    public CategoriaController(CadastrarCategoriaUseCase cadastrarCategoriaUseCase, BuscarCategoriasAdminUseCase buscarCategoriasAdminUseCase,AtualizarStatusCategoriaUseCase inativarCategoriaUseCase, AtualizarCategoriaUseCase atualizarCategoriaUseCase, ListarCategoriaUseCase listarCategoriaUseCase){
         this.cadastrarCategoriaUseCase = cadastrarCategoriaUseCase;
         this.inativarCategoriaUseCase = inativarCategoriaUseCase;
         this.atualizarCategoriaUseCase = atualizarCategoriaUseCase;
         this.listarCategoriaUseCase = listarCategoriaUseCase;
+        this.buscarCategoriasAdminUseCase = buscarCategoriasAdminUseCase;
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<String> cadastrar(@RequestBody @Valid CategoriaCadastroRequest request) {
         
@@ -52,18 +60,21 @@ public class CategoriaController {
                 """.formatted(request.nome()));
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("{id}")
     public ResponseEntity<Void> inativar(@PathVariable String id){
         inativarCategoriaUseCase.executar(id);
         return ResponseEntity.noContent().build();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("{id}")
     public ResponseEntity<Void> atualizar(@PathVariable String id, @RequestBody CategoriaCadastroRequest request) {
         atualizarCategoriaUseCase.executar(id, request);
         return ResponseEntity.noContent().build();
     }
 
+   
     @GetMapping
     public ResponseEntity<List<CategoriaListagemResponse>> listarTodos() {
         return ResponseEntity.ok(listarCategoriaUseCase.listarTodasExecutar());
@@ -75,6 +86,30 @@ public class CategoriaController {
     }
 
 
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/admin")
+    public ResponseEntity<List<CategoriaListagemResponse>> buscarAdmin(
+
+            @RequestParam(required = false)
+            String busca,
+
+            @RequestParam(defaultValue = "false")
+            boolean cadastradasPorMim,
+
+            Authentication authentication) {
+
+            String adminId = authentication.getName();
+
+            return ResponseEntity.ok(
+                buscarCategoriasAdminUseCase.executar(
+                    busca,
+                    cadastradasPorMim,
+                    adminId
+                )
+            );
+        }
+}
+
 
     
-}
+

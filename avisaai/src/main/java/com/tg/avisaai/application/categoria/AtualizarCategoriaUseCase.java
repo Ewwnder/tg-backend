@@ -29,7 +29,7 @@ public class AtualizarCategoriaUseCase {
     }
 
     public void executar(String id, CategoriaCadastroRequest request){
-         if(categoriaRepositoryImpl.buscarPeloNome(request.nome())){
+         if(categoriaRepositoryImpl.existePeloNome(request.nome())){
             throw new BusinessException("Não foi possível atualizar categoria, pois já existe uma categoria com o nome desejado");
         }
         Categoria categoriaAtual = categoriaRepositoryImpl.buscarPeloId(id);

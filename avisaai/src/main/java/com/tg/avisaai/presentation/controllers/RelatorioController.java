@@ -1,6 +1,7 @@
 package com.tg.avisaai.presentation.controllers;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,7 +21,8 @@ public class RelatorioController {
         this.gerarRelatorioUseCase = gerarRelatorioUseCase;
     }
 
-    @PostMapping 
+    @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<String> gerarRelatorioManual(@RequestBody @Valid RelatorioManualRequest request){
         gerarRelatorioUseCase.gerarManual(request);
         return ResponseEntity.ok("Relatório sendo gerado, verifique o e-mail cadastrado");

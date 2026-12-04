@@ -15,4 +15,6 @@ public interface CategoriaRepositoryMongo extends MongoRepository<Categoria, Str
 
     List<Categoria> findAllByIdIn(List<String> ids);
 
+    Categoria findByNome(String nome);
+
 }
