@@ -1,4 +1,3 @@
-
 package com.tg.avisaai.application.relatorio;
 
 import java.time.Instant;
@@ -17,7 +16,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
-import com.tg.avisaai.application.exceptions.RequisicaoInvalidaException;
+
 import com.tg.avisaai.model.Categoria.Categoria;
 import com.tg.avisaai.model.Categoria.CategoriaRepository;
 import com.tg.avisaai.model.Ocorrencia.GrauCriticidade;
@@ -28,6 +27,7 @@ import com.tg.avisaai.model.Ocorrencia.historico.HistoricoOcorrencia;
 import com.tg.avisaai.model.Relatorio.manual.DadosPorBairro;
 import com.tg.avisaai.model.Relatorio.manual.DadosPorCriticidade;
 import com.tg.avisaai.model.Relatorio.manual.DadosRelatorio;
+import com.tg.avisaai.model.Relatorio.manual.ContextoRelatorioManual;
 import com.tg.avisaai.model.Relatorio.manual.ListagemOcorrenciasCriticas;
 import com.tg.avisaai.model.Relatorio.manual.OcorrenciaRelatorio;
 import com.tg.avisaai.model.Relatorio.manual.PanoramaTemporal;
@@ -61,6 +61,20 @@ public class MontarDadosRelatorioUseCase {
         List<StatusOcorrencia> status,
         List<GrauCriticidade> grausCriticidade,
         boolean detalharBairros
+    ) {
+
+        return executarComContexto(dataInicial, dataFinal, bairros, status,
+            grausCriticidade, detalharBairros, "Não informado").dados();
+    }
+
+    public ContextoRelatorioManual executarComContexto(
+        LocalDate dataInicial,
+        LocalDate dataFinal,
+        List<String> bairros,
+        List<StatusOcorrencia> status,
+        List<GrauCriticidade> grausCriticidade,
+        boolean detalharBairros,
+        String solicitante
     ) {
 
         validarPeriodo(dataInicial, dataFinal);
@@ -147,7 +161,7 @@ public class MontarDadosRelatorioUseCase {
         List<OcorrenciaRelatorio> criticas =
             buscarOcorrenciasComPrazoProximo(preparadasPrazo);
 
-        return new DadosRelatorio(
+        DadosRelatorio dados = new DadosRelatorio(
             Instant.now(),
             dataInicial,
             dataFinal,
@@ -156,6 +170,20 @@ public class MontarDadosRelatorioUseCase {
             dadosBairros,
             dadosCriticidade,
             agruparCriticas(criticas)
+        );
+
+        return new ContextoRelatorioManual(
+            dados, bairrosFiltro, statusFiltro, grausFiltro, solicitante,
+            preparadas.stream().collect(Collectors.groupingBy(
+                o -> o.status() == null ? "Não informado" : o.status().name(),
+                Collectors.counting())),
+            preparadas.stream().collect(Collectors.groupingBy(
+                o -> o.bairro() == null || o.bairro().isBlank()
+                    ? "Não informado" : o.bairro(), Collectors.counting())),
+            preparadas.stream().collect(Collectors.groupingBy(
+                o -> o.grauCriticidade() == null ? "Não informado" : o.grauCriticidade().name(),
+                Collectors.counting())),
+            criticas
         );
     }
 
@@ -610,7 +638,8 @@ public class MontarDadosRelatorioUseCase {
             .toInstant();
 
         return ocorrencias.stream()
-            .filter(o -> o.status() != StatusOcorrencia.CONCLUIDO)
+            .filter(o -> o.status() == StatusOcorrencia.PENDENTE
+                || o.status() == StatusOcorrencia.EM_ANDAMENTO)
             .filter(o -> o.dataEstimadaSolucao() != null)
             .filter(o ->
                 o.dataEstimadaSolucao().isBefore(limiteExclusivo)

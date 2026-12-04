@@ -8,6 +8,7 @@ import com.tg.avisaai.model.Relatorio.automatico.RelatorioAutomaticoPDFGerador;
 import com.tg.avisaai.model.Relatorio.manual.DadosRelatorio;
 import com.tg.avisaai.model.Relatorio.manual.RelatorioPDFGerador;
 import com.tg.avisaai.application.exceptions.RequisicaoInvalidaException;
+import com.tg.avisaai.model.Relatorio.manual.ContextoRelatorioManual;
 @Service 
 public class MontarRelatorioPDFUseCase {
 
@@ -19,11 +20,10 @@ public class MontarRelatorioPDFUseCase {
         this.relatorioPdfGenerator = relatorioPdfGenerator;
     }
 
-    public byte[] executar(DadosRelatorio dados){
+    public byte[] executar(ContextoRelatorioManual dados){
         if (dados == null) {
             throw new RequisicaoInvalidaException(
-                    "Os dados do relatório são obrigatórios."
-            );
+                    "Os dados do relatório são obrigatórios.");
         }
 
         return relatorioPdfGenerator.gerar(dados);

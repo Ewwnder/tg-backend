@@ -56,8 +56,7 @@ public byte[] gerar(DadosRelatorio dados) {
 
         if (arquivo == null) {
             throw new ExternalResourceException(
-                    "Template não encontrado: " + caminho
-            );
+                    "Template não encontrado: ");
         }
 
         // 1. Carregar o JRXML

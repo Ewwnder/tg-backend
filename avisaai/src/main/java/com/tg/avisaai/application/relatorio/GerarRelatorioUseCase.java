@@ -20,6 +20,7 @@ import com.tg.avisaai.infrastructure.mail.MailSenderImplementation;
 import com.tg.avisaai.infrastructure.scheduling.RelatorioAutomaticoScheduler;
 import com.tg.avisaai.model.Relatorio.automatico.DadosRelatorioAutomatico;
 import com.tg.avisaai.model.Relatorio.automatico.RelatorioAutomaticoPDFGerador;
+import com.tg.avisaai.model.Relatorio.manual.ContextoRelatorioManual;
 import com.tg.avisaai.model.Relatorio.manual.DadosRelatorio;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
@@ -47,25 +48,35 @@ public class GerarRelatorioUseCase {
         this.usuarioRepository = usuarioRepository;
         this.montarRelatorioAutomaticoUseCase = montarRelatorioAutomaticoUseCase;
     }
+public void gerarManual(RelatorioManualRequest request) {
 
-    public void gerarManual(RelatorioManualRequest request){
-      
-        DadosRelatorio dados = montarDadosRelatorioUseCase.executar(
+    Usuario admin = usuarioRepository.buscarPeloId(
+        SecurityUtils.getUsuarioIdLogado()
+    );
+
+    ContextoRelatorioManual contexto =
+        montarDadosRelatorioUseCase.executarComContexto(
             request.dataInicial(),
             request.dataFinal(),
             request.bairros(),
             request.status(),
             request.grausCriticidade(),
-            request.bairros() != null && !request.bairros().isEmpty()
+
+            true,
+
+            admin.getNome() + " - " + admin.getEmail().getValue()
         );
 
-        Usuario admin = usuarioRepository.buscarPeloId(SecurityUtils.getUsuarioIdLogado());
+    byte[] pdf = montarRelatorioPDFUseCase.executar(contexto);
 
-        byte[] pdf = montarRelatorioPDFUseCase.executar(dados);
-        mailSender.enviarRelatorioPDFEmail(admin.getEmail().getValue(), "MANUAL", "Segue em anexo o relatório de ocorrências do AvisaAí.", pdf);
-    
-    }
-
+    mailSender.enviarRelatorioPDFEmail(
+        admin.getEmail().getValue(),
+        "Relatório manual de ocorrências - AvisaAí",
+        "Segue em anexo o relatório de ocorrências do AvisaAí, "
+            + "gerado conforme o período e os filtros solicitados.",
+        pdf
+    );
+}
     public void gerarAutomatico() {
         var admins = usuarioRepository.buscarTodosAdministradores();
         if (admins.isEmpty()) { LOG.info("Relatório automático: nenhum administrador cadastrado."); return; }

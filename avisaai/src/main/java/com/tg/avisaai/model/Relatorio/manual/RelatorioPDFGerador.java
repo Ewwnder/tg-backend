@@ -1,5 +1,5 @@
 package com.tg.avisaai.model.Relatorio.manual;
 
 public interface RelatorioPDFGerador {
-    byte[] gerar(DadosRelatorio dados);
+    byte[] gerar(ContextoRelatorioManual dados);
 }
