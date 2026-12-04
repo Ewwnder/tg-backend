@@ -42,8 +42,7 @@ public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatistico
 
         if (agrupamento.quantidade() != 1) {
             throw new ExternalResourceException(
-                "A consolidação deve ocorrer individualmente."
-            );
+                "A consolidação deve ocorrer individualmente.");
         }
 
         StatusOcorrencia statusFinal =

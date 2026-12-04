@@ -42,6 +42,7 @@ public class AtualizarOcorrenciaUseCase {
 
         StatusOcorrencia statusNovo = StatusOcorrencia.doTexto(request.novoStatus());
         ocorrencia.setStatusOcorrencia(statusNovo);
+        
         ocorrencia.getHistoricoOcorrencias().add(new HistoricoOcorrencia(SecurityUtils.getUsuarioIdLogado(), request.descricaoAtualizacao(), statusNovo, urlFoto));
         ocorrenciaRepository.salvar(ocorrencia);
         fireBaseSenderImplementation.notificarAtualizacaoStatus(ocorrenciaId, request.novoStatus());
