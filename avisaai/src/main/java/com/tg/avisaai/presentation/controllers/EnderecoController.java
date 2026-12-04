@@ -1,16 +1,15 @@
 package com.tg.avisaai.presentation.controllers;
 
-import com.tg.avisaai.infrastructure.geolocalizacao.GooglePlacesEnderecoService;
-import com.tg.avisaai.infrastructure.geolocalizacao.GooglePlacesEnderecoService.AutocompleteResponse;
-import com.tg.avisaai.infrastructure.geolocalizacao.GooglePlacesEnderecoService.DetalhesResponse;
-import org.springframework.security.access.prepost.PreAuthorize;
+import com.tg.avisaai.infrastructure.geolocalizacao.GeoapifyEnderecoService;
+import com.tg.avisaai.infrastructure.geolocalizacao.GeoapifyEnderecoService.AutocompleteResponse;
+import com.tg.avisaai.infrastructure.geolocalizacao.GeoapifyEnderecoService.DetalhesResponse;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/enderecos")
 public class EnderecoController {
-    private final GooglePlacesEnderecoService service;
-    public EnderecoController(GooglePlacesEnderecoService service) { this.service = service; }
+    private final GeoapifyEnderecoService service;
+    public EnderecoController(GeoapifyEnderecoService service) { this.service = service; }
     public record AutocompleteRequest(String texto, String sessao) {}
     public record DetalhesRequest(String placeId, String sessao) {}
 
