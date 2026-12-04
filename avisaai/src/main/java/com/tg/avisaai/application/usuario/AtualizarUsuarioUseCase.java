@@ -48,13 +48,13 @@ public class AtualizarUsuarioUseCase {
         if(request.email()!=null && (!usuarioAtualizandoComEmailAtual && jaExisteEmailCadastrado)){
             throw new BusinessException("Já existe usuario com esse e-mail");
         }
-        if(request.nome()!=null) usuario.setNome(request.nome());
-        if(request.email()!=null) {
+        if(request.nome()!=null && !request.nome().isBlank()) usuario.setNome(request.nome());
+        if(request.email()!=null && !request.email().isBlank()) {
             usuario.setEmailProvisorio(new Email(request.email()));
             validarCodigoService.gerarCodigoVerificacao(request.email());
         }
-        if(request.telefone()!=null) usuario.setTelefone(new Telefone(request.telefone()));
-        if(request.novaSenha()!=null && request.novaSenha().equals(request.confirmarNovaSenha())){
+        if(request.telefone()!=null && !request.telefone().isBlank()) usuario.setTelefone(new Telefone(request.telefone()));
+        if(request.novaSenha()!=null && !request.novaSenha().isBlank() && request.novaSenha().equals(request.confirmarNovaSenha())){
             usuario.alterarSenha(request.novaSenha(), passwordEncoder);
         }
         usuarioRepository.atualizar(usuario);
