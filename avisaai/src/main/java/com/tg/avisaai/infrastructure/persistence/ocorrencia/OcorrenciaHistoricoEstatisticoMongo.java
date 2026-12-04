@@ -7,6 +7,7 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 import org.springframework.data.mongodb.core.query.Update;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.mongodb.client.result.UpdateResult;
@@ -16,6 +17,8 @@ import com.tg.avisaai.model.Ocorrencia.historico.AgrupamentoHistorico;
 import com.tg.avisaai.model.Ocorrencia.historico.HistoricoEstatistico;
 import com.tg.avisaai.model.Ocorrencia.historico.HistoricoEstatisticoRepository;
 import com.tg.avisaai.application.exceptions.*;
+
+@Repository
 public class OcorrenciaHistoricoEstatisticoMongo implements HistoricoEstatisticoRepository {
 
      private final MongoTemplate mongoTemplate;
