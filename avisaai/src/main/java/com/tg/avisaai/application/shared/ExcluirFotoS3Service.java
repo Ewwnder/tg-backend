@@ -20,8 +20,8 @@ public class ExcluirFotoS3Service {
 
     private final S3Client s3Client;
 
-    @Value("${avisaai.exclusao.bucket}")
-    private String bucket;
+
+    private String bucket = "avisaai-images";
 
     public ExcluirFotoS3Service(
         S3Client s3Client
