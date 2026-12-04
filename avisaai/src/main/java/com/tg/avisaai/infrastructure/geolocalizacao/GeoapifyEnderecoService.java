@@ -122,110 +122,110 @@ public class GeoapifyEnderecoService {
         return "";
     }
 
-  public DetalhesResponse reverso(String latitude, String longitude) {
+    public DetalhesResponse reverso(String latitude, String longitude) {
 
-    double lat;
-    double lon;
+        double lat;
+        double lon;
 
-    try {
-        lat = Double.parseDouble(latitude);
-        lon = Double.parseDouble(longitude);
-    } catch (NumberFormatException e) {
-        throw new ResponseStatusException(
-            HttpStatus.BAD_REQUEST,
-            "Coordenadas inválidas."
-        );
-    }
-
-    if (!Double.isFinite(lat) ||
-        !Double.isFinite(lon) ||
-        Math.abs(lat) > 90 ||
-        Math.abs(lon) > 180) {
-
-        throw new ResponseStatusException(
-            HttpStatus.BAD_REQUEST,
-            "Coordenadas fora dos limites permitidos."
-        );
-    }
-
-    Map<?, ?> resposta;
-
-    try {
-        resposta = restClient.get()
-            .uri(
-                "https://api.geoapify.com/v1/geocode/reverse" +
-                "?lat={lat}&lon={lon}&format=json" +
-                "&lang=pt&limit=1&apiKey={apiKey}",
-                lat,
-                lon,
-                apiKey
-            )
-            .retrieve()
-            .body(Map.class);
-
-    } catch (RestClientException e) {
-        throw new ResponseStatusException(
-            HttpStatus.BAD_GATEWAY,
-            "Não foi possível consultar o serviço de endereços."
-        );
-    }
-
-    if (resposta == null ||
-        !(resposta.get("results") instanceof List<?> resultados) ||
-        resultados.isEmpty() ||
-        !(resultados.get(0) instanceof Map<?, ?> endereco)) {
-
-        throw new ResponseStatusException(
-            HttpStatus.NOT_FOUND,
-            "Nenhum endereço encontrado para essas coordenadas."
-        );
-    }
-
-    String logradouro = primeiroCampoPreenchido(
-        endereco,
-        "street"
-    );
-
-    String bairro = primeiroCampoPreenchido(
-        endereco,
-        "suburb",
-        "neighbourhood",
-        "district"
-    );
-
-    String cidade = primeiroCampoPreenchido(
-        endereco,
-        "city"
-    );
-
-    String estado = primeiroCampoPreenchido(
-        endereco,
-        "state"
-    );
-
-    return new DetalhesResponse(
-        lat,
-        lon,
-        logradouro,
-        bairro,
-        cidade,
-        estado
-    );
-}
-
-private String primeiroCampoPreenchido(
-    Map<?, ?> endereco,
-    String... campos
-) {
-    for (String campo : campos) {
-
-        Object valor = endereco.get(campo);
-
-        if (valor instanceof String texto && !texto.isBlank()) {
-            return texto.trim();
+        try {
+            lat = Double.parseDouble(latitude);
+            lon = Double.parseDouble(longitude);
+        } catch (NumberFormatException e) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Coordenadas inválidas."
+            );
         }
+
+        if (!Double.isFinite(lat) ||
+            !Double.isFinite(lon) ||
+            Math.abs(lat) > 90 ||
+            Math.abs(lon) > 180) {
+
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Coordenadas fora dos limites permitidos."
+            );
+        }
+
+        Map<?, ?> resposta;
+
+        try {
+            resposta = client.get()
+                .uri(
+                    "https://api.geoapify.com/v1/geocode/reverse" +
+                    "?lat={lat}&lon={lon}&format=json" +
+                    "&lang=pt&limit=1&apiKey={apiKey}",
+                    lat,
+                    lon,
+                    apiKey
+                )
+                .retrieve()
+                .body(Map.class);
+
+        } catch (RestClientException e) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_GATEWAY,
+                "Não foi possível consultar o serviço de endereços."
+            );
+        }
+
+        if (resposta == null ||
+            !(resposta.get("results") instanceof List<?> resultados) ||
+            resultados.isEmpty() ||
+            !(resultados.get(0) instanceof Map<?, ?> endereco)) {
+
+            throw new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Nenhum endereço encontrado para essas coordenadas."
+            );
+        }
+
+        String logradouro = primeiroCampoPreenchido(
+            endereco,
+            "street"
+        );
+
+        String bairro = primeiroCampoPreenchido(
+            endereco,
+            "suburb",
+            "neighbourhood",
+            "district"
+        );
+
+        String cidade = primeiroCampoPreenchido(
+            endereco,
+            "city"
+        );
+
+        String estado = primeiroCampoPreenchido(
+            endereco,
+            "state"
+        );
+
+        return new DetalhesResponse(
+            lat,
+            lon,
+            logradouro,
+            bairro,
+            cidade,
+            estado
+        );
     }
 
-    return "";
-}
+    private String primeiroCampoPreenchido(
+        Map<?, ?> endereco,
+        String... campos
+    ) {
+        for (String campo : campos) {
+
+            Object valor = endereco.get(campo);
+
+            if (valor instanceof String texto && !texto.isBlank()) {
+                return texto.trim();
+            }
+        }
+
+        return "";
+    }
 }

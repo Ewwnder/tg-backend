@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController 
 public class DeepLinkController {
 
-@GetMapping(value = "/redefinir-senha", produces = MediaType.TEXT_HTML_VALUE)
+@GetMapping(value = "redefinir-senha", produces = MediaType.TEXT_HTML_VALUE)
 public String abrirApp(@RequestParam String token) {
 
     String deepLink = "tgreactnative://redefinir-senha?token=" + token;
