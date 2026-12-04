@@ -14,7 +14,7 @@ import com.tg.avisaai.model.Usuario.CodigoVerificacao;
 import com.tg.avisaai.model.Usuario.Usuario;
 import com.tg.avisaai.model.Usuario.UsuarioRepository;
 import com.tg.avisaai.model.valueobjects.Email;
-import com.tg.avisaai.application.exceptions.*;
+import com.tg.avisaai.application.exceptions.NotFoundException;
 import jakarta.validation.constraints.NotBlank;
 
 @Service
@@ -74,9 +74,7 @@ public void gerarCodigoVerificacao(String email) {
         }
 
         if (usuario == null) {
-            throw new NotFoundException(
-                "Usuário não encontrado."
-            );
+            throw new NotFoundException("Usuário não encontrado.");
         }
 
         String CARACTERES =
