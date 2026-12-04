@@ -1,5 +1,7 @@
 package com.tg.avisaai.application.usuario;
 
+import java.util.Locale;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -38,40 +40,51 @@ public class AtualizarUsuarioUseCase {
             throw new DomainException("Usuário não encontrado.");
         }
 
-        // VALIDAR SENHA ATUAL
-        if (!usuario.getSenha().matches(
-            request.senhaAtual(), passwordEncoder
-        )) {
+        
+        if (request.senhaAtual() == null ||
+            request.senhaAtual().isBlank() ||
+            !usuario.getSenha().matches(
+                request.senhaAtual(),
+                passwordEncoder
+            )) {
+
             throw new NotAuthenticatedException(
                 "Senha atual está incorreta."
             );
         }
 
-        boolean emailAlterado = false;
         Email novoEmail = null;
+        String emailParaVerificar = null;
+        boolean emailAlterado = false;
 
-        // VALIDAR ALTERAÇÃO DE E-MAIL
-        if (request.email() != null && !request.email().isBlank()) {
+        if (request.email() != null &&
+            !request.email().isBlank()) {
 
-            novoEmail = new Email(
-                request.email().trim().toLowerCase()
-            );
+            emailParaVerificar = request.email()
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
+            novoEmail = new Email(emailParaVerificar);
 
             emailAlterado = !novoEmail.equals(usuario.getEmail());
 
             if (emailAlterado) {
 
                 if (usuarioRepository.existePeloEmail(novoEmail)) {
+
                     throw new BusinessException(
                         "Já existe usuário com esse e-mail."
                     );
                 }
 
                 Usuario usuarioComEmailProvisorio =
-                    usuarioRepository.buscarPeloEmailProvisorio(novoEmail);
+                    usuarioRepository.buscarPeloEmailProvisorio(
+                        novoEmail
+                    );
 
                 if (usuarioComEmailProvisorio != null &&
-                    !usuarioComEmailProvisorio.getId().equals(usuario.getId())) {
+                    !usuarioComEmailProvisorio.getId()
+                        .equals(usuario.getId())) {
 
                     throw new BusinessException(
                         "Já existe uma solicitação de alteração para esse e-mail."
@@ -80,15 +93,52 @@ public class AtualizarUsuarioUseCase {
             }
         }
 
-        // VALIDAR E ALTERAR SENHA
-        if (request.novaSenha() != null &&
-            !request.novaSenha().isBlank()) {
+        boolean alterarSenha =
+            request.novaSenha() != null &&
+            !request.novaSenha().isBlank();
 
-            if (!request.novaSenha().equals(request.confirmarNovaSenha())) {
+        boolean informouConfirmacao =
+            request.confirmarNovaSenha() != null &&
+            !request.confirmarNovaSenha().isBlank();
+
+        if (alterarSenha || informouConfirmacao) {
+
+            if (!alterarSenha ||
+                !informouConfirmacao ||
+                !request.novaSenha().equals(
+                    request.confirmarNovaSenha()
+                )) {
+
                 throw new BusinessException(
                     "As senhas não coincidem."
                 );
             }
+        }
+
+        Telefone novoTelefone = null;
+
+        if (request.telefone() != null &&
+            !request.telefone().isBlank()) {
+
+            novoTelefone = new Telefone(request.telefone());
+        }
+
+      
+        if (request.nome() != null &&
+            !request.nome().isBlank()) {
+
+            usuario.setNome(request.nome().trim());
+        }
+
+      
+        if (novoTelefone != null) {
+
+            usuario.setTelefone(novoTelefone);
+        }
+
+     
+
+        if (alterarSenha) {
 
             usuario.alterarSenha(
                 request.novaSenha(),
@@ -96,33 +146,20 @@ public class AtualizarUsuarioUseCase {
             );
         }
 
-        // ALTERAR NOME
-        if (request.nome() != null && !request.nome().isBlank()) {
-            usuario.setNome(request.nome());
-        }
-
-        // ALTERAR TELEFONE
-        if (request.telefone() != null &&
-            !request.telefone().isBlank()) {
-
-            usuario.setTelefone(
-                new Telefone(request.telefone())
-            );
-        }
-
-        // ALTERAR E-MAIL PROVISÓRIO
         if (emailAlterado) {
+
             usuario.setEmailProvisorio(novoEmail);
-            
+
+         
         }
 
-        // PRIMEIRO: SALVAR NO BANCO
+       
         usuarioRepository.atualizar(usuario);
 
-        // DEPOIS: GERAR E ENVIAR O CÓDIGO
         if (emailAlterado) {
+
             validarCodigoService.gerarCodigoVerificacao(
-                request.email().trim().toLowerCase()
+                emailParaVerificar
             );
         }
     }

@@ -13,4 +13,5 @@ public interface CodigoRepositoryMongo extends MongoRepository<CodigoVerificacao
     Optional<CodigoVerificacao> findFirstByEmailOrderByDataCriacaoDesc(String email);
 
     Optional<CodigoVerificacao> findByEmail(String email);
+    void deleteAllByEmail(String email);
 }

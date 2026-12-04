@@ -22,7 +22,7 @@ public record UsuarioAtualizarRequest(
     @Password 
     String confirmarNovaSenha,
 
-    @Password 
+     
     @NotBlank(message = "A senha atual é obrigatória")
     String senhaAtual
 
